@@ -1,2 +1,7 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script>
+	import ContentGrid from '#lib/components/ContentGrid.svelte';
+	/** @type {{children: import('svelte').Snippet}} */
+	let { data } = $props();
+</script>
+
+<ContentGrid contents={data.unfiled} />

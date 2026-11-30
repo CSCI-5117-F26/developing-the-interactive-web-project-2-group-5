@@ -27,3 +27,11 @@ export async function getByFilepath(userId, filepath) {
 
 	return matching_objs.map((matching_objs) => EJSON.serialize(matching_objs));
 }
+
+export async function getUnfile(userId) {
+    const files = await db.collection('objects').find({
+        filepath: '/unfiled/',
+        user_id: userId
+    }).toArray();
+    return files.map((files) => EJSON.serialize(files));
+}
