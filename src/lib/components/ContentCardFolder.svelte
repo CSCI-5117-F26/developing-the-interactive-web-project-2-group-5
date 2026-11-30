@@ -54,7 +54,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 							<div class="level-item">
 								<div>
 									<!-- TODO: Link to world page -->
-									<p class="title is-4">{content.filename}</p>
+									<a href="/folder/{content._id.$oid}" class="title is-5">{content.filename}</a>
 
 									{#if content.description}
 										<p class="subtitle is-6">{content.description}</p>

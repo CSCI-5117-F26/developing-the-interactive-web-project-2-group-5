@@ -31,6 +31,7 @@ export async function getByFilepath(userId, filepath) {
 export async function getUnfile(userId) {
     const files = await db.collection('objects').find({
         filepath: '/unfiled/',
+        //filetype: 
         user_id: userId
     }).toArray();
     return files.map((files) => EJSON.serialize(files));
