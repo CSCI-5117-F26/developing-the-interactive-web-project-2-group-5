@@ -1,5 +1,5 @@
 <script>
-	import favicon from '#lib/assets/favicon.svg';
+	import favicon from '#lib/assets/real_chungus.png';
 
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();

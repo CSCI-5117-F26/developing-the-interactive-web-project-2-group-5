@@ -5,3 +5,5 @@ Possibly also the grid that shows up when you click view all on a carousel secti
 -->
 <script >
 </script>
+
+<!-- ref later https://bulma.io/documentation/columns/options/ -->

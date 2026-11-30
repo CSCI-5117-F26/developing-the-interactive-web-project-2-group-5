@@ -16,3 +16,14 @@ export async function getWorlds(userId) {
     }).toArray();
     return worlds.map((world) => EJSON.serialize(world));
 }
+
+export async function getByFilepath(userId, filepath) {
+    // aka all items in "folder" /filepath/, regardless of item
+	const filter = {
+		user_id: userId,
+		filepath
+	};
+	const matching_objs = await db.collection('objects').find(filter).toArray();
+
+	return matching_objs.map((matching_objs) => EJSON.serialize(matching_objs));
+}

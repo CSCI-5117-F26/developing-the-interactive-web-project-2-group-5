@@ -17,15 +17,10 @@
     <Section></Section>
     <h1 class="title">WORLDS</h1>
     {#each worlds as world (world._id['$oid'])}
-        <ContentCardFolder {world}/>
+        <ContentCardFolder content={world}/>
     {/each}
 
-    
-    <div class="columns">
-    <div class="column">1</div>
-    <div class="column">2</div>
-    <div class="column">3</div>
-    <div class="column">4</div>
-    <div class="column">5</div>
-    </div>
+    <h1 class="title">UNFILED</h1>
+    <ContentGrid></ContentGrid>
+
 </div>
