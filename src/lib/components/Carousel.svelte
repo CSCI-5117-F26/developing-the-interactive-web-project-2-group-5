@@ -1,4 +1,0 @@
-<script>
-    let {} = $props()
-</script>
-
