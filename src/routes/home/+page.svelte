@@ -6,6 +6,7 @@
 
 	let { data } = $props();
 	let worlds = $derived(data.worlds);
+    let unfiled = $derived(data.unfiled);
 </script>
 
 <!-- I am not including navbar, desktop directory, search bar, and create new item btn; 
@@ -19,5 +20,5 @@
 	{/each}
 
 	<h1 class="title">UNFILED</h1>
-	<ContentGrid></ContentGrid>
+	<ContentGrid contents={unfiled} />
 </div>
