@@ -1,44 +1,38 @@
-<!-- image [does have edit button??]-->
-
-<!-- title [is editable]-->
-
-<!-- decription [is editable]-->
-
-<!-- list of subfolders (level directly below current path -> /thisOne'sPath/<stuff that is here>) -->
-
-    <!-- sort by order https://www.mongodb.com/docs/manual/reference/method/cursor.sort/ -->
-
-    <!-- media and relationships (others???) will be a carousel that shows the stuff inside -->
-
-
 <script>
+    import ContentCardFolder from "#lib/components/ContentCardFolder.svelte";
+
+    import real_chungus from "#lib/assets/real_chungus.png"
+	import EditableFolderText from "#lib/components/EditableFolderText.svelte";
+
     let { data } = $props()
-    console.log("hello", data)
 
     const folder = $derived(data.folder)
     const subfolders = $derived(data.subfolders)
     
 </script>
 
-<div id="thumb-img"></div>
+<!-- TODO: image is editable here? -->
+<div class="container" style:width="25%">
+    <figure class="image is-square">
+        {#if folder.preview_img}
+            <img src={real_chungus} alt="chungus">
+        {:else}
+            <span>No image</span>
+        {/if}
+    </figure>
+</div>
 
-<div id="foldername">
-    <h1>
-        {folder.filename}
+<div id="foldername" class="container has-text-centered">
+    <h1 class="title">
+        <EditableFolderText folder={folder} type="filename"></EditableFolderText>
     </h1>
 </div>
 
-<div id="description">
-    <p>{folder.description}</p>
+<div id="description" class="container has-text-centered">
+     <p><EditableFolderText folder={folder} type="description"></EditableFolderText></p>
 </div>
 
-
-<!-- Temporary list of subfolders -->
-<!-- stories will be a dropdown component -->
-<!-- media and relationships will be a carousel -->
-<!-- others? -->
- <ul>
-    {#each subfolders as subfolder}
-        <li>{subfolder.filename}</li>
-    {/each}
- </ul>
+<!-- TODO: if not story or custom, should be carousel -->
+{#each subfolders as subfolder}
+    <ContentCardFolder content={subfolder}></ContentCardFolder>
+{/each}

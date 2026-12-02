@@ -10,6 +10,8 @@ attachDatabasePool(mongo_client);
 
 export const db = mongo_client.db('project2')
 
+// --------------------- GET ---------------------
+
 export async function getWorlds(userId) {
     const worlds = await db.collection('objects').find({
         filetype: 'folder/world',
@@ -38,14 +40,11 @@ export async function getUnfile(userId) {
     return files.map((files) => EJSON.serialize(files));
 }
 
-
-
 //get a folder and the information in that object
 export async function getFolder(id, user_id) {
     const bson_id = EJSON.deserialize({$oid:id})
 
     const result = await db.collection("objects").findOne({_id: bson_id, user_id: user_id})
-    console.log("HI", result)
 
     if (result) {
         return EJSON.serialize(result)
@@ -55,23 +54,39 @@ export async function getFolder(id, user_id) {
     }
 }
 
-//get subfolders one level down from the folder with the given path
-export async function getSubfolders(path, user_id) {
+// --------------------- UPDATE ---------------------
 
-    //replace '/' with '\/' for regex
-    path = path.replaceAll("/", "\\/")
+export async function updateFolderFilename(id, userId, text) {
+    const bson_id = EJSON.deserialize({$oid:id})
 
-    let regex = new RegExp(`^${path}[^\/]*$`)
-    console.log("yeeeee", regex)
-
-    //retrieve all objects that start with this path
-    const result = await db.collection("objects").find({filepath: {$regex: regex}, user_id: user_id}).sort({order: 1})
+    const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
+        {$set:
+            {filename: text}
+        }
+    )
 
     if (result) {
-        return EJSON.serialize(await result.toArray())
+        return EJSON.serialize(result)
     }
     else {
-        error(404, "Not Found")
+        error(500, "Database update failure")
+    }
+}
+
+export async function updateFolderDescription(id, userId, text) {
+    const bson_id = EJSON.deserialize({$oid:id})
+
+    const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
+        {$set:
+            {description: text}
+        }
+    )
+
+    if (result) {
+        return EJSON.serialize(result)
+    }
+    else {
+        error(500, "Database update failure")
     }
 }
 

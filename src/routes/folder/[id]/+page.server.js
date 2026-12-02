@@ -1,6 +1,6 @@
 //load function used db functions to read data
 import { error } from '@sveltejs/kit';
-import { getFolder, getSubfolders } from '#lib/mongo.server.js';
+import { getFolder, getByFilepath } from '#lib/mongo.server.js';
 
 export async function load({params, locals}) {
     const user = 1
@@ -11,7 +11,7 @@ export async function load({params, locals}) {
     const id = result._id.$oid
     const path = result.filepath + id + "/"
 
-    const subfolders = await getSubfolders(path, user)
+    const subfolders = await getByFilepath(user, path)
 
     return {folder: result, subfolders: subfolders};
 }
