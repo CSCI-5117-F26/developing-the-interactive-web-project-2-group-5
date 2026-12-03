@@ -1,6 +1,7 @@
 <script>
 	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
 	import ContentGrid from '#lib/components/ContentGrid.svelte';
+	import FileUpload from '#lib/components/FileUpload.svelte';
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
 </script>
@@ -14,5 +15,7 @@
 </svelte:head>
 
 <MobileNavBar></MobileNavBar>
+<h1>YE FILE UPLOAD:</h1>
+<FileUpload onuploaded={(f) => console.log('saved:', f)} />
 
 {@render children()}

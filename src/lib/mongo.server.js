@@ -37,6 +37,11 @@ export async function getUnfile(userId) {
     return files.map((files) => EJSON.serialize(files));
 }
 
+export async function filesCollection() {
+	return db.collection('objects');
+}
+
+
 /*
 BIG NOTE!!!! for adding content
 export async function addContent(userId, params blah blah){
