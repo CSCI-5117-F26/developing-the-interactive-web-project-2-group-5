@@ -6,8 +6,8 @@ desktop nav bar-->
 	// let { content } = $props();
 </script>
 
-<div class=" content columns">
-	<aside class="menu column is-one-quarter">
+<div class=" content">
+	<aside class="menu">
 		<a href="/home" class="menu-label">Home</a>
 		<a class="menu-label" href="/recent">Recent</a>
 		<a class="menu-label" href="/starred">Starred</a>
@@ -23,9 +23,19 @@ desktop nav bar-->
 	.menu-label {
 		display: block;
 		margin: 0;
+		align-items: stretch;
 	}
+	.menu {
+		padding: 20px;
+	}
+
 	.content {
 		background-color: aqua;
-		width: 25%;
+		width: 15%;
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+		padding: 0;
+		margin: 0;
 	}
 </style>
