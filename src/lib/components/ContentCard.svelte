@@ -6,6 +6,7 @@
 	<div class="card">
 		<div class="card-image">
 			<figure class="image is-square">
+			<!-- TODO: add thumbnail cropping mechanism -->
 				{#if item.preview_img}
 					<p>imge to nbe come</p>
 					<!-- <img src={item.preview_img} alt={item.filename} /> -->
