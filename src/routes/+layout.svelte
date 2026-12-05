@@ -5,6 +5,7 @@
 	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 
+	import FileUpload from '#lib/components/FileUpload.svelte';
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
 </script>

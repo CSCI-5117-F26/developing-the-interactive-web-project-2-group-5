@@ -40,6 +40,11 @@ export async function getUnfile(userId) {
     return files.map((files) => EJSON.serialize(files));
 }
 
+export async function filesCollection() {
+	return db.collection('objects');
+}
+
+
 //get a folder and the information in that object
 export async function getFolder(id, user_id) {
     const bson_id = EJSON.deserialize({$oid:id})
