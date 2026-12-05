@@ -1,6 +1,7 @@
 <script>
 	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
-	import ContentGrid from '#lib/components/ContentGrid.svelte';
+	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
+
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
 </script>
@@ -13,6 +14,7 @@
 	/>
 </svelte:head>
 
-<MobileNavBar></MobileNavBar>
+<!-- <MobileNavBar></MobileNavBar> -->
+<DesktopNavBar></DesktopNavBar>
 
 {@render children()}
