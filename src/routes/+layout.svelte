@@ -1,6 +1,10 @@
 <script>
+	// @ts-nocheck
+
 	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
-	import ContentGrid from '#lib/components/ContentGrid.svelte';
+	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
+	import AddButton from '#lib/components/AddButton.svelte';
+
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
@@ -14,8 +18,30 @@
 	/>
 </svelte:head>
 
-<MobileNavBar></MobileNavBar>
-<h1>YE FILE UPLOAD:</h1>
-<FileUpload onuploaded={(f) => console.log('saved:', f)} />
+<div class="columns"></div>
 
-{@render children()}
+<!-- <MobileNavBar></MobileNavBar> -->
+
+<div class="layout">
+	<DesktopNavBar></DesktopNavBar>
+
+	<main class="main">
+		{@render children()}
+		<AddButton></AddButton>
+	</main>
+</div>
+
+<style>
+	.layout {
+		display: flex;
+	}
+	:global(html, body) {
+		margin: 0;
+		padding: 0;
+	}
+	.main {
+		flex: 1;
+		min-width: 0;
+		padding: 20px;
+	}
+</style>

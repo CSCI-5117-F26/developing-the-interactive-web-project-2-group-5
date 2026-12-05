@@ -15,6 +15,7 @@
 				{/if}
 			</figure>
 		</div>
+        <!-- make view all for carcoul this make img less prominet and have a folder file thing -->
 
 		<div class="card-content">
 			<a href="/folder/{item._id.$oid}" class="title is-5">{item.filename}</a>
