@@ -10,13 +10,15 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
     import { onMount } from "svelte";
 	import { error } from "@sveltejs/kit";
 	import ContentCard from "./ContentCard.svelte";
+	import PopUpContentGrid from "./PopUpContentGrid.svelte";
 	
 
     let {content} = $props()
+	let active = $state("")
 
     let subfolders = $state([])
 
-    onMount(async () => {
+    onMount(async () => { 
         const response = await fetch(
 			`/api/folder_structure?filepath=${`${content.filepath}${content.filename}/`}`
 		);
@@ -39,7 +41,19 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	}
 </style>
 
-<p class="title is-5">{content.filename}</p>
+<div class="level">
+	<div class="level-left">
+		<p class="title is-5">{content.filename}</p>
+	</div>
+
+	<!-- TODO/NOTE the trigger to show the grid view of carousel items might be moved elsewhere later on -->
+	<div class="level-right">
+		<button class="button" onclick={() => {
+			active = "is-active"
+		}}>Show all</button>		
+	</div>
+</div>
+
 
 <div class="carousel columns is-mobile m-1">
 	{#each subfolders as folder}
@@ -49,3 +63,5 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	{/each}
 
 </div>
+
+<PopUpContentGrid bind:active={active} title={content.filename} folders={subfolders}></PopUpContentGrid>
