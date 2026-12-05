@@ -3,6 +3,8 @@
 
     import real_chungus from "#lib/assets/real_chungus.png"
 	import EditableFolderText from "#lib/components/EditableFolderText.svelte";
+	import ContentText from "#lib/components/ContentText.svelte";
+	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
 
     let { data } = $props()
 
@@ -32,7 +34,13 @@
      <p><EditableFolderText folder={folder} type="description"></EditableFolderText></p>
 </div>
 
-<!-- TODO: if not story or custom, should be carousel -->
+
 {#each subfolders as subfolder}
-    <ContentCardFolder content={subfolder}></ContentCardFolder>
+    {#if subfolder.filetype == "text/richtext"}
+        <ContentText content={subfolder}></ContentText>
+    {:else if subfolder.filetype in ["folder/item", "folder/character", "folder/location"]}
+        <ContentCardFolder content={subfolder}></ContentCardFolder>
+    {:else}
+        <ContentCarousel content={subfolder}></ContentCarousel>
+    {/if}
 {/each}
