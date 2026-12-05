@@ -13,6 +13,6 @@
 	/>
 </svelte:head>
 
-<MobileNavBar></MobileNavBar>
+<!-- <MobileNavBar></MobileNavBar> -->
 
 {@render children()}
