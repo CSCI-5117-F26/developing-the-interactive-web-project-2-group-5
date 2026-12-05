@@ -3,10 +3,10 @@
 	import ContentGrid from '#lib/components/ContentGrid.svelte';
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
 	import Section from '#lib/components/Section.svelte';
-
+	import Button from '#lib/components/Button.svelte';
 	let { data } = $props();
 	let worlds = $derived(data.worlds);
-    let unfiled = $derived(data.unfiled);
+	let unfiled = $derived(data.unfiled);
 </script>
 
 <!-- I am not including navbar, desktop directory, search bar, and create new item btn; 
@@ -22,3 +22,5 @@
 	<h1 class="title">UNFILED</h1>
 	<ContentGrid contents={unfiled} />
 </div>
+
+<Button name="Add Stuff" />
