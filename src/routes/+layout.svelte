@@ -1,6 +1,10 @@
 <script>
 	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
+	import Search from '../lib/components/Search.svelte';
 	import ContentGrid from '#lib/components/ContentGrid.svelte';
+	import { authClient } from '#lib/auth.client.js';
+	const session = $derived(authClient.useSession());
+
 	/** @type {{children: import('svelte').Snippet}} */
 	let { children } = $props();
 </script>
@@ -13,6 +17,9 @@
 	/>
 </svelte:head>
 
-<MobileNavBar></MobileNavBar>
+{#if $session.data}
+	<Search></Search>
+	<MobileNavBar></MobileNavBar>
+{/if}
 
 {@render children()}
