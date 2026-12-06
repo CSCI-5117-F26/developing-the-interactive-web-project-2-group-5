@@ -1,12 +1,27 @@
 <script>
-	// let { data } = $props();
+	import OpenDropUp from '#lib/components/OpenDropUp.svelte';
+
+	const addMenuItems = [
+		// TODO: need to implement extra funct like add existing (rn just disabled) and the add media
+		{ label: 'Add new', href: '?modal=create-folder' },
+		{ label: 'Add existing', href: '?modal=add-existing', disabled: true }
+	];
 </script>
 
-<button class="button is-circle" aria-label="Add">
-	<span class="icon">
-		<i class="fas fa-plus" aria-hidden="true"></i>
-	</span>
-</button>
+{#snippet addTrigger({ toggleDropdown })}
+	<button
+		type="button"
+		class="button is-circle"
+		aria-label="Add"
+		onclick={toggleDropdown}
+	>
+		<span class="icon">
+			<i class="fas fa-plus" aria-hidden="true"></i>
+		</span>
+	</button>
+{/snippet}
+
+<OpenDropUp trigger={addTrigger} items={addMenuItems} />
 
 <style>
 	.button.is-circle {

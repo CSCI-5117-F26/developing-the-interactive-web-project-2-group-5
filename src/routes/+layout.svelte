@@ -4,10 +4,14 @@
 	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
 	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
+	import CreateFolderModal from '#lib/components/create_folder/CreateFolderModal.svelte';
+	import { page } from '$app/state';
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	/** @type {{children: import('svelte').Snippet}} */
-	let { children } = $props();
+
+	let { children, data } = $props();
+	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 </script>
 
 <svelte:head>
@@ -18,6 +22,10 @@
 	/>
 </svelte:head>
 
+{#if showCreateFolderModal}
+	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
+{/if}
+
 <div class="columns"></div>
 
 <!-- <MobileNavBar></MobileNavBar> -->
@@ -27,9 +35,10 @@
 
 	<main class="main">
 		{@render children()}
-		<AddButton></AddButton>
+		<AddButton />
 	</main>
 </div>
+
 
 <style>
 	.layout {

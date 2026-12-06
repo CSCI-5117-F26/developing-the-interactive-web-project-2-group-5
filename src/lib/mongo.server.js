@@ -1,5 +1,5 @@
 import { MONGO_MONGODB_URI } from '$app/env/private';
-import { BSON, MongoClient } from "mongodb";
+import { BSON, MongoClient, ObjectId } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
 import { error } from "@sveltejs/kit";
 
@@ -34,7 +34,7 @@ export async function getByFilepath(userId, filepath) {
 
 export async function getUnfile(userId) {
     const files = await db.collection('objects').find({
-        filepath: { $in: ['/unfiled/'] },
+        filepath: { $regex: '^/unfiled/' },
         //filetype: 
         user_id: userId
     }).toArray();
@@ -58,6 +58,43 @@ export async function getFolder(id, user_id) {
     else {
         error(404, "Not Found")
     }
+}
+
+export async function getReadablePaths(userId) {
+    /*
+    Return a list of user readable filepaths for all folders (folder only)
+    example for one folder: 
+    
+     {
+        label: 'Worlds / MAGICAL GIRL WORLD :) / characters / unc',
+        id: '6b07bb7c2ea63618ce535388'
+    }
+    also includes the actual file id so we don't have reverse search based on the label
+    */
+
+    const folders = await db.collection('objects').find({
+        user_id: userId,
+        filetype: { $regex: '^folder/' }
+    }).toArray();
+
+    const names_id_map = new Map(
+        folders.map((folder) => [folder._id.toString(), folder.filename])
+    );
+    const folderpaths = [];
+    for (const folder of folders) {
+        const id = folder._id.toString();
+        let parentpaths = folder.filepath;
+
+        for (const path of parentpaths) {
+            const fullpath = `${path}${id}/`;
+            let label_parts = [];
+            for (const part of fullpath.split('/')) {
+                if (part) label_parts.push(names_id_map.get(part) ?? part);
+            }
+            folderpaths.push({ label: label_parts.join(' / '), id });
+        }
+    }
+    return folderpaths;
 }
 
 // --------------------- UPDATE ---------------------
@@ -94,6 +131,43 @@ export async function updateFolderDescription(id, userId, text) {
     else {
         error(500, "Database update failure")
     }
+}
+
+// --------------------- CREATE ---------------------
+
+export async function createFolder(userId, filename, folderType, parentId, description ) {
+    let filepath = ['/unfiled/'];
+
+    if (parentId) {
+        const parent = await getFolder(parentId, userId);
+
+        if (!parent.filetype.startsWith('folder/')) {
+            error(400, 'Parent is not a folder');
+        }
+
+        if (parent.filetype == 'folder/world') {
+            filepath = [`/worlds/${parentId}/`];
+        } else {
+            filepath = parentpaths.map((path) => {
+                return `${path}${parentId}/`;
+            });
+        }
+    }
+
+    const folder = {
+        user_id: userId,
+        filename,
+        filepath,
+        filetype: `folder/${folderType.toLowerCase()}`,
+        created_at: new Date(),
+        accessed_at: new Date(),
+        description,
+        preview_img: null,
+        starred: false
+    };
+
+    await db.collection('objects').insertOne(folder);
+    return EJSON.serialize(folder);
 }
 
 /*
