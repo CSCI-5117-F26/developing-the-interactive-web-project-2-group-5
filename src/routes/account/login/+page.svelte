@@ -2,6 +2,7 @@
 	import { authClient } from '#lib/auth.client.js';
 	import { goto } from '$app/navigation';
 	import Input from '#lib/components/Input.svelte';
+	import AccountWarning from '#lib/components/AccountWarning.svelte';
 
 	let email = $state('');
 	let password = $state('');
@@ -9,26 +10,45 @@
 
 	let isFormValid = $derived(email && password);
 
+	const ERROR_CODES = {
+		"INVALID_EMAIL": "Invalid email.",
+		"INVALID_EMAIL_OR_PASSWORD": "Incorrect email or password."
+	};
 
-	async function login() {
+	let invalid = $state(false);
+	let errorMsg = $state('');
+
+	function clearMsg() {
+		invalid = false;
+		errorMsg = '';
+	}
+
+	async function login(event) {
+		event.preventDefault();
 		const res = await authClient.signIn.email(
 			{
 				email: email,
 				password: password,
 				callbackURL: '/home',
-				rememberMe: rememberMe,
+				rememberMe: rememberMe
 			},
 			{
 				onSuccess: () => {
 					goto('/home');
 				},
-				onError: () => {
-					console.log('ERROR: Failed to log in');
+				onError: (ctx) => {
+					invalid = true;
+					errorMsg = ERROR_CODES[ctx.error.code] || 'Something went wrong! Please try again later.';
+					return;
 				}
 			}
 		);
 	}
 </script>
+
+{#if invalid}
+	<AccountWarning><button class="delete" onclick={clearMsg}></button>{errorMsg}</AccountWarning>
+{/if}
 
 <h1 class="is-size-3 has-text-centered has-text-weight-bold" style="display:block">
 	Welcome back!
@@ -59,7 +79,9 @@
 </div>
 
 <div class="field py-3">
-	<button disabled={!isFormValid} class="is-fullwidth button is-primary" onclick={login}>Login</button>
+	<button disabled={!isFormValid} class="is-fullwidth button is-primary" onclick={login}>
+		Login
+	</button>
 </div>
 
 <span class="has-text-centered">
