@@ -136,22 +136,57 @@ export async function updateFolderDescription(id, userId, text) {
 // --------------------- CREATE ---------------------
 
 export async function createFolder(userId, filename, folderType, parentId, description ) {
-    let filepath = ['/unfiled/'];
+    let filetype_folder = folderType.toLowerCase() + 's';
+    if (folderType == 'Story') filetype_folder = "stories";
+
+    let parentpaths = ['/unfiled/'];
 
     if (parentId) {
         const parent = await getFolder(parentId, userId);
 
-        if (!parent.filetype.startsWith('folder/')) {
+        if (parent.filetype !== 'folder' && !parent.filetype.startsWith('folder/')) {
             error(400, 'Parent is not a folder');
         }
 
         if (parent.filetype == 'folder/world') {
-            filepath = [`/worlds/${parentId}/`];
-        } else {
-            filepath = parentpaths.map((path) => {
+            parentpaths = [`/worlds/${parentId}/`];
+        } 
+        else if (parent.filetype == 'folder') {
+            parentpaths = parent.filepath.map((path) => `${path}${parent.filename}/`);
+        } 
+        else {
+            parentpaths = parent.filepath.map((path) => {
                 return `${path}${parentId}/`;
             });
         }
+    }
+
+    let filepath = [];
+    for (const path of parentpaths) {
+        // check that filetype "folder" for new item/character/story, etc exist, if not create that category "folder"
+        const category = await db.collection('objects').findOne({
+            user_id: userId,
+            filename: filetype_folder,
+            filepath: path,
+            filetype: 'folder'
+        });
+
+        if (!category) {
+            const order = await db.collection('objects').countDocuments({
+                user_id: userId,
+                filepath: path,
+                filetype: 'folder'
+            }) + 1;
+            await db.collection('objects').insertOne({
+                user_id: userId,
+                filename: filetype_folder,
+                filepath: [path],
+                filetype: 'folder',
+                order
+            });
+        }
+
+        filepath.push(`${path}${filetype_folder}/`);
     }
 
     const folder = {
