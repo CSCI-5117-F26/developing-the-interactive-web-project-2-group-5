@@ -13,7 +13,7 @@
 			<h1 class="pb-4 has-text-weight-bold">Make it exist first,<br> make it good later.</h1>
 			<p class="pb-6">For writers, artists, developers, creators, roleplayers, etc.</p>
 			<div class="m-auto buttons" style="display:block;">
-				<a class="is-medium button is-primary" href="/signup">Start your first idea</a>
+				<a class="is-medium button is-primary" href="/account/signup">Start your first idea</a>
 			</div>
 		</div>
 	</div>

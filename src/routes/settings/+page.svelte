@@ -8,7 +8,7 @@
         const res = await authClient.signOut({
             fetchOptions: {
                 onSuccess: () => {
-                    goto("/");
+                    goto("/account/login");
                 },
                 onError: () => {
                     console.log("ERROR: Failed to log out.");

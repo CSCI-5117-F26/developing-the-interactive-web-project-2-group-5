@@ -3,7 +3,7 @@ import { svelteKitHandler } from "better-auth/svelte-kit";
 import { building } from "$app/env";
 import { redirect } from '@sveltejs/kit';
 
-const PUBLIC_ROUTES = new Set(['/', '/login', '/signup']);
+const PUBLIC_ROUTES = new Set(['/', '/account/login', '/account/signup']);
 
 export async function handle({ event, resolve }) {
 
@@ -21,7 +21,7 @@ export async function handle({ event, resolve }) {
 
   // BRUH I SPENT SO LONG ON THIS ONLY TO REALIZE I'VE BEEN BLOCKING THE AUTH AHKFSDFLJD
   if (!session && !PUBLIC_ROUTES.has(event.route.id ?? '') && !event.url.pathname.startsWith('/api/auth')) {
-    redirect(303, '/login');
+    redirect(303, '/account/login');
   }
 
   return svelteKitHandler({ event, resolve, auth, building });
