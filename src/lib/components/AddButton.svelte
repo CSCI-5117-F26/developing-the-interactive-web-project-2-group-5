@@ -4,7 +4,7 @@
 	const addMenuItems = [
 		// TODO: need to implement extra funct like add existing (rn just disabled) and the add media
 		{ label: 'New folder', href: '?modal=create-folder' },
-		{ label: 'New Relationship', href: '?modal=create-relationship', disabled: true },
+		{ label: 'New relationship', href: '?modal=create-relationship', disabled: true },
 		{ label: 'File upload', href: '?modal=file-upload', disabled: true },
 		{ label: 'Add existing', href: '?modal=add-existing', disabled: true },
 	];
