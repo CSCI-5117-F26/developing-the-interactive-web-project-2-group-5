@@ -16,7 +16,7 @@ import { enhance } from '$app/forms';
       <button class="delete" aria-label="close"></button>
     </header>
     <section class="modal-card-body">
- <form
+    <form
           method="POST"
           // TODO: not routed
           action="/api/create_folder?/create">
@@ -31,6 +31,21 @@ import { enhance } from '$app/forms';
                 autocomplete="off"
                 required
               />
+            </div>
+          </div>
+          <div class="field">
+            <label for="folderType" class="label">New Folder</label>
+            <div class="control">
+              <div class="select">
+                <select id="folderType" name="folderType">
+                  <option>World</option>
+                  <option>Story</option>
+                  <option>Character</option>
+                  <option>Item</option>
+                  <option>Location</option>
+                  <option>Custom</option>
+                </select>
+              </div>
             </div>
           </div>
         </form>

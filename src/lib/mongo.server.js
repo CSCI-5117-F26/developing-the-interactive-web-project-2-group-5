@@ -20,6 +20,7 @@ export async function getWorlds(userId) {
     return worlds.map((world) => EJSON.serialize(world));
 }
 
+
 export async function getByFilepath(userId, filepath) {
     // aka all items in "folder" /filepath/, regardless of item
 	const filter = {
