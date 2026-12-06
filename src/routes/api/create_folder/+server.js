@@ -12,7 +12,7 @@ export async function POST({ request }) {
 		error(400);
 	}
 
-	const { name, folderType, parentId, description = '' } = data;
+	let { name, folderType, parentId, description = '' } = data;
 	if (name.length > 40) {
 		name = name.substring(0,40);
 	}
