@@ -2,13 +2,18 @@
 	// @ts-nocheck
 
 	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
+	import Search from '../lib/components/Search.svelte';
 	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
+	import temp from '#lib/assets/real_chungus.png';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
 	import { page } from '$app/state';
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
+	import { authClient } from '#lib/auth.client.js';
+	const session = $derived(authClient.useSession());
+
 	/** @type {{children: import('svelte').Snippet}} */
 
 	let { children, data } = $props();
@@ -35,9 +40,19 @@
 <!-- <MobileNavBar></MobileNavBar> -->
 
 <div class="layout">
-	<DesktopNavBar></DesktopNavBar>
-
+	{#if $session.data}
+		<DesktopNavBar></DesktopNavBar>
+		<MobileNavBar></MobileNavBar>
+	{/if}
 	<main class="main">
+		{#if $session.data}
+			<div class="is-flex is-justify-context-center is-align-items-center">
+				<Search></Search>
+				<a class="mr-3 is-hidden-mobile" href="/settings">
+					<img class="image is-32x32" src={temp} alt="pfp" />
+				</a>
+			</div>
+		{/if}
 		{@render children()}
 		<AddButton />
 	</main>
@@ -55,6 +70,9 @@
 	.main {
 		flex: 1;
 		min-width: 0;
-		padding: 20px;
+	}
+	img {
+		border-radius: 50%;
+		background-color: aliceblue;
 	}
 </style>
