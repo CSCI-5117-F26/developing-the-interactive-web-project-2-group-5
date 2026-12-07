@@ -4,19 +4,37 @@ import { filesCollection } from '#lib/mongo.server.js';
 import { ObjectId } from 'mongodb';
 import { auth } from '#lib/auth.server.js';
 
+function getFolder(contentType) {
+	if (contentType.startsWith('image/')) return 'image';
+	if (contentType.startsWith('audio/')) return 'audio';
+	if (contentType.startsWith('video/')) return 'video';
+	if (contentType === 'application/pdf') return 'pdf';
+	if (contentType.startsWith('text/')) return 'text';
+	return null; // anything else isn't allowed
+}
+
+// file upload
 export async function POST({ request }) {
     const { filename, contentType } = await request.json();
     const _id = new ObjectId();
 
-    const folder = contentType?.split('/')[0];
-    if (!['audio', 'image', 'video'].includes(folder)) {
-        error(400, 'Only audio, image, and video files are allowed');
-    }
+    
+    const folder = getFolder(contentType || '');
+	if (!folder) {
+        error(400, 'Only audio, image, PDF, text, and video files are allowed');
+	}
+
+// commented out during merge just in case
+//     const folder = contentType?.split('/')[0];
+//     if (!['audio', 'image', 'video'].includes(folder)) {
+//         error(400, 'Only audio, image, and video files are allowed');
+//     }
 
     const session = await auth.api.getSession({
         headers: request.headers,
     });
     let userId = session?.user.id;
+
 
     const key = `${folder}/${_id}`;
 
@@ -35,6 +53,7 @@ export async function POST({ request }) {
     const url = await psUpload(key, contentType);
     return json({ url, key });
 }
+
 
 
 

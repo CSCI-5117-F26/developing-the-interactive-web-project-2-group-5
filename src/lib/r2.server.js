@@ -1,7 +1,7 @@
 // YE R2 HELPER
 
 import { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } from '$app/env/private';
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 //Presigned url, because bandwidth ptsd!!!
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
@@ -26,3 +26,5 @@ export function psUpload(key, contentType) {
 		{ expiresIn: 300 }
 	);
 }
+
+

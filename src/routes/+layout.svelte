@@ -40,10 +40,14 @@
 <!-- <MobileNavBar></MobileNavBar> -->
 
 <div class="layout">
+
 	{#if $session.data}
 		<DesktopNavBar></DesktopNavBar>
+    <h1>YE FILE UPLOAD:</h1>
+    <FileUpload onuploaded={(f) => console.log('saved:', f)} />
 		<MobileNavBar></MobileNavBar>
 	{/if}
+      
 	<main class="main">
 		{#if $session.data}
 			<div class="is-flex is-justify-context-center is-align-items-center">

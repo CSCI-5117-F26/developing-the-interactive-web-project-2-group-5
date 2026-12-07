@@ -79,7 +79,7 @@ attach to addbutton
                 <div class="file has-name is-fullwidth">
                 <label class="file-label">
                     <input name="fileUpload" class="file-input" type="file"  
-                    accept="audio/*,image/*,video/*"  onchange={filePreview}  />
+                    accept="audio/*,image/*,video/*,application/pdf,.pdf,text/*,.txt"  onchange={filePreview}  />
                     <span class="file-cta">
                     <span class="file-icon">
                         <i class="fas fa-upload"></i>
