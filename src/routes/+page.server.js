@@ -1,4 +1,5 @@
 import { getUnfile } from '#lib/mongo.server.js';
+import { redirect } from '@sveltejs/kit';
 import { auth } from '#lib/auth.server.js';
 
 export const load = async ({ request }) => {
@@ -10,9 +11,6 @@ export const load = async ({ request }) => {
 
     if (session) {
         userId = session.user.id;
-        
-        const unfiled = await getUnfile(userId);
-        console.log('Unfiled:', unfiled);
-        return { unfiled };
+        redirect(302, '/home')
     }
 };
