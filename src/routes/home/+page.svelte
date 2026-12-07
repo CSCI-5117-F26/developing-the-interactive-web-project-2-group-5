@@ -5,6 +5,7 @@
 	import Section from '#lib/components/Section.svelte';
 	import Button from '#lib/components/Button.svelte';
 	let { data } = $props();
+	
 	let worlds = $derived(data.worlds);
 	let unfiled = $derived(data.unfiled);
 </script>
@@ -20,7 +21,7 @@
 	{/each}
 
 	<h1 class="title">UNFILED</h1>
-	<ContentGrid contents={unfiled} />
+	<ContentGrid contents={unfiled}/>
 </div>
 
 <Button name="Add Stuff" />
