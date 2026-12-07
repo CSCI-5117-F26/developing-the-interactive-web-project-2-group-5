@@ -1,6 +1,5 @@
 <script>
 	// @ts-nocheck
-
 	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import temp from '#lib/assets/real_chungus.png';

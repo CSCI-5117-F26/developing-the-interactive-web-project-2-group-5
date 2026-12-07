@@ -4,6 +4,7 @@ desktop nav bar-->
 
 <script>
 	let { contents } = $props();
+	let world = $derived(contents.world);
 	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
 </script>
 
