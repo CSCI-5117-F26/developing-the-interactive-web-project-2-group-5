@@ -12,6 +12,7 @@ function getFolder(contentType) {
 	return null; // anything else isn't allowed
 }
 
+// file upload
 export async function POST({ request }) {
 	const { filename, contentType } = await request.json();
     const _id = new ObjectId();
@@ -38,6 +39,7 @@ export async function POST({ request }) {
 	const url = await psUpload(key, contentType);
 	return json({ url, key });
 }
+
 
 
 
