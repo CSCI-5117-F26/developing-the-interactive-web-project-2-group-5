@@ -24,8 +24,6 @@
 
 <div class="layout">
 	<DesktopNavBar></DesktopNavBar>
-	<h1>YE FILE UPLOAD:</h1>
-	<FileUpload onuploaded={(f) => console.log('saved:', f)} />
 
 	<main class="main">
 		{@render children()}
