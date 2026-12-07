@@ -1,14 +1,12 @@
 <script>
 	// @ts-nocheck
-
-	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
-	import Search from '../lib/components/Search.svelte';
-	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import temp from '#lib/assets/real_chungus.png';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
 	import { page } from '$app/state';
+	import Search from '#lib/components/Search.svelte';
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	import { authClient } from '#lib/auth.client.js';
@@ -19,6 +17,7 @@
 	let { children, data } = $props();
 	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
+	let worlds = $derived(data.worlds);
 </script>
 
 <svelte:head>
@@ -28,7 +27,6 @@
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
 	/>
 </svelte:head>
-
 {#if showCreateFolderModal}
 	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
 {:else if showFileUploadModal}
@@ -37,17 +35,13 @@
 
 <div class="columns"></div>
 
-<!-- <MobileNavBar></MobileNavBar> -->
-
 <div class="layout">
-
 	{#if $session.data}
-		<DesktopNavBar></DesktopNavBar>
-    <!-- <h1>YE FILE UPLOAD:</h1> -->
-    <!-- <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
-		<MobileNavBar></MobileNavBar>
+		<!-- <h1>YE FILE UPLOAD:</h1> -->
+		<!-- <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
+		<NavBar contents={worlds} />
 	{/if}
-      
+
 	<main class="main">
 		{#if $session.data}
 			<div class="is-flex is-justify-context-center is-align-items-center">
@@ -58,12 +52,19 @@
 			</div>
 		{/if}
 		{@render children()}
-		<AddButton />
+		<div class="add">
+			<AddButton />
+		</div>
 	</main>
 </div>
 
-
 <style>
+	.add {
+		position: fixed;
+		bottom: 20px;
+		right: 20px;
+		z-index: 100;
+	}
 	.layout {
 		display: flex;
 	}

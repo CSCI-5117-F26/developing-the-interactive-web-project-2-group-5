@@ -38,7 +38,7 @@
 		"@tiptap/extension-text-style": "^3.35.1",
 		"@tiptap/starter-kit": "^3.35.1",
 		"@vercel/functions": "^3.11.3",
-		"better-auth": "^1.7.29",
+		"better-auth": "^1.7.30",
 		"mongodb": "^7.9.1"
 	}
 }

@@ -6,17 +6,12 @@
 		{ label: 'New folder', href: '?modal=create-folder' },
 		{ label: 'New relationship', href: '?modal=create-relationship', disabled: true },
 		{ label: 'File upload', href: '?modal=file-upload' },
-		{ label: 'Add existing', href: '?modal=add-existing', disabled: true },
+		{ label: 'Add existing', href: '?modal=add-existing', disabled: true }
 	];
 </script>
 
 {#snippet addTrigger({ toggleDropdown })}
-	<button
-		type="button"
-		class="button is-circle"
-		aria-label="Add"
-		onclick={toggleDropdown}
-	>
+	<button type="button" class="button is-circle" aria-label="Add" onclick={toggleDropdown}>
 		<span class="icon">
 			<i class="fas fa-plus" aria-hidden="true"></i>
 		</span>

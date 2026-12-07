@@ -5,14 +5,13 @@
 	import Section from '#lib/components/Section.svelte';
 	import Button from '#lib/components/Button.svelte';
 	let { data } = $props();
-	
+
 	let worlds = $derived(data.worlds);
 	let unfiled = $derived(data.unfiled);
 </script>
 
 <!-- I am not including navbar, desktop directory, search bar, and create new item btn; 
  I assume these are in layout.svelte and will exist across all pages -->
-
 <div class="section">
 	<Section></Section>
 	<h1 class="title">WORLDS</h1>
@@ -21,7 +20,7 @@
 	{/each}
 
 	<h1 class="title">UNFILED</h1>
-	<ContentGrid contents={unfiled}/>
+	<ContentGrid contents={unfiled} />
 </div>
 
 <Button name="Add Stuff" />
