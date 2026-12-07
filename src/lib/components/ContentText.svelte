@@ -7,14 +7,15 @@ Text content component that goes inside a folder
     extremely bare bones for now -->
 
 <script>
+	import Tiptap from "./Tiptap.svelte";
+
 
     let {content} = $props();
 
 
 </script>
+<p class="title is-5">{content.filename}</p>
 
-<div>
-    <p class="title is-5">{content.filename}</p>
-
-    <textarea class="textarea">{content.storage_link}</textarea>
+<div class="box">
+    <Tiptap item={content}></Tiptap>
 </div>
