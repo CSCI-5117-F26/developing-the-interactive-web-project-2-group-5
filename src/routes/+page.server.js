@@ -13,4 +13,8 @@ export const load = async ({ request }) => {
         userId = session.user.id;
         redirect(302, '/home')
     }
+    // console.log(folder_locations);
+    // console.log('Unfiled:', unfiled);
+    // TODO: double check this, this confusion is from a merge diana -> dev
+    // return { unfiled };
 };

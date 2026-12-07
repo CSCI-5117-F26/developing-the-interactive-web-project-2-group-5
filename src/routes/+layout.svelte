@@ -6,13 +6,19 @@
 	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import temp from '#lib/assets/real_chungus.png';
+	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
+	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
+	import { page } from '$app/state';
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	import { authClient } from '#lib/auth.client.js';
 	const session = $derived(authClient.useSession());
 
 	/** @type {{children: import('svelte').Snippet}} */
-	let { children } = $props();
+
+	let { children, data } = $props();
+	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
+	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
 </script>
 
 <svelte:head>
@@ -22,6 +28,16 @@
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
 	/>
 </svelte:head>
+
+{#if showCreateFolderModal}
+	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
+{:else if showFileUploadModal}
+	<FileUploadModal folders={data.folder_locations}></FileUploadModal>
+{/if}
+
+<div class="columns"></div>
+
+<!-- <MobileNavBar></MobileNavBar> -->
 
 <div class="layout">
 	{#if $session.data}
@@ -38,9 +54,10 @@
 			</div>
 		{/if}
 		{@render children()}
-		<AddButton></AddButton>
+		<AddButton />
 	</main>
 </div>
+
 
 <style>
 	.layout {
