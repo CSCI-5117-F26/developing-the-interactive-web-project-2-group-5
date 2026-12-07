@@ -35,6 +35,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 		contents = await response.json();
 	}
+	
 </script>
 
 <!-- Top level world folder (has img) -->
