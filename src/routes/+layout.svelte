@@ -13,6 +13,7 @@
 	let { children, data } = $props();
 	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
+	let worlds = $derived(data.worlds);
 </script>
 
 <svelte:head>
@@ -22,7 +23,6 @@
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
 	/>
 </svelte:head>
-
 {#if showCreateFolderModal}
 	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
 {:else if showFileUploadModal}
@@ -32,7 +32,7 @@
 <div class="columns"></div>
 
 <div class="layout">
-	<NavBar></NavBar>
+	<NavBar contents={worlds} />
 
 	<main class="main">
 		{@render children()}

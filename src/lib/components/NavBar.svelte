@@ -3,7 +3,8 @@
 desktop nav bar-->
 
 <script>
-	// let { content } = $props();
+	let { contents } = $props();
+	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
 </script>
 
 <div class=" content">
@@ -15,7 +16,9 @@ desktop nav bar-->
 			<p class="menu-label">Worlds</p>
 
 			<ul class="menu-list">
-				<li>sdfds</li>
+				{#each contents as world (world._id['$oid'])}
+					<NavOnlyContCardFolder content={world} />
+				{/each}
 			</ul>
 		</div>
 	</aside>
