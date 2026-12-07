@@ -6,13 +6,13 @@ desktop nav bar-->
 	// let { content } = $props();
 </script>
 
-<div class=" content">
+<div class="content is-hidden-mobile">
+	<h1 class="m-4">CURIO</h1>
 	<aside class="menu">
 		<a href="/home" class="menu-label">Home</a>
 		<a class="menu-label" href="/recent">Recent</a>
 		<a class="menu-label" href="/starred">Starred</a>
 		<p class="menu-label">Worlds</p>
-
 		<ul class="menu-list">
 			<li>sdfds</li>
 		</ul>
@@ -30,6 +30,8 @@ desktop nav bar-->
 	}
 
 	.content {
+		position:sticky;
+		top:0;
 		background-color: aqua;
 		width: 15%;
 		display: flex;

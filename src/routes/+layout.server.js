@@ -1,7 +1,16 @@
 import { getReadablePaths } from '#lib/mongo.server.js';
+import { auth } from '#lib/auth.server.js';
 
-const userId = 1;
+export async function load({ request, params, locals }) {
+    let userId = null;
 
-export const load = async () => ({
-	folder_locations: await getReadablePaths(userId)
-});
+    const session = await auth.api.getSession({
+        headers: request.headers,
+    });
+
+    if (session) {
+        userId = session.user.id;
+
+		return { folder_locations: await getReadablePaths(userId)}
+	}
+}
