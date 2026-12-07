@@ -8,16 +8,16 @@ For the title and description in a folder view, text with edit button that bring
 
 	const folderId = folder._id.$oid;
 
-	// let text = $state()
-	// if (type == "filename") {
-	//     text = folder.filename
-	// } else if (type == "description") {
-	//     text = folder.description
-	// }
-	// else {
-	//     console.log("type passed to EditableFolderText is not 'filename' or 'description'")
-	// }
+	// let text = $state();
 	let text = $derived(folder.filename);
+
+	if (type == 'filename') {
+		text = folder.filename;
+	} else if (type == 'description') {
+		text = folder.description;
+	} else {
+		console.log("type passed to EditableFolderText is not 'filename' or 'description'");
+	}
 
 	let isEditing = $state(false);
 
