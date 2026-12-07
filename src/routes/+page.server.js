@@ -1,11 +1,18 @@
 import { getUnfile } from '#lib/mongo.server.js';
+import { auth } from '#lib/auth.server.js';
 
-const userId = 1;
+export const load = async ({ request }) => {
+    let userId = null;
 
-export const load = async () => {
-    const unfiled = await getUnfile(userId);
+    const session = await auth.api.getSession({
+        headers: request.headers,
+    });
 
-    console.log('Unfiled:', unfiled);
-
-    return { unfiled };
+    if (session) {
+        userId = session.user.id;
+        
+        const unfiled = await getUnfile(userId);
+        console.log('Unfiled:', unfiled);
+        return { unfiled };
+    }
 };

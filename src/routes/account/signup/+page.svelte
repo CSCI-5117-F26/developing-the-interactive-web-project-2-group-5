@@ -4,6 +4,11 @@
 	import Input from '#lib/components/Input.svelte';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 
+	const session = $derived(authClient.useSession());
+	if (session.data) {
+		goto('/home');
+	}
+
 	const ERROR_CODES = {
 		INVALID_EMAIL: 'Invalid email',
 		VALIDATION_ERROR: 'Invalid email',

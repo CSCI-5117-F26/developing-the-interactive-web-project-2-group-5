@@ -1,17 +1,25 @@
 //load function used db functions to read data
 import { error } from '@sveltejs/kit';
 import { getFolder, getByFilepath } from '#lib/mongo.server.js';
+import { auth } from '#lib/auth.server.js';
 
-export async function load({params, locals}) {
-    const user = 1
+export async function load({ request, params, locals }) {
+    let userId = null;
 
-    const result = await getFolder(params.id, user);
+    const session = await auth.api.getSession({
+        headers: request.headers,
+    });
 
-    //starting path of subfolders
-    const id = result._id.$oid
-    const path = result.filepath + id + "/"
+    if (session) {
+        userId = session.user.id;
+        const result = await getFolder(params.id, userId);
 
-    const subfolders = await getByFilepath(user, path)
+        //starting path of subfolders
+        const id = result._id.$oid
+        const path = result.filepath + id + "/"
 
-    return {folder: result, subfolders: subfolders};
+        const subfolders = await getByFilepath(userId, path)
+
+        return { folder: result, subfolders: subfolders };
+    }
 }

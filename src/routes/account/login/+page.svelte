@@ -11,8 +11,8 @@
 	let isFormValid = $derived(email && password);
 
 	const ERROR_CODES = {
-		"INVALID_EMAIL": "Invalid email.",
-		"INVALID_EMAIL_OR_PASSWORD": "Incorrect email or password."
+		INVALID_EMAIL: 'Invalid email.',
+		INVALID_EMAIL_OR_PASSWORD: 'Incorrect email or password.'
 	};
 
 	let invalid = $state(false);

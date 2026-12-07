@@ -14,7 +14,8 @@ export async function handle({ event, resolve }) {
   if (session) {
     event.locals.session = session.session;
     event.locals.user = session.user;
-  } else {
+  } 
+  else {
     event.locals.session = null;
     event.locals.user = null;
   }

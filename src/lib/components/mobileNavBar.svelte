@@ -2,7 +2,7 @@
 @component
 mobile navbar
 -->
-<nav class="p-4 is-flex is-justify-content-space-around is-align-items-center mobile-nav">
+<nav class="p-4 is-flex is-justify-content-space-around is-align-items-center is-hidden-tablet is-hidden-desktop mobile-nav">
 	<a href="/home">Home</a>
 	<a href="/recent">Recent</a>
 	<a href="/starred">Starred</a>
