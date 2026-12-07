@@ -24,12 +24,10 @@ For the title and description in a folder view, text with edit button that bring
         const response = await fetch(`/api/update_folder`, {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({id: folderId, type: type, text: text})
+            body: JSON.stringify({id: folderId, data: {[type]: text}})
         })
-        if (response.ok){
-            const {updated_content} = await response.json();
-            text = updated_content
-        } else {
+
+        if (!response.ok){
             error(500, "Failed to update text")
         }
 
