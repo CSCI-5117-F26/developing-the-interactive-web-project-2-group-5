@@ -12,12 +12,13 @@ desktop nav bar-->
 		<a href="/home" class="menu-label">Home</a>
 		<a class="menu-label" href="/recent">Recent</a>
 		<a class="menu-label" href="/starred">Starred</a>
+		<hr class="" />
 		<div class="worlds">
 			<p class="menu-label">Worlds</p>
 
 			<ul class="menu-list">
 				{#each contents as world (world._id['$oid'])}
-					<NavOnlyContCardFolder content={world} />
+					<li><NavOnlyContCardFolder content={world} /></li>
 				{/each}
 			</ul>
 		</div>
@@ -28,11 +29,14 @@ desktop nav bar-->
 	@media screen and (min-width: 768px) {
 		.menu-label {
 			display: block;
-			margin: 0;
+			margin: 2rem;
 			align-items: stretch;
 		}
 		.menu {
 			padding: 20px;
+		}
+		li {
+			list-style: none;
 		}
 
 		.content {

@@ -43,7 +43,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	<button class="folder-header" type="button" onclick={toggleFolder}>
 		<div>
 			<!-- TODO: Link to world page -->
-			<a href="/folder/{content._id.$oid}" class="">{content.filename}</a>
+			<a href="/folder/{content._id.$oid}" class="is-size-7">{content.filename}</a>
 		</div>
 
 		<div class="level-right">
@@ -58,12 +58,11 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			<NavOnlyContCardFolder content={item} />
 		{/each}
 	{/if}
-	<!-- nested directory cards (no img) -->
 {:else}
 	<button class="folder-header" type="button" onclick={toggleFolder} disabled={!isFolder}>
 		<div>
 			<!-- TODO: Link to obj page -->
-			<p class="">{content.filename}</p>
+			<p class="is-size-7">{content.filename}</p>
 		</div>
 
 		{#if isFolder}
