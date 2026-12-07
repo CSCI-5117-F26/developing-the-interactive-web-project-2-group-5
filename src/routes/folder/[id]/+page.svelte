@@ -38,9 +38,9 @@
 {#each subfolders as subfolder}
     {#if subfolder.filetype == "text/richtext"}
         <ContentText content={subfolder}></ContentText>
-    {:else if subfolder.filetype in ["folder/item", "folder/character", "folder/location"]}
-        <ContentCardFolder content={subfolder}></ContentCardFolder>
-    {:else}
+    {:else if ["items", "characters", "locations"].includes(subfolder.filename)}
         <ContentCarousel content={subfolder}></ContentCarousel>
+    {:else}
+        <ContentCardFolder content={subfolder}></ContentCardFolder>
     {/if}
 {/each}
