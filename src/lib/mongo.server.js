@@ -1,6 +1,7 @@
 import { MONGO_MONGODB_URI } from '$app/env/private';
 import { BSON, MongoClient } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
+import { error } from "@sveltejs/kit";
 
 export const EJSON = BSON.EJSON;
 
@@ -8,6 +9,8 @@ export const mongo_client = new MongoClient(MONGO_MONGODB_URI);
 attachDatabasePool(mongo_client);
 
 export const db = mongo_client.db('project2')
+
+// --------------------- GET ---------------------
 
 export async function getWorlds(userId) {
     const worlds = await db.collection('objects').find({
@@ -35,6 +38,61 @@ export async function getUnfile(userId) {
         user_id: userId
     }).toArray();
     return files.map((files) => EJSON.serialize(files));
+}
+
+export async function filesCollection() {
+	return db.collection('objects');
+}
+
+
+//get a folder and the information in that object
+export async function getFolder(id, user_id) {
+    const bson_id = EJSON.deserialize({$oid:id})
+
+    const result = await db.collection("objects").findOne({_id: bson_id, user_id: user_id})
+
+    if (result) {
+        return EJSON.serialize(result)
+    }
+    else {
+        error(404, "Not Found")
+    }
+}
+
+// --------------------- UPDATE ---------------------
+
+export async function updateFolderFilename(id, userId, text) {
+    const bson_id = EJSON.deserialize({$oid:id})
+
+    const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
+        {$set:
+            {filename: text}
+        }
+    )
+
+    if (result) {
+        return EJSON.serialize(result)
+    }
+    else {
+        error(500, "Database update failure")
+    }
+}
+
+export async function updateFolderDescription(id, userId, text) {
+    const bson_id = EJSON.deserialize({$oid:id})
+
+    const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
+        {$set:
+            {description: text}
+        }
+    )
+
+    if (result) {
+        return EJSON.serialize(result)
+    }
+    else {
+        error(500, "Database update failure")
+    }
 }
 
 /*

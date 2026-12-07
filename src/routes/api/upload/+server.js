@@ -1,0 +1,34 @@
+import { json, error } from '@sveltejs/kit';
+import { psUpload } from '#lib/r2.server.js';
+import { filesCollection } from '#lib/mongo.server.js';
+import { ObjectId } from 'mongodb';
+
+export async function POST({ request }) {
+	const { filename, contentType } = await request.json();
+    const _id = new ObjectId();
+    
+    const folder = contentType?.split('/')[0];
+	if (!['audio', 'image', 'video'].includes(folder)) {
+        error(400, 'Only audio, image, and video files are allowed');
+	}
+
+    const key = `${folder}/${_id}`;
+
+	const files = await filesCollection();
+	await files.insertOne({
+        _id,
+        user_id: 1, //replace when auth's in !!!!
+        filename: filename,
+        filepath: '/unfiled/', // so getUnfile() picks it up
+        filetype: contentType,
+        storage_key: key,
+        created_at: new Date(),
+        accessed_at: new Date()
+    });
+
+	const url = await psUpload(key, contentType);
+	return json({ url, key });
+}
+
+
+
