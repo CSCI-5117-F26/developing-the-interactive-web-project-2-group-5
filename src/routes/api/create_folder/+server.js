@@ -1,10 +1,12 @@
 import { error } from '@sveltejs/kit';
 import { createFolder } from '#lib/mongo.server.js';
-
-// TODO: replace this when auth is available
-const userId = 1;
+import { auth } from '#lib/auth.server.js';
 
 export async function POST({ request }) {
+	const session = await auth.api.getSession({
+		headers: request.headers,
+	});
+	let userId = session?.user.id;
 	let data;
 	try {
 		({ data } = await request.json());
