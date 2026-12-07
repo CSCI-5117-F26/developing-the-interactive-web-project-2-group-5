@@ -1,8 +1,7 @@
 <script>
 	// @ts-nocheck
 
-	import MobileNavBar from '#lib/components/mobileNavBar.svelte';
-	import DesktopNavBar from '#lib/components/DesktopNavBar.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
@@ -32,19 +31,24 @@
 
 <div class="columns"></div>
 
-<!-- <MobileNavBar></MobileNavBar> -->
-
 <div class="layout">
-	<DesktopNavBar></DesktopNavBar>
+	<NavBar></NavBar>
 
 	<main class="main">
 		{@render children()}
-		<AddButton />
+		<div class="add">
+			<AddButton />
+		</div>
 	</main>
 </div>
 
-
 <style>
+	.add {
+		position: fixed;
+		bottom: 20px;
+		right: 20px;
+		z-index: 100;
+	}
 	.layout {
 		display: flex;
 	}

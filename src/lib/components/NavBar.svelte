@@ -1,0 +1,66 @@
+<!--
+@component
+desktop nav bar-->
+
+<script>
+	// let { content } = $props();
+</script>
+
+<div class=" content">
+	<aside class="menu">
+		<a href="/home" class="menu-label">Home</a>
+		<a class="menu-label" href="/recent">Recent</a>
+		<a class="menu-label" href="/starred">Starred</a>
+		<div class="worlds">
+			<p class="menu-label">Worlds</p>
+
+			<ul class="menu-list">
+				<li>sdfds</li>
+			</ul>
+		</div>
+	</aside>
+</div>
+
+<style>
+	@media screen and (min-width: 768px) {
+		.menu-label {
+			display: block;
+			margin: 0;
+			align-items: stretch;
+		}
+		.menu {
+			padding: 20px;
+		}
+
+		.content {
+			width: 15%;
+			display: flex;
+			flex-direction: column;
+			min-height: 100dvh;
+			padding: 0;
+			margin: 0;
+		}
+	}
+	@media screen and (max-width: 768px) {
+		.menu {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			width: 100%;
+			padding: 15px;
+			display: flex;
+			flex-direction: row;
+			justify-content: space-evenly;
+			align-items: center;
+			z-index: 100;
+		}
+		.menu-label {
+			margin: 0 !important;
+			text-align: center;
+		}
+
+		.worlds {
+			display: none;
+		}
+	}
+</style>
