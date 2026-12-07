@@ -7,7 +7,7 @@
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
 	import { page } from '$app/state';
-	import SearchBar from '#lib/components/SearchBar.svelte';
+	import Search from '#lib/components/Search.svelte';
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	import { authClient } from '#lib/auth.client.js';
