@@ -1,6 +1,6 @@
 <script>
 	import { R2_PUBLIC_URL } from '$app/env/public';
-	import placeholder from '#lib/assets/real_chungus.png';
+	import realChungus from '#lib/assets/real_chungus.png';
 	let { item } = $props();
 
 	// imgs show themselves, folders/worlds show their preview imgs
@@ -9,12 +9,12 @@
 	);
 
 	// r2 public link
-	let imageSrc = $derived(imageKey ? `${R2_PUBLIC_URL}/${imageKey}` : placeholder);
+	let imageSrc = $derived(imageKey ? `${R2_PUBLIC_URL}/${imageKey}` : realChungus);
 
 	// in case link don't work (like if an upload fails)
 	function fallbackPlaceholder(e) {
-		if (e.currentTarget.src !== placeholder) {
-			e.currentTargtet.src = placeholder;
+		if (e.currentTarget.src !== realChungus) {
+			e.currentTargtet.src = realChungus;
 		}
 	}
 
