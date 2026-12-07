@@ -36,8 +36,9 @@
 	<NavBar contents={worlds} />
 
 	<main class="main">
-		{@render children()}
 		<SearchBar></SearchBar>
+
+		{@render children()}
 		<div class="add">
 			<AddButton />
 		</div>
