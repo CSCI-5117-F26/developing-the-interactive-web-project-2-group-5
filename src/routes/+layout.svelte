@@ -43,8 +43,8 @@
 
 	{#if $session.data}
 		<DesktopNavBar></DesktopNavBar>
-    <h1>YE FILE UPLOAD:</h1>
-    <FileUpload onuploaded={(f) => console.log('saved:', f)} />
+    <!-- <h1>YE FILE UPLOAD:</h1> -->
+    <!-- <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
 		<MobileNavBar></MobileNavBar>
 	{/if}
       
