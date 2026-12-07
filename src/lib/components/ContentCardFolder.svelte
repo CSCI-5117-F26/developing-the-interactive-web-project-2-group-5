@@ -20,7 +20,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		if (isWorld) return `/worlds/${content._id['$oid']}/`;
 
 		const parentPath = content.filepath ?? '/';
-		return `${parentPath}${content.filename}/`;
+		if (content.filetype == 'folder') return `${parentPath}${content.filename}/`;
+		return `${parentPath}${content._id.$oid}/`;
 	}
 
 	async function toggleFolder() {
