@@ -1,14 +1,16 @@
 import { getReadablePaths } from '#lib/mongo.server.js';
-import { getWorlds } from '#lib/mongo.server.js';
+import { auth } from '#lib/auth.server.js';
 
-const userId = 1;
+export async function load({ request, params, locals }) {
+    let userId = null;
 
-export const load = async () => {
-	folder_locations: await getReadablePaths(userId);
-	const worlds = await getWorlds(userId);
+    const session = await auth.api.getSession({
+        headers: request.headers,
+    });
 
-	// console.log(folder_locations);
-	// console.log('Unfiled:', unfiled);
-	console.log(worlds);
-	return { worlds };
-};
+    if (session) {
+        userId = session.user.id;
+
+		return { folder_locations: await getReadablePaths(userId)}
+	}
+}

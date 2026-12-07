@@ -31,6 +31,6 @@
 </script>
 
 <div>
-	<input type="file" accept="audio/*,image/*,video/*" onchange={upload} />
+	<input type="file" accept="audio/*,image/*,video/*,application/pdf,.pdf,text/*,.txt" onchange={upload} />
 	{#if status}<p>{status}</p>{/if}
 </div>
