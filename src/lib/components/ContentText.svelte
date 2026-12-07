@@ -14,9 +14,8 @@ Text content component that goes inside a folder
 
 
 </script>
+<p class="title is-5">{content.filename}</p>
 
-<div>
-    <p class="title is-5">{content.filename}</p>
-
-    <Tiptap></Tiptap>
+<div class="box">
+    <Tiptap item={content}></Tiptap>
 </div>

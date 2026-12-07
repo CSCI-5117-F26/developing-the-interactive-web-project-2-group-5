@@ -1,5 +1,5 @@
 <!-- https://github.com/Hemapoojitha-ch/HARMless-Tiptap-demo/blob/main/src/lib/Tiptap.svelte -->
- <!-- https://tiptap.dev/docs -->
+<!-- https://tiptap.dev/docs -->
 
 <script>
   import { onMount, onDestroy } from 'svelte'
@@ -15,6 +15,8 @@
   let isEditing = $state(false);
   let savedHTML = $state();
 
+  let { item } = $props()
+
   const extensions = [
         StarterKit,
         TaskItem.configure({ nested: true }), 
@@ -24,14 +26,12 @@
       ]
 
   onMount(() => {
+    savedHTML = generateHTML(item.text_JSON, extensions)
+
     editorState.editor = new Editor({
       element: element,
       extensions: extensions,
-      content: `
-        <h1>Hello Svelte! 🌍️ </h1>
-        <p>This editor is running in Svelte.</p>
-        <p>Select some text to see the bubble menu popping up.</p>
-      `,
+      content: savedHTML,
       onTransaction: ({ editor }) => {
         // Update the state signal to force a re-render
         editorState = { editor }
@@ -42,9 +42,22 @@
     editorState.editor?.destroy()
   })
 
-  function save() {
+  async function save() {
     if (!editorState.editor) return;
     const json = editorState.editor.getJSON();
+
+    const itemID = item._id.$oid
+
+    const response = await fetch(`/api/update_folder`, {
+            method: "PATCH",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({id: itemID, data: {text_JSON: json}})
+        })
+
+        if (!response.ok){
+            error(500, "Failed to update text")
+        }
+
     savedHTML = generateHTML(json, extensions);
     isEditing = false;
   }
