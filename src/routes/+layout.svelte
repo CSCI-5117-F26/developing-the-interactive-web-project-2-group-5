@@ -6,6 +6,7 @@
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
 	import { page } from '$app/state';
+	import SearchBar from '#lib/components/SearchBar.svelte';
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	/** @type {{children: import('svelte').Snippet}} */
@@ -36,6 +37,7 @@
 
 	<main class="main">
 		{@render children()}
+		<SearchBar></SearchBar>
 		<div class="add">
 			<AddButton />
 		</div>
