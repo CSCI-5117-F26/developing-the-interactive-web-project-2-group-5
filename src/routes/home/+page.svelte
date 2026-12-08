@@ -23,4 +23,3 @@
 	<ContentGrid contents={unfiled} />
 </div>
 
-<Button name="Add Stuff" />

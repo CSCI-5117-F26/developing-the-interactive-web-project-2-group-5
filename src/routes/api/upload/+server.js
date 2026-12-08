@@ -43,7 +43,7 @@ export async function POST({ request }) {
         _id,
         user_id: userId, //replace when auth's in !!!!
         filename: filename,
-        filepath: '/unfiled/', // so getUnfile() picks it up
+        filepath: ['/unfiled/'], // so getUnfile() picks it up
         filetype: contentType,
         storage_key: key,
         created_at: new Date(),
