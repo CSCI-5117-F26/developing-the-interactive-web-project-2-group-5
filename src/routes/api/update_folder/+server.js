@@ -5,7 +5,7 @@ import { auth } from '#lib/auth.server.js';
 // TODO: fix this when we have auth
 const userId = 1;
 
-export async function POST({ locals, request}) {
+export async function PATCH({ locals, request}) {
 
     const session = await auth.api.getSession({
         headers: request.headers,

@@ -33,20 +33,6 @@ For the title and description in a folder view, text with edit button that bring
             error(500, "Failed to update text")
         }
 
-      //merge weird commented this out will look later
-// 	async function update_text() {
-// 		const response = await fetch(`/api/update_folder`, {
-// 			method: 'PATCH',
-// 			headers: { 'Content-Type': 'application/json' },
-// 			body: JSON.stringify({ id: folderId, type: type, text: text })
-// 		});
-// 		if (response.ok) {
-// 			const { updated_content } = await response.json();
-// 			text = updated_content;
-// 		} else {
-// 			error(500, 'Failed to update text');
-// 		}
-
 		isEditing = false;
 	}
 </script>
