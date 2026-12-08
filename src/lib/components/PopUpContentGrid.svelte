@@ -23,6 +23,7 @@
 
 <style>
     .modal-wide {
+        /* TODO: make responsive, full width for mobile */
         --bulma-modal-content-width: 60rem
     }
 </style>

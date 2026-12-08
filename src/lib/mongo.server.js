@@ -99,29 +99,14 @@ export async function getReadablePaths(userId) {
 
 // --------------------- UPDATE ---------------------
 
-export async function updateFolderFilename(id, userId, text) {
+export async function updateFolder(id, userId, data) {
     const bson_id = EJSON.deserialize({$oid:id})
+
+    console.log(data)
 
     const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
         {$set:
-            {filename: text}
-        }
-    )
-
-    if (result) {
-        return EJSON.serialize(result)
-    }
-    else {
-        error(500, "Database update failure")
-    }
-}
-
-export async function updateFolderDescription(id, userId, text) {
-    const bson_id = EJSON.deserialize({$oid:id})
-
-    const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
-        {$set:
-            {description: text}
+            data // a statement like: {description: "cool stuff"}
         }
     )
 

@@ -12,7 +12,6 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let { content } = $props();
 	let isOpen = $state(false);
 	let contents = $state([]);
-
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isWorld = $derived(content.filetype === 'folder/world');
 
