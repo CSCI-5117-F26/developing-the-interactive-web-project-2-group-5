@@ -14,7 +14,7 @@
 	// in case link don't work (like if an upload fails)
 	function fallbackPlaceholder(e) {
 		if (e.currentTarget.src !== realChungus) {
-			e.currentTargtet.src = realChungus;
+			e.currentTarget.src = realChungus;
 		}
 	}
 
