@@ -43,12 +43,13 @@
 
 	{#if $session.data}
 		<DesktopNavBar></DesktopNavBar>
-    <!-- <h1>YE FILE UPLOAD:</h1> -->
-    <!-- <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
 		<MobileNavBar></MobileNavBar>
+		
 	{/if}
       
 	<main class="main">
+		<h1>YE FILE UPLOAD:</h1>
+    <FileUpload onuploaded={(f) => console.log('saved:', f)} />
 		{#if $session.data}
 			<div class="is-flex is-justify-context-center is-align-items-center">
 				<Search></Search>
