@@ -21,7 +21,7 @@
 		align-items: flex-start;
 		width: 100%;
 		top: 0; 
-		/* z-index: 100; */
+		z-index: 100;
 		background-color: transparent;
 	}
 </style>

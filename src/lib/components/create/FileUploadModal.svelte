@@ -131,7 +131,7 @@ attach to addbutton
     </section>
     <footer class="modal-card-foot">
       <div class="buttons">
-        <button class="button is-success" type="submit" form="create-file-form">Create File</button>
+        <button class="button is-primary" type="submit" form="create-file-form">Create File</button>
         <button class="button" type="button" onclick={closeModal}>Cancel</button>
           {#if submitError}
           <span class="help is-danger">{submitError}</span>
@@ -141,3 +141,9 @@ attach to addbutton
     </footer>
   </div>
 </div>
+
+<style>
+  .modal{
+    z-index: 101;
+  }
+</style>
