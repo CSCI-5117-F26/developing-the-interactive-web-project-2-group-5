@@ -9,7 +9,7 @@
 	);
 
 	// r2 public link
-	let imageSrc = $derived(imageKey ? `${R2_PUBLIC_URL}${imageKey}` : realChungus);
+	let imageSrc = $derived(imageKey ? `${R2_PUBLIC_URL}/${imageKey}` : realChungus);
 
 	// in case link don't work (like if an upload fails)
 	function fallbackPlaceholder(e) {
