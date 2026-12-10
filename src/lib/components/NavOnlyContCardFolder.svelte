@@ -37,7 +37,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 </script>
 
 <!-- Top level world folder (has img) -->
-{#if isWorld}
+{#if isFolder}
 	<!-- https://bulma.io/documentation/components/card/ -->
 
 	<button class="folder-header" type="button" onclick={toggleFolder}>
@@ -58,10 +58,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			<NavOnlyContCardFolder content={item} />
 		{/each}
 	{/if}
-{:else}
+<!-- {:else}
 	<button class="folder-header" type="button" onclick={toggleFolder} disabled={!isFolder}>
 		<div>
-			<!-- TODO: Link to obj page -->
+			<!-- TODO: Link to obj page 
 			<p class="is-size-7">{content.filename}</p>
 		</div>
 
@@ -77,8 +77,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		{#each contents as item (item._id.$oid)}
 			<NavOnlyContCardFolder content={item} />
 		{/each}
-	{/if}
-{/if}
+	{/if}-->
+{/if} 
 
 <style>
 	.folder-header {

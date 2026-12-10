@@ -33,8 +33,6 @@
 	<FileUploadModal folders={data.folder_locations}></FileUploadModal>
 {/if}
 
-<div class="columns"></div>
-
 <div class="layout">
 	{#if $session.data}
 		<!-- <h1>YE FILE UPLOAD:</h1>  -->
@@ -61,8 +59,8 @@
 <style>
 	.add {
 		position: fixed;
-		bottom: 20px;
-		right: 20px;
+		bottom: 5rem;
+		right: 5rem;
 		z-index: 100;
 	}
 	.layout {

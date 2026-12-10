@@ -1,6 +1,6 @@
 <script>
 	import heroImg from '#lib/assets/HeroImg.webp';
-    import { enhance } from '$app/forms';
+	import { enhance } from '$app/forms';
 	let { children } = $props();
 </script>
 
@@ -20,5 +20,8 @@
 <style>
 	.container {
 		height: 100vh;
+	}
+	.columns {
+		margin: 0%;
 	}
 </style>
