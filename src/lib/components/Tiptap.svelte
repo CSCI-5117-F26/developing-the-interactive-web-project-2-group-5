@@ -15,6 +15,8 @@
   let isEditing = $state(false);
   let savedHTML = $state();
 
+  let textStyleActive = $state("");
+
   let { item } = $props()
 
   const extensions = [
@@ -22,7 +24,9 @@
         TaskItem.configure({ nested: true }), 
         TaskList,
         TextStyle.configure({ types: [ListItem.name] }),
-        TextAlign
+        TextAlign.configure({
+          types: ['heading', 'paragraph'],
+        })
       ]
 
   onMount(() => {
@@ -64,150 +68,402 @@
 
 </script>
 
-{#if isEditing}
-    <button onclick={save}>Save</button>
-    <button onclick={() => {isEditing = false}}>Cancel</button>
-{:else}
-    <button onclick={() => {isEditing = true}}>Edit</button>
-    <article class="tiptap content">{@html savedHTML}</article>
-        
-{/if}
+<div class="mb-5">
+  {#if isEditing}
+      <button class="button" onclick={save}>Save</button>
+      <button class="button" onclick={() => {isEditing = false}}>Cancel</button>
+  {:else}
+      <button class="button" onclick={() => {isEditing = true}}>Edit</button>
+      <article class="tiptap content">{@html savedHTML}</article>
+          
+  {/if}
+</div>
 
 <div style="position: relative" class="app" hidden={!isEditing}>
   {#if editorState.editor}
-    <div class="fixed-menu">
-      <button 
-        onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 1 }).run()}
-        class:active={editorState.editor.isActive('heading', { level: 1 })}
-      >
-        H1
-      </button>
+    <!-- desktop editor bar -->
+    <div class="fixed-menu columns is-mobile is-hidden-mobile">
 
       <button
-        onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 2 }).run()}
-        class:active={editorState.editor.isActive('heading', { level: 2 })}
+        class="button is-text"
+        title="Undo"
+        onclick={() => editorState.editor?.chain().focus().undo().run()}
+        disabled={!editorState.editor.can().chain().focus().undo().run()}
+        aria-label="undo"
       >
-        H2
-      </button>
-
-      <button 
-        onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 3 }).run()}
-        class:active={editorState.editor.isActive('heading', { level: 3 })}
-      >
-        H3
-      </button>
-
-      <button
-        onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 4 }).run()}
-        class:active={editorState.editor.isActive('heading', { level: 4 })}
-      >
-        H4
-      </button>
-
-      <button onclick={() => editorState.editor?.chain().focus().setParagraph().run()} class:active={editorState.editor.isActive('paragraph')}>
-        P
-      </button>
-
-      <button
-        onclick={() => console.log && editorState.editor?.chain().focus().toggleBold().run()}
-        disabled={!editorState.editor.can().chain().focus().toggleBold().run()}
-        class={editorState.editor.isActive("bold") ? "active" : ""}
-      >
-        Bold
-      </button>
-
-      <button
-        onclick={() => editorState.editor?.chain().focus().toggleItalic().run()}
-        disabled={!editorState.editor.can().chain().focus().toggleItalic().run()}
-        class={editorState.editor.isActive("italic") ? "active" : ""}
-      >
-        Italic
+        <span class="icon"><i class="fas fa-solid fa-arrow-rotate-left"></i></span>
       </button>
       
       <button
+        class="button is-text"
+        title="Redo"
+        onclick={() => editorState.editor?.chain().focus().redo().run()}
+        disabled={!editorState.editor.can().chain().focus().redo().run()}
+        aria-label="redo"
+      >
+        <span class="icon"><i class="fas fa-solid fa-arrow-rotate-right"></i></span>
+      </button>
+
+        <button 
+          class="button is-text"
+          title="Heading 1"
+          onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 1 }).run()}
+          class:active="{editorState.editor.isActive('heading', { level: 1 })}"
+        >
+          H1
+        </button>
+
+        <button
+          class="button is-text"
+          title="Heading 2"
+          onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 2 }).run()}
+          class:active="{editorState.editor.isActive('heading', { level: 2 })}"
+        >
+          H2
+        </button>
+
+        <button 
+          class="button is-text"
+          title="Heading 3"
+          onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 3 }).run()}
+          class:active="{editorState.editor.isActive('heading', { level: 3 })}"
+        >
+          H3
+        </button>
+
+        <button
+          class="button is-text"
+          title="Heading 4"
+          onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 4 }).run()}
+          class:active="{editorState.editor.isActive('heading', { level: 4 })}"
+        >
+          H4
+        </button>
+
+        <button class="button is-text" title="Paragraph" onclick={() => editorState.editor?.chain().focus().setParagraph().run()} class:active={editorState.editor.isActive('paragraph')}>
+          P
+        </button>
+
+      <button
+        title="Bold"
+        onclick={() => console.log && editorState.editor?.chain().focus().toggleBold().run()}
+        disabled={!editorState.editor.can().chain().focus().toggleBold().run()}
+        class="{editorState.editor.isActive("bold") ? "active" : ""} button is-text"
+        aria-label="bold"
+      >
+        <span class="icon"><i class="fas fa-solid fa-bold"></i></span>
+      </button>
+
+      <button
+        title="Italic"
+        onclick={() => editorState.editor?.chain().focus().toggleItalic().run()}
+        disabled={!editorState.editor.can().chain().focus().toggleItalic().run()}
+        class="{editorState.editor.isActive("italic") ? "active" : ""} button is-text"
+        aria-label="italic"
+      >
+        <span class="icon"><i class="fas fa-solid fa-italic"></i></span>
+      </button>
+      
+      <button
+        title="Underline"
         onclick={() => editorState.editor?.chain().focus().toggleUnderline().run()}
         disabled={!editorState.editor.can().chain().focus().toggleUnderline().run()}
-        class={editorState.editor.isActive("underline") ? "active" : ""}
+        class="{editorState.editor.isActive("underline") ? "active" : ""} button is-text"
+        aria-label="underline"
       >
-        Underline
+        <span class="icon"><i class="fas fa-solid fa-underline"></i></span>
       </button>
 
-      <button
+      <button 
+        title="Strikethrough"
         onclick={() => editorState.editor?.chain().focus().toggleStrike().run()}
         disabled={!editorState.editor.can().chain().focus().toggleStrike().run()}
-        class={editorState.editor.isActive("strike") ? "active" : ""}
+        class="{editorState.editor.isActive("strike") ? "active" : ""} button is-text"
+        aria-label="strike-through"
       >
-        Strike
+        <span class="icon"><i class="fa-solid fa-strikethrough"></i></span>
       </button>
 
-      <button
+
+      <button 
+        title="Bulleted List"
         onclick={() => editorState.editor?.chain().focus().toggleBulletList().run()}
-        class={editorState.editor.isActive("bulletList") ? "active" : ""}
+        class="{editorState.editor.isActive("bulletList") ? "active" : ""} button is-text"
+        aria-label="bulleted list"
       >
-        Bullet list
+        <span class="icon"><i class="fas fa-solid fa-list-ul"></i></span>
       </button>
 
       <button
+        title="Ordered List"
         onclick={() => editorState.editor?.chain().focus().toggleOrderedList().run()}
-        class={editorState.editor.isActive("orderedList") ? "active" : ""}
+        class="{editorState.editor.isActive("orderedList") ? "active" : ""} button is-text"
+        aria-label="ordered list"
       >
-        Ordered list
+        <span class="icon"><i class="fas fa-solid fa-list-ol"></i></span>
       </button>
 
-      <button
+      <!-- TODO: make it not look weird, if successful add to the mobile bar -->
+      <!-- <button
+        title="Task List"
         onclick={() => editorState.editor?.chain().focus().toggleTaskList().run()}
-        class={editorState.editor.isActive("taskList") ? "active" : ""}
+        class="{editorState.editor.isActive("taskList") ? "active" : ""} button is-text"
+        aria-label="task list"
       >
-        Task list
-      </button>
+        <span class="icon"><i class="fas fa-solid fa-list-check"></i></span>
+      </button> -->
 
       <button
+        title="Blockquote"
         onclick={() => editorState.editor?.chain().focus().toggleBlockquote().run()}
-        class={editorState.editor.isActive("blockquote") ? "active" : ""}
+        class="{editorState.editor.isActive("blockquote") ? "active" : ""} button is-text"
       >
         Blockquote
       </button>
 
-      <button onclick={() => editorState.editor?.chain().focus().setHorizontalRule().run()}>
+      <button class="button is-text" title="Horizontal Rule" onclick={() => editorState.editor?.chain().focus().setHorizontalRule().run()}>
         Horizontal rule
       </button>
 
       <button
-        onclick={() => editorState.editor?.chain().focus().undo().run()}
-        disabled={!editorState.editor.can().chain().focus().undo().run()}
-      >
-        Undo
-      </button>
-      
-      <button
-        onclick={() => editorState.editor?.chain().focus().redo().run()}
-        disabled={!editorState.editor.can().chain().focus().redo().run()}
-      >
-        Redo
-      </button>
-
-      <button
+        title="Align Left"
         onclick={() => editorState.editor?.chain().focus().setTextAlign('left').run()}
-        class={editorState.editor.isActive({ textAlign: 'left' }) ? "active" : ""}
+        class="{editorState.editor.isActive({ textAlign: 'left' }) ? "active" : ""} button is-text"
+        aria-label="align left"
       >
-        Left
+        <span class="icon"><i class="fas fa-solid fa-align-left"></i></span>
       </button>
 
       <button
+        title="Align Center"
         onclick={() => editorState.editor?.chain().focus().setTextAlign('center').run()}
-        class={editorState.editor.isActive({ textAlign: 'center' }) ? "active" : ""}
+        class="{editorState.editor.isActive({ textAlign: 'center' }) ? "active" : ""} button is-text"
+        aria-label="align center"
       >
-        Center
+        <span class="icon"><i class="fas fa-solid fa-align-center"></i></span>
       </button>
 
       <button
+        title="Align right"
         onclick={() => editorState.editor?.chain().focus().setTextAlign('right').run()}
-        class={editorState.editor.isActive({ textAlign: 'right' }) ? "active" : ""}
+        class="{editorState.editor.isActive({ textAlign: 'right' }) ? "active" : ""} button is-text"
+        aria-label="align right"
       >
-        Right
+        <span class="icon"><i class="fas fa-solid fa-align-right"></i></span>
       </button>
       
     </div>
+
+
+
+
+
+    
+    <div class="columns is-mobile sticky is-vcentered is-1 is-hidden-tablet" style="width: 90%;">
+      <div class="column" style="width: 80%;">
+          <!-- mobile editor bar -->
+          <div class="fixed-menu columns is-mobile scroll">
+
+            <button
+              class="button is-text"
+              title="Undo"
+              onclick={() => editorState.editor?.chain().focus().undo().run()}
+              disabled={!editorState.editor.can().chain().focus().undo().run()}
+              aria-label="undo"
+            >
+              <span class="icon"><i class="fas fa-solid fa-arrow-rotate-left"></i></span>
+            </button>
+            
+            <button
+              class="button is-text"
+              title="Redo"
+              onclick={() => editorState.editor?.chain().focus().redo().run()}
+              disabled={!editorState.editor.can().chain().focus().redo().run()}
+              aria-label="redo"
+            >
+              <span class="icon"><i class="fas fa-solid fa-arrow-rotate-right"></i></span>
+            </button>
+
+            <button
+              title="Bold"
+              onclick={() => console.log && editorState.editor?.chain().focus().toggleBold().run()}
+              disabled={!editorState.editor.can().chain().focus().toggleBold().run()}
+              class="{editorState.editor.isActive("bold") ? "active" : ""} button is-text"
+              aria-label="bold"
+            >
+              <span class="icon"><i class="fas fa-solid fa-bold"></i></span>
+            </button>
+
+            <button
+              title="Italic"
+              onclick={() => editorState.editor?.chain().focus().toggleItalic().run()}
+              disabled={!editorState.editor.can().chain().focus().toggleItalic().run()}
+              class="{editorState.editor.isActive("italic") ? "active" : ""} button is-text"
+              aria-label="italic"
+            >
+              <span class="icon"><i class="fas fa-solid fa-italic"></i></span>
+            </button>
+            
+            <button
+              title="Underline"
+              onclick={() => editorState.editor?.chain().focus().toggleUnderline().run()}
+              disabled={!editorState.editor.can().chain().focus().toggleUnderline().run()}
+              class="{editorState.editor.isActive("underline") ? "active" : ""} button is-text"
+              aria-label="underline"
+            >
+              <span class="icon"><i class="fas fa-solid fa-underline"></i></span>
+            </button>
+
+            <button 
+              title="Strikethrough"
+              onclick={() => editorState.editor?.chain().focus().toggleStrike().run()}
+              disabled={!editorState.editor.can().chain().focus().toggleStrike().run()}
+              class="{editorState.editor.isActive("strike") ? "active" : ""} button is-text"
+              aria-label="strike-through"
+            >
+              <span class="icon"><i class="fa-solid fa-strikethrough"></i></span>
+            </button>
+
+
+            <button 
+              title="Bulleted List"
+              onclick={() => editorState.editor?.chain().focus().toggleBulletList().run()}
+              class="{editorState.editor.isActive("bulletList") ? "active" : ""} button is-text"
+              aria-label="bulleted list"
+            >
+              <span class="icon"><i class="fas fa-solid fa-list-ul"></i></span>
+            </button>
+
+            <button
+              title="Ordered List"
+              onclick={() => editorState.editor?.chain().focus().toggleOrderedList().run()}
+              class="{editorState.editor.isActive("orderedList") ? "active" : ""} button is-text"
+              aria-label="ordered list"
+            >
+              <span class="icon"><i class="fas fa-solid fa-list-ol"></i></span>
+            </button>
+
+            <button
+              title="Align Left"
+              onclick={() => editorState.editor?.chain().focus().setTextAlign('left').run()}
+              class="{editorState.editor.isActive({ textAlign: 'left' }) ? "active" : ""} button is-text"
+              aria-label="align left"
+            >
+              <span class="icon"><i class="fas fa-solid fa-align-left"></i></span>
+            </button>
+
+            <button
+              title="Align Center"
+              onclick={() => editorState.editor?.chain().focus().setTextAlign('center').run()}
+              class="{editorState.editor.isActive({ textAlign: 'center' }) ? "active" : ""} button is-text"
+              aria-label="align center"
+            >
+              <span class="icon"><i class="fas fa-solid fa-align-center"></i></span>
+            </button>
+
+            <button
+              title="Align right"
+              onclick={() => editorState.editor?.chain().focus().setTextAlign('right').run()}
+              class="{editorState.editor.isActive({ textAlign: 'right' }) ? "active" : ""} button is-text"
+              aria-label="align right"
+            >
+              <span class="icon"><i class="fas fa-solid fa-align-right"></i></span>
+            </button>
+
+          </div>
+      </div>
+
+      <div class="column is-one-fifth">
+          <!-- https://bulma.io/documentation/components/dropdown/ -->
+            <div style:display = inline>
+              <div class="dropdown is-right {textStyleActive}">
+              <div class="dropdown-trigger">
+                <button class="button" aria-haspopup="true" aria-controls="dropdown-menu" onclick={() => {
+                  if (textStyleActive == ""){
+                    textStyleActive = "is-active"
+                  }
+                  else {textStyleActive = ""}
+                }}>
+                  <span>More</span>
+                  <span class="icon is-small">
+                    <i class="fas fa-angle-down" aria-hidden="true"></i>
+                  </span>
+                </button>
+              </div>
+              <div class="dropdown-menu" id="dropdown-menu" role="menu" style="z-index: 2;">
+                <div class="dropdown-content">
+                  <div class="dropdown-item">
+                    <button
+                      class="button is-text"
+                      title="Heading 1"
+                      onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 1 }).run()}
+                      class:active={editorState.editor.isActive('heading', { level: 1 })}
+                    >
+                      H1
+                    </button>
+                  </div>
+                  <div class="dropdown-item">
+                    <button
+                      class="button is-text"
+                      title="Heading 2"
+                      onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 2 }).run()}
+                      class:active={editorState.editor.isActive('heading', { level: 2 })}
+                    >
+                      H2
+                    </button>
+                  </div>
+                  <div class="dropdown-item">
+                    <button
+                      class="button is-text"
+                      title="Heading 3"
+                      onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 3 }).run()}
+                      class:active={editorState.editor.isActive('heading', { level: 3 })}
+                    >
+                      H3
+                    </button>
+                  </div>
+                  <div class="dropdown-item">
+                    <button
+                      class="button is-text"
+                      title="Heading 4"
+                      onclick={() => editorState.editor?.chain().focus().toggleHeading({ level: 4 }).run()}
+                      class:active={editorState.editor.isActive('heading', { level: 4 })}
+                    >
+                      H4
+                    </button>
+                  </div>
+                  <div class="dropdown-item">
+                    <button  class="button is-text" title="Paragraph" onclick={() => editorState.editor?.chain().focus().setParagraph().run()} class:active={editorState.editor.isActive('paragraph')}>
+                      P
+                    </button>
+                  </div>
+
+                  <div class="dropdown-divider"></div>
+
+                  <div class="dropdown-item">
+                    <button
+                      title="Blockquote"
+                      onclick={() => editorState.editor?.chain().focus().toggleBlockquote().run()}
+                      class="{editorState.editor.isActive("blockquote") ? "active" : ""} button is-text"
+                    >
+                      Blockquote
+                    </button>
+                  </div>
+
+                  <div class="dropdown-item">
+                    <button class="button is-text" title="Horizontal Rule" onclick={() => editorState.editor?.chain().focus().setHorizontalRule().run()}>
+                      Horizontal rule
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+      </div>
+    </div>
+
+
+    
   {/if}
 
   <div class="content" bind:this={element}></div>
@@ -219,7 +475,23 @@
     color: white;
   }
 
-  button,
+  .scroll {
+    overflow-x: scroll;
+  }
+
+  .button {
+    --bulma-button-text-decoration: none;
+  }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 1;
+  }
+
+
+  /* button,
 input,
 select,
 textarea {
@@ -272,5 +544,5 @@ textarea {
       color: var(--white);
     }
   }
-}
+} */
 </style>
