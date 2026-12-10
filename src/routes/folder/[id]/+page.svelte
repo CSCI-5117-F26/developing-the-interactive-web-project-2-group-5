@@ -26,12 +26,12 @@
 
 <div id="foldername" class="container has-text-centered">
     <h1 class="title">
-        <EditableFolderText folder={folder} type="filename"></EditableFolderText>
+        <EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}></EditableFolderText>
     </h1>
 </div>
 
 <div id="description" class="container has-text-centered">
-     <p><EditableFolderText folder={folder} type="description"></EditableFolderText></p>
+     <p><EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}></EditableFolderText></p>
 </div>
 
 
