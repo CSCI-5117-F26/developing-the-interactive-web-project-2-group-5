@@ -74,12 +74,18 @@
     isEditing = false;
   }
 
+  function cancel() {
+    isEditing = false;
+
+    editorState.editor.commands.setContent(savedHTML)
+  }
+
 </script>
 
 <div class="mb-5">
   {#if isEditing}
       <button class="button" onclick={save}>Save</button>
-      <button class="button" onclick={() => {isEditing = false}}>Cancel</button>
+      <button class="button" onclick={cancel}>Cancel</button>
   {:else}
       <button class="button" onclick={() => {isEditing = true}}>Edit</button>
       <article class="tiptap content">{@html savedHTML}</article>
