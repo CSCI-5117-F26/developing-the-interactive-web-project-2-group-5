@@ -13,11 +13,14 @@
   let editorState = $state({editor: null})
 
   let isEditing = $state(false);
-  let savedHTML = $state();
 
   let textStyleActive = $state("");
 
   let { item } = $props()
+
+  let text = $derived(item.text_JSON)
+  let id = $derived(item._id.$oid)
+  let savedHTML = $derived(text);
 
   const extensions = [
         StarterKit,
@@ -30,7 +33,13 @@
       ]
 
   onMount(() => {
-    savedHTML = generateHTML(item.text_JSON, extensions)
+    if (!text){
+      savedHTML = '<p>Add text content here!</p>'
+    }
+    else {
+      savedHTML = generateHTML(text, extensions)
+    }
+
 
     editorState.editor = new Editor({
       element: element,
@@ -50,12 +59,11 @@
     if (!editorState.editor) return;
     const json = editorState.editor.getJSON();
 
-    const itemID = item._id.$oid
 
     const response = await fetch(`/api/update_folder`, {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({id: itemID, data: {text_JSON: json}})
+            body: JSON.stringify({id: id, data: {text_JSON: json}})
         })
 
         if (!response.ok){

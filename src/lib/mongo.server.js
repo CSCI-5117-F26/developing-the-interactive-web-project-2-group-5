@@ -190,6 +190,73 @@ export async function createFolder(userId, filename, folderType, parentId, descr
     return EJSON.serialize(folder);
 }
 
+export async function createTextContent(userId, filename, parentId) {
+    let parentpaths = ['/unfiled/'];
+
+    const parent = await getFolder(parentId, userId);
+
+    if (parent.filetype !== 'folder' && !parent.filetype.startsWith('folder/')) {
+        error(400, 'Parent is not a folder');
+    }
+
+    if (parent.filetype == 'folder/world') {
+        parentpaths = [`/worlds/${parentId}/`];
+    } 
+    else if (parent.filetype == 'folder') {
+        parentpaths = parent.filepath.map((path) => `${path}${parent.filename}/`);
+    } 
+    else {
+        parentpaths = parent.filepath.map((path) => {
+            return `${path}${parentId}/`;
+        });
+    }
+
+    let filepath = [];
+    let order;
+    for (const path of parentpaths) {
+        filepath.push(`${path}`);
+        order = await db.collection('objects').countDocuments({
+                user_id: userId,
+                filepath: path,
+                filetype: 'folder'
+            }) + 1
+    }
+
+    const default_text = {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Add text content here!"
+          }
+        ]
+      }
+    ]
+  }
+    
+    const object = {
+        user_id: userId,
+        filename,
+        filepath,
+        filetype: `text/richtext`,
+        created_at: new Date(),
+        accessed_at: new Date(),
+        text_JSON: default_text,
+        order: order
+    }
+
+    console.log("EOIFJEWO", object)
+
+    await db.collection('objects').insertOne(object);
+    return EJSON.serialize(object);
+}
+
 /*
 BIG NOTE!!!! for adding content
 export async function addContent(userId, params blah blah){

@@ -6,10 +6,15 @@
 	import ContentText from "#lib/components/ContentText.svelte";
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
 
+    import { page } from "$app/state";
+	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
+
     let { data } = $props()
 
     const folder = $derived(data.folder)
     const subfolders = $derived(data.subfolders)
+
+    let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
     
 </script>
 
@@ -44,3 +49,9 @@
         <ContentCardFolder content={subfolder}></ContentCardFolder>
     {/if}
 {/each}
+
+<a class="button" href="?modal=create-textContent">Create text content</a>
+
+{#if showCreateTextModal}
+    <CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>
+{/if}
