@@ -8,6 +8,7 @@
 
     import { page } from "$app/state";
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
+	import DeleteButton from "#lib/components/DeleteButton.svelte";
 
     let { data } = $props()
 
@@ -17,6 +18,8 @@
     let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
     
 </script>
+
+<DeleteButton folder={folder}></DeleteButton>
 
 <!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">

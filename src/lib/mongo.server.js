@@ -32,6 +32,22 @@ export async function getByFilepath(userId, filepath) {
 	return matching_objs.map((matching_objs) => EJSON.serialize(matching_objs));
 }
 
+//All folders that are under the given folder -- everything that starts with /filepath/
+export async function getAllSubfolders(userId, filepath) {
+
+    filepath = filepath.replaceAll("/", "\/")
+
+    let regex = new RegExp("^" + filepath)
+    
+	const filter = {
+		user_id: userId,
+		filepath: { $regex: regex }
+	};
+	const matching_objs = await db.collection('objects').find(filter).toArray();
+
+	return matching_objs.map((matching_objs) => EJSON.serialize(matching_objs));
+}
+
 export async function getUnfile(userId) {
     const files = await db.collection('objects').find({
         filepath: { $regex: '^/unfiled/' },
@@ -101,8 +117,6 @@ export async function getReadablePaths(userId) {
 
 export async function updateFolder(id, userId, data) {
     const bson_id = EJSON.deserialize({$oid:id})
-
-    console.log(data)
 
     const result = await db.collection("objects").updateOne({_id: bson_id, user_id: userId},
         {$set:
@@ -251,8 +265,6 @@ export async function createTextContent(userId, filename, parentId) {
         order: order
     }
 
-    console.log("EOIFJEWO", object)
-
     await db.collection('objects').insertOne(object);
     return EJSON.serialize(object);
 }
@@ -264,3 +276,41 @@ export async function addContent(userId, params blah blah){
     e.g. if parent filepath : ["/worlds/123/", "/worlds/1242/"], child now has filepath: ["/worlds/123/customfolder/", "/worlds/1242/customfolder/"]
 }
 */
+
+
+// --------------------- DELETE ---------------------
+
+export async function deleteObject(userId, objectId) {
+    const bson_id = EJSON.deserialize({$oid:objectId})
+
+    const query = {
+        user_id: userId,
+        _id: bson_id
+    }
+
+
+    const deletedObject = await db.collection('objects').findOneAndDelete(query);
+
+    if (!deletedObject) {
+        error(500, "Failed to delete object")
+    }
+    
+
+    let path = deletedObject.filepath[0] + deletedObject._id + "/"
+    let children = await getAllSubfolders(userId, path);
+
+    children.forEach(async (child) => {
+       const bson_id = EJSON.deserialize({$oid:child._id.$oid})
+
+        const query = {
+            user_id: userId,
+            _id: bson_id
+        }
+
+        const result = await db.collection('objects').deleteOne(query);
+
+        if (result.deletedCount !== 1) {
+            error(500, "Failed to delete object")
+        }
+    })
+}
