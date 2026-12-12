@@ -47,7 +47,9 @@
     {#if subfolder.filetype == "text/richtext"}
         <ContentText content={subfolder}></ContentText>
     {:else if ["items", "characters", "locations"].includes(subfolder.filename)}
-        <ContentCarousel content={subfolder}></ContentCarousel>
+        {#key subfolders}
+            <ContentCarousel content={subfolder}></ContentCarousel>
+        {/key}
     {:else}
         <ContentCardFolder content={subfolder}></ContentCardFolder>
     {/if}
