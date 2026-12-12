@@ -37,8 +37,8 @@
 
 <div class="layout">
 	{#if $session.data}
-		<!-- <h1>YE FILE UPLOAD:</h1> -->
-		<!-- <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
+		<!-- <h1>YE FILE UPLOAD:</h1>  -->
+		<!-- <FileUpload onuploaded={(f) => console.log('saved:', f)}  -->
 		<NavBar contents={worlds} />
 	{/if}
 
