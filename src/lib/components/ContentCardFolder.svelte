@@ -9,11 +9,12 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	import realChungus from '#lib/assets/real_chungus.png';
 	import { error } from '@sveltejs/kit';
 
-	let { content } = $props();
+	let { content, isTopLevel = false, parentId = null } = $props();
 	let isOpen = $state(false);
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isWorld = $derived(content.filetype === 'folder/world');
+	let isRichText = $derived(content.filetype === 'text/richtext');
 
 	function getContentsPath() {
 		if (isWorld) return `/worlds/${content._id['$oid']}/`;
@@ -24,8 +25,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	}
 
 	async function toggleFolder() {
-		isOpen = !isOpen;
-		if (isOpen == false) return;
+		if (isOpen == true) {
+			isOpen = !isOpen;
+			return;
+		}
 
 		const response = await fetch(
 			`/api/folder_structure?filepath=${encodeURIComponent(getContentsPath())}`
@@ -33,93 +36,133 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		if (!response.ok) error(500, "Couldn't load folder");
 
 		contents = await response.json();
+		isOpen = !isOpen;
 	}
 	
 </script>
 
-<!-- Top level world folder (has img) -->
-{#if isWorld}
-	<!-- https://bulma.io/documentation/components/card/ -->
+<!-- Top-level folders use a card, everything nested stays in the card and don't make new one -->
+{#if isTopLevel}
 	<div class="card">
-		<div class="card-content">
-			<button class="folder-header media" type="button" onclick={toggleFolder}>
-				<span class="media-left">
+		<div class="card-content p-3">
+			<div class="is-flex is-align-items-center folder-top-row">
+				<div class="is-hidden-mobile mr-3"> 
+					<!-- removing the folder pic from mobile view -->
 					<figure class="image is-48x48">
 						<img src={realChungus} alt="" />
 					</figure>
-				</span>
+				</div>
 
-				<span class="media-content">
-					<div class="level">
-						<div class="level-left">
-							<div class="level-item">
-								<div>
-									<!-- TODO: Link to world page -->
-									<a href="/folder/{content._id.$oid}" class="title is-5">{content.filename}</a>
+				<div class="is-flex-grow-1">
+					<a href="/folder/{content._id.$oid}" class="title is-5">{content.filename}</a>
+					{#if content.description}
+						<p class="subtitle is-6">{content.description}</p>
+					{/if}
+				</div>
 
-									{#if content.description}
-										<p class="subtitle is-6">{content.description}</p>
-									{/if}
-								</div>
-							</div>
-						</div>
-
-						<div class="level-right">
-							<span class="icon level-item">
-								<i class={isOpen ? 'fas fa-angle-up' : 'fas fa-angle-down'}></i>
-							</span>
-						</div>
-					</div>
-				</span>
-			</button>
+				<button
+					class="button is-white"
+					type="button"
+					onclick={toggleFolder}
+					aria-expanded={isOpen}
+					aria-label={isOpen}
+				>
+					<span class="icon">
+						<i class="fas fa-chevron-right"></i>
+					</span>
+				</button>
+			</div>
 
 			{#if isOpen}
-				{#each contents as item (item._id.$oid)}
-					<ContentCardFolder content={item} />
-				{/each}
+				<div class="folder-children">
+					{#if contents.length === 0}
+						<p class="has-text-grey is-size-7">Empty</p>
+					{:else}
+						{#each contents as item (item._id.$oid)}
+							<ContentCardFolder content={item} parentId={content._id.$oid} />
+						{/each}
+					{/if}
+				</div>
 			{/if}
 		</div>
 	</div>
-	<!-- nested directory cards (no img) -->
 {:else}
-	<div class="card">
-		<div class="card-content">
-			<button class="folder-header media" type="button" onclick={toggleFolder} disabled={!isFolder}>
-				<span class="media-content">
-					<div class="level">
-						<div class="level-left">
-							<div class="level-item">
-								<div>
-									<!-- TODO: Link to obj page -->
-									<p class="has-text-weight-bold">{content.filename}</p>
-								</div>
-							</div>
-						</div>
-
-						{#if isFolder}
-							<div class="level-right">
-								<span class="icon level-item">
-									<i class={isOpen ? 'fas fa-angle-up' : 'fas fa-angle-down'}></i>
-								</span>
-							</div>
-						{/if}
-					</div>
+<!-- each folder layer goes right slightly more (idk what happens if it gets super nested)-->
+	<div class="ml-2"> 
+		{#if isFolder}
+			<div class="folder-header is-flex is-align-items-center">
+				<button
+					class="button is-white"
+					type="button"
+					onclick={toggleFolder}
+					aria-expanded={isOpen}
+					aria-label={isOpen}
+				>
+					<span class="icon">
+						<i class={isOpen ? 'fas fa-chevron-down' : 'fas fa-chevron-right'}></i>
+					</span>
+				</button>
+				<span class="icon has-text-black">
+					<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
 				</span>
-			</button>
-			{#if isFolder && isOpen}
+				<a href="/folder/{content._id.$oid}" class="has-text-weight-bold  has-text-black">{content.filename}</a>
+			</div>
+		{:else}
+			<div class="folder-header is-flex is-align-items-center">
+				<button class="button is-white is-invisible" type="button" disabled>
+					<span class="icon"></span>
+				</button>
+				<span class="icon has-text-black">
+					<i class="fas fa-file-alt"></i>
+				</span>
+				{#if isRichText && parentId}
+				<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
+					<a href="/folder/{parentId}#content-{content._id.$oid}" class="has-text-black">
+						{content.filename}
+					</a>
+				{:else}
+					<span>{content.filename}</span>
+				{/if}
+			</div>
+		{/if}
+
+		{#if isFolder && isOpen}
+			<div class="folder-children ml-2 tree-line">
 				{#each contents as item (item._id.$oid)}
-					<ContentCardFolder content={item} />
+					<ContentCardFolder content={item} parentId={content._id.$oid} />
 				{/each}
+				{#if contents.length === 0}
+					<div class="folder-header p-2 is-flex is-align-items-center is-gray">
+						<span class="icon ml-5">
+							<i class="fa-regular fa-file"></i>
+						</span>
+						<span>Empty folder</span>
+					</div>
+				{/if}
+			</div>
 			{/if}
 		</div>
-	</div>
 {/if}
 
 <style>
 	.folder-header {
 		width: 100%;
-		display: flex;
-		align-items: center;
-		text-align: left;
+	}
+
+	.folder-top-row .title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tree-line {
+		margin-left: 0.3rem;
+		padding-left: 0.5rem;
+		border-left: 1px solid #b8b8b8;
+	}
+
+	@media (max-width: 400px) {
+		.folder-children {
+			margin-left: 0;
+		}
 	}
 </style>

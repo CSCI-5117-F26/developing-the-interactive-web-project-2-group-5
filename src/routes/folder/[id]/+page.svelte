@@ -64,7 +64,7 @@
             <ContentCarousel content={subfolder}></ContentCarousel>
         {/key}
     {:else}
-        <ContentCardFolder content={subfolder}></ContentCardFolder>
+        <ContentCardFolder content={subfolder} isTopLevel={true} parentId={folder._id.$oid}></ContentCardFolder>
     {/if}
 {/each}
 

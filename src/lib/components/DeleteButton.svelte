@@ -3,7 +3,7 @@
 Delete button that deletes a folder with the id given in $props() and all folders inside that folder
 -->
 <script>
-	import { goto } from "$app/navigation";
+	import { goto, refreshAll } from "$app/navigation";
 
     let { folder, onDelete=()=>{} } = $props()
     let objectId = $derived(folder._id.$oid)
@@ -22,7 +22,8 @@ Delete button that deletes a folder with the id given in $props() and all folder
 
         if (response.ok) {
             if (objectType === 'folder' || objectType.startsWith('folder/')){
-                goto('/home');
+                await goto('/home');
+                await refreshAll();
             }
             else {
                 onDelete();
