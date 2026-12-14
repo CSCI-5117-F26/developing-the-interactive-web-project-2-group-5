@@ -1,7 +1,13 @@
 <script>
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import realChungus from '#lib/assets/real_chungus.png';
+	import pdfIcon from '#lib/assets/pdf_icon.png';
 	let { item } = $props();
+	let type = $derived(item.filetype ?? '');
+
+	let fileUrl = $derived(item.storage_key ? `${R2_PUBLIC_URL}/${item.storage_key}` : null);
+	let previewUrl = $derived(item.preview_img ? `${R2_PUBLIC_URL}/${item.preview_img}` : null);
+
 
 	// imgs show themselves, folders/worlds show their preview imgs
 	let imageKey = $derived(
@@ -26,7 +32,20 @@
 		<div class="card-image">
 			<figure class="image is-square">
 				<!-- preview img -->
-				<img src={imageSrc} alt = {item.filename} onerror={fallbackPlaceholder} style="object-fit: cover;">
+				{#if type.startsWith('image/') && fileUrl}
+					<img src={imageSrc} alt = {item.filename} onerror={fallbackPlaceholder} style="object-fit: cover;"/>
+				{:else if type.startsWith('video/') && fileUrl}
+					<!-- the default preview img for a video is the frame at 0.1 seconds, almost like a thumbnail -->
+					<!-- at least that's the idea.... -->
+					<!-- preload=metadata loads only a small chunk of the file -->
+					<video src="{fileUrl}#t=0.1" preload="metadata" muted playsinline style="object-fit: cover; width: 100%; height: 100%;"></video>
+				{:else if type === 'application/pdf'}
+					<img src={pdfIcon} alt="PDF" style="object-fit: contain;"/>
+				{:else if previewUrl}
+					<img src={previewUrl} alt="{item.filename}" onerror = {fallbackPlaceholder} style="object-fit: cover"/>
+				{:else}
+					<img src={realChungus} alt="no preview lol" style="object-fit: cover;"/>
+				{/if}
 			</figure>
 		</div>
         <!-- make view all for carcoul this make img less prominet and have a folder file thing -->
