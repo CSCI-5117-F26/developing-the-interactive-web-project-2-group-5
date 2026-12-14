@@ -61,6 +61,7 @@ desktop nav bar-->
 			justify-content: space-evenly;
 			align-items: center;
 			z-index: 100;
+			background-color: rgb(208, 208, 208);
 		}
 		.menu-label {
 			margin: 0 !important;
