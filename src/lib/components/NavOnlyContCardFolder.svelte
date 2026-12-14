@@ -6,14 +6,14 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	// @ts-nocheck
 
 	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
-	import realChungus from '#lib/assets/real_chungus.png';
 	import { error } from '@sveltejs/kit';
 
-	let { content } = $props();
+	let { content, parentId = null } = $props();
 	let isOpen = $state(false);
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isWorld = $derived(content.filetype === 'folder/world');
+	let isRichText = $derived(content.filetype === 'text/richtext');
 
 	function getContentsPath() {
 		if (isWorld) return `/worlds/${content._id['$oid']}/`;
@@ -24,8 +24,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	}
 
 	async function toggleFolder() {
-		isOpen = !isOpen;
-		if (isOpen == false) return;
+		if (isOpen == true) {
+			isOpen = !isOpen;
+			return;
+		}
 
 		const response = await fetch(
 			`/api/folder_structure?filepath=${encodeURIComponent(getContentsPath())}`
@@ -33,51 +35,55 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		if (!response.ok) error(500, "Couldn't load folder");
 
 		contents = await response.json();
+		isOpen = !isOpen;
 	}
 </script>
 
-<!-- Top level world folder (has img) -->
-{#if isWorld}
-	<!-- https://bulma.io/documentation/components/card/ -->
-
-	<button class="folder-header" type="button" onclick={toggleFolder}>
-		<div>
-			<!-- TODO: Link to world page -->
-			<a href="/folder/{content._id.$oid}" class="is-size-7">{content.filename}</a>
-		</div>
-
-		<div class="level-right">
-			<span class="icon level-item">
-				<i class={isOpen ? 'fas fa-angle-up' : 'fas fa-angle-down'}></i>
+{#if isFolder}
+	<div class="folder-header is-flex is-align-items-center">
+		<button
+			class="folder-toggle"
+			type="button"
+			onclick={toggleFolder}
+			aria-expanded={isOpen}
+			aria-label={isOpen}
+		>
+			<span class="icon ">
+				<i class={isOpen ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder'}></i>
 			</span>
+		</button>
+		<a
+			href="/folder/{content._id.$oid}"
+			class="folder-title has-text-weight-bold  is-size-7"
+		>
+			{content.filename}
+		</a>
+	</div>
+	{#if isFolder && isOpen}
+		<div class="tree-line">
+			{#each contents as item (item._id.$oid)}
+				<NavOnlyContCardFolder content={item} parentId={content._id.$oid} />
+			{/each}
 		</div>
-	</button>
-
-	{#if isOpen}
-		{#each contents as item (item._id.$oid)}
-			<NavOnlyContCardFolder content={item} />
-		{/each}
 	{/if}
 {:else}
-	<button class="folder-header" type="button" onclick={toggleFolder} disabled={!isFolder}>
-		<div>
-			<!-- TODO: Link to obj page -->
-			<p class="is-size-7">{content.filename}</p>
-		</div>
-
-		{#if isFolder}
-			<div class="level-right">
-				<span class="icon level-item">
-					<i class={isOpen ? 'fas fa-angle-up' : 'fas fa-angle-down'}></i>
-				</span>
-			</div>
+	<div class="folder-header is-flex is-align-items-center">
+		<button class="folder-toggle" type="button" disabled>
+			<span class="icon">
+				<i class="fa-regular fa-file-alt"></i>
+			</span>
+		</button>
+		{#if isRichText && parentId}
+			<a
+				href="/folder/{parentId}#content-{content._id.$oid}"
+				class="folder-title  is-size-7"
+			>
+				{content.filename}
+			</a>
+		{:else}
+			<span class="folder-title is-size-7">{content.filename}</span>
 		{/if}
-	</button>
-	{#if isFolder && isOpen}
-		{#each contents as item (item._id.$oid)}
-			<NavOnlyContCardFolder content={item} />
-		{/each}
-	{/if}
+	</div>
 {/if}
 
 <style>
@@ -86,5 +92,24 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		display: flex;
 		align-items: center;
 		text-align: left;
+	}
+
+	.folder-toggle {
+		width: 1.5rem;
+		height: 1.5rem;
+		padding: 0;
+	}
+
+	.tree-line {
+		margin-left: 0.3rem;
+		padding-left: 0.5rem;
+		border-left: 1px solid #b8b8b8;
+	}
+
+	.folder-title {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 </style>

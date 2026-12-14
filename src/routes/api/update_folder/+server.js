@@ -2,9 +2,6 @@ import { updateFolder } from '#lib/mongo.server.js';
 import { error } from '@sveltejs/kit';
 import { auth } from '#lib/auth.server.js';
 
-// TODO: fix this when we have auth
-const userId = 1;
-
 export async function PATCH({ locals, request}) {
 
     const session = await auth.api.getSession({
