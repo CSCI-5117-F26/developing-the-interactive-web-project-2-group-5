@@ -297,20 +297,24 @@ export async function deleteObject(userId, objectId) {
     
 
     let path = deletedObject.filepath[0] + deletedObject._id + "/"
-    let children = await getAllSubfolders(userId, path);
 
-    children.forEach(async (child) => {
-       const bson_id = EJSON.deserialize({$oid:child._id.$oid})
+    if (deletedObject.filetype === 'folder' || deletedObject.filetype.startsWith('folder/')){
+        let children = await getAllSubfolders(userId, path);
 
-        const query = {
-            user_id: userId,
-            _id: bson_id
-        }
+        children.forEach(async (child) => {
+        const bson_id = EJSON.deserialize({$oid:child._id.$oid})
 
-        const result = await db.collection('objects').deleteOne(query);
+            const query = {
+                user_id: userId,
+                _id: bson_id
+            }
 
-        if (result.deletedCount !== 1) {
-            error(500, "Failed to delete object")
-        }
-    })
+            const result = await db.collection('objects').deleteOne(query);
+
+            if (result.deletedCount !== 1) {
+                error(500, "Failed to delete object")
+            }
+        })
+    }
+    
 }

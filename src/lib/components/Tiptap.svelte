@@ -8,6 +8,7 @@
   import { ListItem, TaskItem, TaskList } from '@tiptap/extension-list'
   import { TextStyle } from '@tiptap/extension-text-style'
   import TextAlign from '@tiptap/extension-text-align'
+	import DeleteButton from './DeleteButton.svelte';
 
   let element = $state()
   let editorState = $state({editor: null})
@@ -16,7 +17,7 @@
 
   let textStyleActive = $state("");
 
-  let { item } = $props()
+  let { item, onDelete=()=>{}} = $props()
 
   let text = $derived(item.text_JSON)
   let id = $derived(item._id.$oid)
@@ -80,17 +81,31 @@
     editorState.editor.commands.setContent(savedHTML)
   }
 
+  function onDeleteTiptap() {
+    onDelete()
+  }
+
 </script>
 
-<div class="mb-5">
-  {#if isEditing}
-      <button class="button" onclick={save}>Save</button>
-      <button class="button" onclick={cancel}>Cancel</button>
-  {:else}
-      <button class="button" onclick={() => {isEditing = true}}>Edit</button>
-      <article class="tiptap content">{@html savedHTML}</article>
-          
-  {/if}
+<div class="column is-full">
+    <div class="level">
+        <div class="level-left">
+          <div class="level-item">
+            {#if isEditing}
+                <button class="button" onclick={save}>Save</button>
+                <button class="button" onclick={cancel}>Cancel</button>
+            {:else}
+                <button class="button" onclick={() => {isEditing = true}}>Edit</button>   
+            {/if}
+          </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <DeleteButton folder={item} onDelete={onDeleteTiptap}></DeleteButton>
+            </div>
+        </div>
+    </div>
+    <article class="tiptap content">{@html savedHTML}</article>
 </div>
 
 <div style="position: relative" class="app" hidden={!isEditing}>
