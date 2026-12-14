@@ -41,6 +41,35 @@ attach to addbutton
       closeModal();
     }
 
+    let fileStatus = $state('');
+
+    async function upload(e) {
+      const file = e.currentTarget.files[0];
+      if (!file) return;
+
+      // ask server for upload link
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: JSON.stringify({ filename: file.name, contentType: file.type })
+      });
+
+      const {url} = await res.json();
+
+      // Send the file straight to R2 using that link
+      const put = await fetch(url, {
+        method: 'PUT',
+        body: file,
+        headers: { 'Content-Type': file.type }
+      });
+
+
+      if (put.ok) {
+          fileStatus = 'Uploaded ' + file.name;
+      } else {
+          fileStatus = 'upload failed! !  !!!';
+      }
+    }
+
     function filePreview(event) {
         selectedFileName = event.currentTarget.files[0].name;
         // TODO: preview file, if there is an img we probs want to see that image
