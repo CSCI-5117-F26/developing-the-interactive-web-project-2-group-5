@@ -4,21 +4,7 @@ For the title and description in a folder view, text with edit button that bring
 -->
 <script>
 	import { error } from '@sveltejs/kit';
-	let { folder, type } = $props(); //type differentiates whether we are editing a filename or description
-
-	const folderId = folder._id.$oid;
-
-	// let text = $state();
-	let text = $derived(folder.filename);
-
-	if (type == 'filename') {
-		text = folder.filename;
-	} else if (type == 'description') {
-		text = folder.description;
-	} else {
-		console.log("type passed to EditableFolderText is not 'filename' or 'description'");
-	}
-
+	let { folderId, type, text } = $props(); //type differentiates whether we are editing a filename or description
 
 	let isEditing = $state(false);
 

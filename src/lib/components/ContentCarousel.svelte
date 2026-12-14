@@ -14,6 +14,8 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	
 
     let {content} = $props()
+	let filename = $derived(content.filename)
+
 	let active = $state("")
 
     let subfolders = $state([])
@@ -43,7 +45,7 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 
 <div class="level">
 	<div class="level-left">
-		<p class="title is-5">{content.filename}</p>
+		<p class="title is-5">{filename}</p>
 	</div>
 
 	<!-- TODO/NOTE the trigger to show the grid view of carousel items might be moved elsewhere later on -->
@@ -64,4 +66,4 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 
 </div>
 
-<PopUpContentGrid bind:active={active} title={content.filename} folders={subfolders}></PopUpContentGrid>
+<PopUpContentGrid bind:active={active} title={filename} folders={subfolders}></PopUpContentGrid>

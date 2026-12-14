@@ -19,6 +19,8 @@ export async function load({ request, params, locals }) {
         const path = result.filepath + id + "/"
 
         const subfolders = await getByFilepath(userId, path)
+        
+        subfolders.sort((a, b) => a.order - b.order)
 
         return { folder: result, subfolders: subfolders };
     }
