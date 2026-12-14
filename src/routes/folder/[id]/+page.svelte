@@ -24,7 +24,7 @@
 </script>
 
 <div class="column is-full">
-    <div class="level">
+    <div class="level is-mobile">
         <div class="level-left"></div>
         <div class="level-right">
             <div class="level-item">
