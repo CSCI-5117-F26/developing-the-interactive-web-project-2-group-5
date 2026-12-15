@@ -74,9 +74,11 @@
     {/if}
 {/each}
 
+{#if folder.filetype === 'folder' || folder.filetype.startsWith('folder/')}
 <a class="box has-text-weight-bold is-flex is-align-items-center" href="?modal=create-textContent">
     <span class="icon mr-1"><i class="fas fa-solid fa-plus"></i></span>
     Create text content</a>
+{/if}
 
 {#if showCreateTextModal}
     <CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>

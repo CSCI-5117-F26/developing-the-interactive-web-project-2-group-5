@@ -21,7 +21,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
         active = "";
 
         if (response.ok) {
-            if (objectType === 'folder' || objectType.startsWith('folder/')){
+            if (objectType !== 'text/richtext'){
                 await goto('/home');
                 await refreshAll();
             }
