@@ -21,7 +21,6 @@
     function onDelete(item) {
         subfolders = subfolders.filter((folder) => folder._id != item._id);
     }
-    console.log(folder.accessed_at)
 
 </script>
 
