@@ -58,12 +58,6 @@ attach to addbutton
       // TODO: edit file upload functions such that they can be uploaded to any folder
       // Make form submission fetch and routing
 
-      if (!response.ok) {
-        const result = await response.json();
-        submitError = result.message ?? 'Could not upload file.';
-        return;
-      }
-
       await refreshAll();
       closeModal();
     }
