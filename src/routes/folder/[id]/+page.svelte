@@ -9,6 +9,7 @@
     import { page } from "$app/state";
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
+	import UpdateAccessedTime from "#lib/components/UpdateAccessedTime.svelte";
 
     let { data } = $props()
 
@@ -20,8 +21,13 @@
     function onDelete(item) {
         subfolders = subfolders.filter((folder) => folder._id != item._id);
     }
+    console.log(folder.accessed_at)
 
 </script>
+
+{#key subfolders}
+<UpdateAccessedTime folder={folder}></UpdateAccessedTime>
+{/key}
 
 <div class="column is-full">
     <div class="level is-mobile">
