@@ -24,12 +24,6 @@ export async function POST({ request }) {
         error(400, 'Only audio, image, PDF, text, and video files are allowed');
 	}
 
-// commented out during merge just in case
-//     const folder = contentType?.split('/')[0];
-//     if (!['audio', 'image', 'video'].includes(folder)) {
-//         error(400, 'Only audio, image, and video files are allowed');
-//     }
-
     const session = await auth.api.getSession({
         headers: request.headers,
     });

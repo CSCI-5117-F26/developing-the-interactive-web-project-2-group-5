@@ -8,6 +8,7 @@ attach to addbutton
     import { goto, refreshAll } from '$app/navigation';
     import { page } from '$app/state';
     import AutoComplete from 'simple-svelte-autocomplete';
+    import { uploadFile } from '#lib/upload.js'
 
     let { folders } = $props();
     let fileName = $state('');
@@ -16,6 +17,12 @@ attach to addbutton
     let description = $state('');
     let submitError = $state('');
     let status = $state('');
+    let selectedFile = $state(null);
+
+    // URL.createObjectURL makes temp link to file in user's browser, so preview shows before anything is uploaded
+    let previewUrl = $derived(
+	    selectedFile?.type.startsWith('image/') ? URL.createObjectURL(selectedFile) : null
+    );
 
 
     function closeModal() {
@@ -27,6 +34,26 @@ attach to addbutton
     async function submitForm(event) {
       event.preventDefault();
       submitError = '';
+
+      if (!selectedFile) {
+        submitError = 'Please choose a file.';
+        return;
+      }
+
+      status = 'Uploading...';
+      // I don't use enough try catches as I should man
+      try {
+        await uploadFile(selectedFile, {
+          filename: fileName,
+          description,
+          folderId: selectedFolder?.id ?? null
+        });
+      } catch (err) {
+        submitError = err.message;
+        status = '';
+        return;
+      }
+
 
       // TODO: edit file upload functions such that they can be uploaded to any folder
       // Make form submission fetch and routing
@@ -72,7 +99,7 @@ attach to addbutton
 
     function filePreview(event) {
         selectedFileName = event.currentTarget.files[0].name;
-        // TODO: preview file, if there is an img we probs want to see that image
+        selectedFile = event.currentTarget.files[0] ?? null;
     }
 </script>
 
@@ -118,6 +145,10 @@ attach to addbutton
                     <span class="file-name">{selectedFileName}</span>
                 </label>
                 </div>
+                <!-- file preview -->
+                {#if previewUrl}
+	                <img src={previewUrl} alt="Preview" style="max-height: 200px; object-fit: contain;" />
+                {/if}
                 {#if status}<p>{status}</p>
                 {/if}
             </div>
