@@ -13,9 +13,16 @@ attach to addbutton
     let fileName = $state('');
     let selectedFileName = $state('');
     let selectedFolder = $state(null);
+    let fileLocationText = $state('');
     let description = $state('');
     let submitError = $state('');
     let status = $state('');
+
+    $effect(() => {
+      if (fileLocationText.trim() === '') {
+        selectedFolder = null;
+      }
+    });
 
 
     function closeModal() {
@@ -132,6 +139,7 @@ attach to addbutton
                 labelFieldName="label" // filepath displayed as text for easy user search 
                 valueFieldName="id" // actual value is the selected folder's id
                 bind:selectedItem={selectedFolder}
+                bind:text={fileLocationText}
                 inputId="fileLocation"
                 inputClassName="input"
                 selectName="id"

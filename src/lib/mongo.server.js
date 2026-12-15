@@ -161,31 +161,36 @@ export async function createFolder(userId, filename, folderType, parentId, descr
     }
 
     let filepath = [];
-    for (const path of parentpaths) {
-        // check that filetype "folder" for new item/character/story, etc exist, if not create that category "folder"
-        const category = await db.collection('objects').findOne({
-            user_id: userId,
-            filename: filetype_folder,
-            filepath: path,
-            filetype: 'folder'
-        });
-
-        if (!category) {
-            const order = await db.collection('objects').countDocuments({
-                user_id: userId,
-                filepath: path,
-                filetype: 'folder'
-            }) + 1;
-            await db.collection('objects').insertOne({
+    if (folderType == 'World'){
+        filepath = ['/worlds/'];
+    }
+    else{
+        for (const path of parentpaths) {
+            // check that filetype "folder" for new item/character/story, etc exist, if not create that category "folder"
+            const category = await db.collection('objects').findOne({
                 user_id: userId,
                 filename: filetype_folder,
-                filepath: [path],
-                filetype: 'folder',
-                order
+                filepath: path,
+                filetype: 'folder'
             });
-        }
 
-        filepath.push(`${path}${filetype_folder}/`);
+            if (!category) {
+                const order = await db.collection('objects').countDocuments({
+                    user_id: userId,
+                    filepath: path,
+                    filetype: 'folder'
+                }) + 1;
+                await db.collection('objects').insertOne({
+                    user_id: userId,
+                    filename: filetype_folder,
+                    filepath: [path],
+                    filetype: 'folder',
+                    order
+                });
+            }
+
+            filepath.push(`${path}${filetype_folder}/`);
+        }
     }
 
     const folder = {
@@ -301,8 +306,8 @@ export async function deleteObject(userId, objectId) {
     if (deletedObject.filetype === 'folder' || deletedObject.filetype.startsWith('folder/')){
         let children = await getAllSubfolders(userId, path);
 
-        children.forEach(async (child) => {
-        const bson_id = EJSON.deserialize({$oid:child._id.$oid})
+        for (const child of children) {
+            const bson_id = EJSON.deserialize({$oid:child._id.$oid})
 
             const query = {
                 user_id: userId,
@@ -314,7 +319,7 @@ export async function deleteObject(userId, objectId) {
             if (result.deletedCount !== 1) {
                 error(500, "Failed to delete object")
             }
-        })
+        }
     }
     
 }
