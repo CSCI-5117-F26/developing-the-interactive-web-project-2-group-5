@@ -13,13 +13,26 @@
     let { data } = $props()
 
     const folder = $derived(data.folder)
-    const subfolders = $derived(data.subfolders)
+    let subfolders = $derived(data.subfolders)
 
     let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
     
+    function onDelete(item) {
+        subfolders = subfolders.filter((folder) => folder._id != item._id);
+    }
+
 </script>
 
-<DeleteButton folder={folder}></DeleteButton>
+<div class="column is-full">
+    <div class="level">
+        <div class="level-left"></div>
+        <div class="level-right">
+            <div class="level-item">
+                <DeleteButton folder={folder}></DeleteButton>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">
@@ -45,13 +58,13 @@
 
 {#each subfolders as subfolder}
     {#if subfolder.filetype == "text/richtext"}
-        <ContentText content={subfolder}></ContentText>
+        <ContentText content={subfolder} onDelete={onDelete}></ContentText>
     {:else if ["items", "characters", "locations"].includes(subfolder.filename)}
         {#key subfolders}
             <ContentCarousel content={subfolder}></ContentCarousel>
         {/key}
     {:else}
-        <ContentCardFolder content={subfolder}></ContentCardFolder>
+        <ContentCardFolder content={subfolder} isTopLevel={true} parentId={folder._id.$oid}></ContentCardFolder>
     {/if}
 {/each}
 

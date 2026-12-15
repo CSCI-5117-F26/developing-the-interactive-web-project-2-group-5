@@ -30,11 +30,11 @@ desktop nav bar-->
 	@media screen and (min-width: 768px) {
 		.menu-label {
 			display: block;
-			margin: 2rem;
+			margin: 1rem;
 			align-items: stretch;
 		}
 		.menu {
-			padding: 20px;
+			padding: 10px;
 		}
 		li {
 			list-style: none;
@@ -61,6 +61,7 @@ desktop nav bar-->
 			justify-content: space-evenly;
 			align-items: center;
 			z-index: 100;
+			background-color: rgb(208, 208, 208);
 		}
 		.menu-label {
 			margin: 0 !important;

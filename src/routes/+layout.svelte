@@ -33,8 +33,6 @@
 	<FileUploadModal folders={data.folder_locations}></FileUploadModal>
 {/if}
 
-<div class="columns"></div>
-
 <div class="layout">
 	{#if $session.data}
 		<!-- <h1>YE FILE UPLOAD:</h1>  -->
@@ -43,8 +41,8 @@
 	{/if}
 
 	<main class="main">
-		<h1>YE FILE UPLOAD:</h1>
-    <FileUpload onuploaded={(f) => console.log('saved:', f)} />
+		<!-- <h1>YE FILE UPLOAD:</h1>
+    <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
 		{#if $session.data}
 			<div class="is-flex is-justify-context-center is-align-items-center">
 				<Search></Search>
@@ -69,13 +67,17 @@
 	}
 	.layout {
 		display: flex;
+		width: 100%;
+		min-width: 0;
 	}
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
+		overflow-x: hidden;
 	}
 	.main {
 		flex: 1;
+		width: 100%;
 		min-width: 0;
 	}
 	img {

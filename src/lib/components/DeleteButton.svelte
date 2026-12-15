@@ -3,10 +3,11 @@
 Delete button that deletes a folder with the id given in $props() and all folders inside that folder
 -->
 <script>
-	import { goto } from "$app/navigation";
+	import { goto, refreshAll } from "$app/navigation";
 
-    let { folder } = $props()
+    let { folder, onDelete=()=>{} } = $props()
     let objectId = $derived(folder._id.$oid)
+    let objectType = $derived(folder.filetype)
 
     let active = $state("")
 
@@ -20,7 +21,13 @@ Delete button that deletes a folder with the id given in $props() and all folder
         active = "";
 
         if (response.ok) {
-            goto('/home');
+            if (objectType === 'folder' || objectType.startsWith('folder/')){
+                await goto('/home');
+                await refreshAll();
+            }
+            else {
+                onDelete();
+            }
         }
     }
 
@@ -33,27 +40,28 @@ Delete button that deletes a folder with the id given in $props() and all folder
     }
 </script>
 
-<div class="column is-full">
-    <div class="level">
-        <div class="level-left"></div>
-        <div class="level-right">
-            <div class="level-item">
-                <button class="button is-danger" onclick={openModal}>Delete Folder</button>
-            </div>
-        </div>
-    </div>
-</div>
+{#if objectType === 'folder' || objectType.startsWith('folder/')}
+<button class="button is-danger" onclick={openModal}>Delete Folder</button>
+{:else}
+<button class="button is-danger" onclick={openModal}>Delete</button>
+{/if}
 
 
 <div class="modal {active}">
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">
-      <p class="modal-card-title">Are you sure you want to delete this folder?</p>
+        {#if objectType === 'folder' || objectType.startsWith('folder/')}
+        <p class="modal-card-title">Are you sure you want to delete this folder?</p>
+        {:else}
+        <p class="modal-card-title">Are you sure you want to delete this text content?</p>
+        {/if}  
       <button class="delete" aria-label="close" onclick={closeModal}></button>
     </header>
     <section class="modal-card-body">
-      <p>Deleting a folder will also delete <strong>all</strong> content contained within it.</p>
+        {#if objectType === 'folder' || objectType.startsWith('folder/')}
+        <p>Deleting a folder will also delete <strong>all</strong> content contained within it.</p>
+        {/if}
     </section>
     <footer class="modal-card-foot">
       <div class="buttons">
@@ -63,3 +71,9 @@ Delete button that deletes a folder with the id given in $props() and all folder
     </footer>
   </div>
 </div>
+
+<style>
+    .modal {
+        z-index: 101;
+    }
+</style>

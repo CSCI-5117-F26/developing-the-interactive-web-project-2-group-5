@@ -8,15 +8,19 @@ Text content component that goes inside a folder
 	import Tiptap from "./Tiptap.svelte";
 
 
-    let {content} = $props();
+    let {content, onDelete=()=>{}} = $props();
 
     let item = $derived(content)
 
+    function onDeleteContentText(){
+        onDelete(content);
+    }
+
 </script>
-<p class="title is-5">{content.filename}</p>
+<p id="content-{content._id.$oid}" class="title is-5">{content.filename}</p>
 
 <div class="box">
     {#key item}
-        <Tiptap item={item}></Tiptap>
+        <Tiptap item={item} onDelete={onDeleteContentText}></Tiptap>
     {/key}
 </div>

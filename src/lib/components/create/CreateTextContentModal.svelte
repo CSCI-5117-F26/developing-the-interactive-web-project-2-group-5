@@ -69,3 +69,9 @@
     </form>
   </div>
 </div>
+
+<style>
+  .modal {
+    z-index: 101;
+  }
+</style>
