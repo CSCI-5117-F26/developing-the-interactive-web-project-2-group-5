@@ -376,10 +376,12 @@ export async function createRelationship(userId, filename, subjectId1, subjectId
         filename,
         filepath: filepath1,
         other_subject_id: subjectId2,
+        other_subject_name: subject2.filename,
+        subject_name: subject1.filename,
         filetype: `relationship`,
         created_at: new Date(),
         accessed_at: new Date(),
-        description1,
+        description:  description1,
     };
 
     const relationship2 = {
@@ -387,10 +389,12 @@ export async function createRelationship(userId, filename, subjectId1, subjectId
         filename,
         filepath: filepath2,
         other_subject_id: subjectId1,
+        other_subject_name: subject1.filename,
+        subject_name: subject2.filename,
         filetype: `relationship`,
         created_at: new Date(),
         accessed_at: new Date(),
-        description2,
+        description: description2,
     };
 
     await db.collection('objects').insertMany([relationship1, relationship2]);
