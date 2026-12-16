@@ -15,6 +15,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isWorld = $derived(content.filetype === 'folder/world');
 	let isRichText = $derived(content.filetype === 'text/richtext');
+	let href = $derived(content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`);
 
 	function getContentsPath() {
 		if (isWorld) return `/worlds/${content._id['$oid']}/`;
@@ -54,7 +55,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</div>
 
 				<div class="is-flex-grow-1">
-					<a href="/folder/{content._id.$oid}" class="title is-5">{content.filename}</a>
+					<a href={href} class="title is-5">{content.filename}</a>
 					{#if content.description}
 						<p class="subtitle is-6">{content.description}</p>
 					{/if}
@@ -120,6 +121,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					<a href="/folder/{parentId}#content-{content._id.$oid}" class="has-text-black">
 						{content.filename}
 					</a>
+				{:else if content.storage_key}
+					<a href={href} class="has-text-black">{content.filename}</a>
 				{:else}
 					<span>{content.filename}</span>
 				{/if}

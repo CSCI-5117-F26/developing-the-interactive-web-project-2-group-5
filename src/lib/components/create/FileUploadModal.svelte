@@ -61,7 +61,6 @@ attach to addbutton
         return;
       }
 
-
       // TODO: edit file upload functions such that they can be uploaded to any folder
       // Make form submission fetch and routing
 
