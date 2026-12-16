@@ -10,10 +10,12 @@ attach to addbutton
     import AutoComplete from 'simple-svelte-autocomplete';
 
     let { folders } = $props();
+    const folderId = page.params.id;
+    const currentFolder = folders.find((folder) => folder.id == folderId);
     let folderName = $state('');
     let folderType = $state('World');
-    let selectedFolder = $state(null);
-    let folderLocationText = $state('');
+    let selectedFolder = $state(currentFolder ?? null);
+    let folderLocationText = $state(currentFolder?.label ?? ''); // auto grab location of current url
     let description = $state('');
     let submitError = $state('');
 

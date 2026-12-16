@@ -28,9 +28,13 @@
 	/>
 </svelte:head>
 {#if showCreateFolderModal}
-	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
+	{#await data.folder_locations then folders}
+		<CreateFolderModal folders={folders}></CreateFolderModal>
+	{/await}
 {:else if showFileUploadModal}
-	<FileUploadModal folders={data.folder_locations}></FileUploadModal>
+	{#await data.folder_locations then folders}
+		<FileUploadModal folders={folders}></FileUploadModal>
+	{/await}
 {/if}
 
 <div class="layout">
