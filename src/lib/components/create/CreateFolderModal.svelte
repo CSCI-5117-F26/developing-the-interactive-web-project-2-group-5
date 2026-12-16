@@ -62,7 +62,11 @@ attach to addbutton
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">
-      <p class="modal-card-title">Create Folder</p>
+      <p class="modal-card-title">Create Entry
+        <span class="help has-text-grey">
+          New entries are automatically created as "folders" that can hold other entries!
+        </span>
+      </p>
       <button class="delete" type="button" aria-label="close" onclick={closeModal}></button>
     </header>
     <section class="modal-card-body">
@@ -84,7 +88,7 @@ attach to addbutton
             </div>
           </div>
           <div class="field">
-            <label for="folderType" class="label">New Folder</label>
+            <label for="folderType" class="label">Type</label>
             <div class="control">
               <div class="select">
                 <select id="folderType" name="folderType" bind:value={folderType}>
@@ -137,7 +141,7 @@ attach to addbutton
     </section>
     <footer class="modal-card-foot">
       <div class="buttons">
-        <button class="button is-primary " type="submit" form="create-folder-form">Create Folder</button>
+        <button class="button is-primary " type="submit" form="create-folder-form">Create</button>
         <button class="button" type="button" onclick={closeModal}>Cancel</button>
           {#if submitError}
           <span class="help is-danger">{submitError}</span>
