@@ -40,24 +40,25 @@
 		<NavBar contents={worlds} />
 	{/if}
 
-	<main class="main">
-		<!-- <h1>YE FILE UPLOAD:</h1>
+	{#if !$session.isPending}
+		<main class="main">
+			<!-- <h1>YE FILE UPLOAD:</h1>
     <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
-		{#if $session.data}
-			<div class="is-flex is-justify-context-center is-align-items-center">
-				<Search></Search>
-				<a class="mr-3 is-hidden-mobile" href="/settings">
-					<img class="image is-32x32" src={temp} alt="pfp" />
-				</a>
+			{#if $session.data}
+				<div class="is-flex is-justify-context-center is-align-items-center">
+					<Search></Search>
+					<a class="mr-3 is-hidden-mobile" href="/settings">
+						<img class="image is-32x32" src={temp} alt="pfp" />
+					</a>
+				</div>
+			{/if}
+			{@render children()}
+			<div class="add">
+				<AddButton />
 			</div>
-		{/if}
-		{@render children()}
-		<div class="add">
-			<AddButton />
-		</div>
-	</main>
+		</main>
+	{/if}
 </div>
-
 <style>
 	.add {
 		position: fixed;

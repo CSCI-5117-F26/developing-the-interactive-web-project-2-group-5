@@ -18,9 +18,11 @@ desktop nav bar-->
 			<p class="menu-label">Worlds</p>
 
 			<ul class="menu-list">
-				{#each contents as world (world._id['$oid'])}
-					<li><NavOnlyContCardFolder content={world} /></li>
-				{/each}
+				{#await contents then worlds}
+					{#each worlds as world (world._id['$oid'])}
+						<li><NavOnlyContCardFolder content={world} /></li>
+					{/each}
+				{/await}
 			</ul>
 		</div>
 	</aside>
