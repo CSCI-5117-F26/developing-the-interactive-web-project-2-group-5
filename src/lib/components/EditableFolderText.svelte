@@ -39,13 +39,13 @@ For the title and description in a folder view, text with edit button that bring
 		Cancel
 	</button>
 {:else}
-	<!-- TODO: replace edit button with an icon -->
 	<span>{text}</span><button
 		onclick={() => {
 			isEditing = true;
 		}}
 		class="button is-ghost"
+		aria-label="edit"
 	>
-		edit
+		<span class="icon"><i class="fas fa-solid fa-pencil"></i></span>
 	</button>
 {/if}
