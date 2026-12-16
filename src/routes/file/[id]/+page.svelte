@@ -8,30 +8,28 @@
 
     import { page } from "$app/state";
     import {R2_PUBLIC_URL} from '$app/env/public';
-	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
+    import { goto } from '$app/navigation';
 
     let { data } = $props()
     let file = $derived(data.file)
     let type = $derived(file.filetype ?? '')
     let url = $derived(`${R2_PUBLIC_URL}/${file.storage_key}`);
-    
-    // function onDelete(item) {
-    //     subfolders = subfolders.filter((folder) => folder._id != item._id);
-    // }
 
 </script>
 
-<!-- <div class="column is-full">
+<div class="column is-full">
     <div class="level">
         <div class="level-left"></div>
         <div class="level-right">
             <div class="level-item">
-                <DeleteButton folder={folder}></DeleteButton>
+                <!-- putting the redirect here rather than editing DeleteButton -->
+                <!-- because knowing me deletebutton will break if i breathe the wrong way -->
+                <DeleteButton folder={file} onDelete={() => goto('/home')}/>
             </div>
         </div>
     </div>
-</div> -->
+</div>
 
 <!-- TODO: image is editable here? -->
 <div class="container" style="max-width:900px;">

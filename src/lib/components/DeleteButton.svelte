@@ -53,8 +53,10 @@ Delete button that deletes a folder with the id given in $props() and all folder
     <header class="modal-card-head">
         {#if objectType === 'folder' || objectType.startsWith('folder/')}
         <p class="modal-card-title">Are you sure you want to delete this folder?</p>
-        {:else}
+        {:else if objectType === 'text/richtext'}
         <p class="modal-card-title">Are you sure you want to delete this text content?</p>
+        {:else}
+        <p class="modal-card-title">Are you sure you want to delete this file?</p>
         {/if}  
       <button class="delete" aria-label="close" onclick={closeModal}></button>
     </header>
