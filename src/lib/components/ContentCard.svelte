@@ -5,6 +5,8 @@
 	let { item } = $props();
 	let type = $derived(item.filetype ?? '');
 
+	let href = $derived(item.storage_key ? `/file/${item._id.$oid}` : `/folder/${item._id.$oid}`);
+
 	let fileUrl = $derived(item.storage_key ? `${R2_PUBLIC_URL}/${item.storage_key}` : null);
 	let previewUrl = $derived(item.preview_img ? `${R2_PUBLIC_URL}/${item.preview_img}` : null);
 
@@ -51,7 +53,7 @@
         <!-- make view all for carcoul this make img less prominet and have a folder file thing -->
 
 		<div class="card-content">
-			<a href="/folder/{item._id.$oid}" class="title is-5">{item.filename}</a>
+			<a href="{href}" class="title is-5">{item.filename}</a>
 			<p class="subtitle is-6">
 				{item.filetype.split('/')[1]}
 			</p>
