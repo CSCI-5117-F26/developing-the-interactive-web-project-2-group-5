@@ -10,7 +10,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
     let objectType = $derived(folder.filetype)
     let otherRelationshipId = $derived(folder.other_relationship_id ?? null)
 
-    let active = $state("")
+    //let active = $state("")
 
     async function deleteFolder() {
         const response = await fetch('/api/delete_folder', {
