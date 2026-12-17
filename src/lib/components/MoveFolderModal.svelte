@@ -20,6 +20,7 @@ Modal that moves the given object (folder, img, whatever)
     let sourcePathText = $state('');
 
     $effect(() => {
+      // keep a world name in current location no matter what
       if (!selectedSourcePath && sourcePathItems.length) {
         selectedSourcePath = sourcePathItems[0];
         sourcePathText = sourcePathItems[0].label;
@@ -127,11 +128,6 @@ Modal that moves the given object (folder, img, whatever)
 <style>
   .modal{
     z-index: 101;
-  }
-
-  :global(.autocomplete .autocomplete-list) {
-    max-height: 12rem;
-    overflow-y: auto;
   }
 
 @media screen and (max-width: 768px) {
