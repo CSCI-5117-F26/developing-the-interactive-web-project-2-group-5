@@ -33,8 +33,6 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 </script>
 
 <style>
-	@import "https://cdn.jsdedivvr.net/npm/bulma@1.0.4/css/bulma.min.css";
-
 	.carousel-item {
 		scroll-snap-align: center;
 	}
