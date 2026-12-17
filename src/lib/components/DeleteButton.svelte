@@ -47,7 +47,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
 {/if}
 
 
-<div class="modal {active}">
+<div class="modal {active} not-modal-on-mobile">
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">
@@ -58,7 +58,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
         {:else}
         <p class="modal-card-title">Are you sure you want to delete this file?</p>
         {/if}  
-      <button class="delete" aria-label="close" onclick={closeModal}></button>
+      <!-- <button class="delete" aria-label="close" onclick={closeModal}></button> -->
     </header>
     <section class="modal-card-body">
         {#if objectType === 'folder' || objectType.startsWith('folder/')}
@@ -78,4 +78,16 @@ Delete button that deletes a folder with the id given in $props() and all folder
     .modal {
         z-index: 101;
     }
+@media screen and (max-width: 768px) {
+  .modal.not-modal-on-mobile .modal-card,
+  .modal.not-modal-on-mobile .modal-card-head,
+  .modal.not-modal-on-mobile .modal-card-foot,
+  .modal.not-modal-on-mobile .modal-card-body {
+    width: 85%;
+    max-height: 50%;
+    margin: 0 auto;
+    display: block;
+
+  }
+}
 </style>

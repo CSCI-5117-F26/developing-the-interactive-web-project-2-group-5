@@ -58,7 +58,7 @@ attach to addbutton
     }
 </script>
 
-<div class="modal is-active">
+<div class="modal is-active not-modal-on-mobile">
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">
@@ -67,7 +67,7 @@ attach to addbutton
           New entries are automatically created as "folders" that can hold other entries!
         </span>
       </p>
-      <button class="delete" type="button" aria-label="close" onclick={closeModal}></button>
+      <!-- <button class="delete" type="button" aria-label="close" onclick={closeModal}></button> -->
     </header>
     <section class="modal-card-body">
     <form
@@ -108,7 +108,6 @@ attach to addbutton
               <!-- https://github.com/pstanoev/simple-svelte-autocomplete -->
               <AutoComplete
                 items={ folders }
-                hideArrow="true"
                 labelFieldName="label" // filepath displayed as text for easy user search 
                 valueFieldName="id" // actual value is the selected folder's id
                 bind:selectedItem={selectedFolder}
@@ -155,4 +154,20 @@ attach to addbutton
   .modal{
     z-index: 101;
   }
+
+@media screen and (max-width: 768px) {
+  .modal.not-modal-on-mobile .modal-card {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .modal.not-modal-on-mobile .modal-card-head,
+  .modal.not-modal-on-mobile .modal-card-foot {
+    border-radius: 0;
+    display: block;
+  }
+}
 </style>
