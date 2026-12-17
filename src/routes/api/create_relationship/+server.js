@@ -21,6 +21,9 @@ export async function POST({ request }) {
     if (description2.length > 200) {
         description1 = description2.substring(0,200);
     }
+    if (subjectId1 === subjectId2) {
+        error(400, "An item cannot have a relationship with itself")
+    }
     const folder = await createRelationship(userId, subjectId1, subjectId2, description1, description2);
 
     return Response.json({ folder }, { status: 200 });
