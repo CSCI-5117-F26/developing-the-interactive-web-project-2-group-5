@@ -53,6 +53,7 @@
         <!-- make view all for carcoul this make img less prominet and have a folder file thing -->
 
 		<div class="card-content">
+			<span>{#if item.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
 			<a href="{href}" class="title is-5">{item.filename}</a>
 			<p class="subtitle is-6">
 				{item.filetype.split('/')[1]}

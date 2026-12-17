@@ -5,7 +5,8 @@
 		{ label: 'New', href: '?modal=create-folder' },
 		{ label: 'New relationship', href: '?modal=create-relationship', disabled: true },
 		{ label: 'File upload', href: '?modal=file-upload' },
-		{ label: 'Add existing', href: '?modal=add-existing', disabled: true }
+		{ label: 'Add from camera', href: '?modal=camera' },
+		// { label: 'Add existing', href: '?modal=add-existing', disabled: true }
 	];
 
 	let dropdownOpen = $state(false);
