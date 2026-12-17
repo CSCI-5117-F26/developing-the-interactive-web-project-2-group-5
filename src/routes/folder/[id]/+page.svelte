@@ -11,6 +11,7 @@
     import { refreshAll } from "$app/navigation";
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
+	import UpdateAccessedTime from "#lib/components/UpdateAccessedTime.svelte";
 	import EllipsisMenu from "#lib/components/EllipsisMenu.svelte";
 
     let { data } = $props()
@@ -42,8 +43,12 @@
 
 </script>
 
+{#key subfolders}
+<UpdateAccessedTime folder={folder}></UpdateAccessedTime>
+{/key}
+
 <div class="column is-full">
-    <div class="level">
+    <div class="level is-mobile">
         <div class="level-left"></div>
         <div class="level-right">
             <div class="level-item">
@@ -84,7 +89,7 @@
 {#each subfolders as subfolder}
     {#if subfolder.filetype == "text/richtext"}
         <ContentText content={subfolder} onDelete={onDelete}></ContentText>
-    {:else if ["items", "characters", "locations"].includes(subfolder.filename)}
+    {:else if ["items", "characters", "locations", "relationships", "media"].includes(subfolder.filename)}
         {#key subfolders}
             <ContentCarousel content={subfolder}></ContentCarousel>
         {/key}
@@ -93,9 +98,11 @@
     {/if}
 {/each}
 
+{#if folder.filetype === 'folder' || folder.filetype.startsWith('folder/')}
 <a class="box has-text-weight-bold is-flex is-align-items-center" href="?modal=create-textContent">
     <span class="icon mr-1"><i class="fas fa-solid fa-plus"></i></span>
     Create text content</a>
+{/if}
 
 {#if showCreateTextModal}
     <CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>

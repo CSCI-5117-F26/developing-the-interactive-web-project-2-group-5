@@ -479,6 +479,156 @@ export async function createTextContent(userId, filename, parentId) {
     return EJSON.serialize(object);
 }
 
+export async function createRelationship(userId, subjectId1, subjectId2, description1, description2) {
+    const subject1 = await getFolder(subjectId1, userId);
+    const subject2 = await getFolder(subjectId2, userId);
+
+    //check if subject is a folder
+    const isNotFolderSub1 = subject1.filetype !== 'folder' && !subject1.filetype.startsWith('folder/')
+    const isNotFolderSub2 = subject2.filetype !== 'folder' && !subject2.filetype.startsWith('folder/')
+    if (isNotFolderSub1 || isNotFolderSub2){
+        error(400, 'One or more subjects is not a folder');
+    }
+
+    //Set parent paths
+    let parentpaths1 = [];
+
+    if (subject1.filetype == 'folder/world') {
+        parentpaths1 = [`/worlds/${subjectId1}/`];
+    } 
+    else if (subject1.filetype == 'folder') {
+        parentpaths1 = subject1.filepath.map((path) => `${path}${subject1.filename}/`);
+    } 
+    else {
+        parentpaths1 = subject1.filepath.map((path) => {
+            return `${path}${subjectId1}/`;
+        });
+    }
+
+    let parentpaths2 = [];
+
+    if (subject2.filetype == 'folder/world') {
+        parentpaths2 = [`/worlds/${subjectId2}/`];
+    } 
+    else if (subject2.filetype == 'folder') {
+        parentpaths2 = subject2.filepath.map((path) => `${path}${subjesubject2ctId1.filename}/`);
+    } 
+    else {
+        parentpaths2 = subject2.filepath.map((path) => {
+            return `${path}${subjectId2}/`;
+        });
+    }
+
+    //set filepaths 
+    let filepath1 = [];
+    for (const path of parentpaths1) {
+        // check that filetype "folder" for new item/character/story, etc exist, if not create that category "folder"
+        const category = await db.collection('objects').findOne({
+            user_id: userId,
+            filename: "relationships",
+            filepath: path,
+            filetype: 'folder'
+        });
+
+        if (!category) {
+            const order = await db.collection('objects').countDocuments({
+                user_id: userId,
+                filepath: path,
+                filetype: 'folder'
+            }) + 1;
+            await db.collection('objects').insertOne({
+                user_id: userId,
+                filename: "relationships",
+                filepath: [path],
+                filetype: 'folder',
+                order
+            });
+        }
+
+        filepath1.push(`${path}relationships/`);
+    }
+
+    let filepath2 = [];
+    for (const path of parentpaths2) {
+        // check that filetype "folder" for new item/character/story, etc exist, if not create that category "folder"
+        const category = await db.collection('objects').findOne({
+            user_id: userId,
+            filename: "relationships",
+            filepath: path,
+            filetype: 'folder'
+        });
+
+        if (!category) {
+            const order = await db.collection('objects').countDocuments({
+                user_id: userId,
+                filepath: path,
+                filetype: 'folder'
+            }) + 1;
+            await db.collection('objects').insertOne({
+                user_id: userId,
+                filename: "relationships",
+                filepath: [path],
+                filetype: 'folder',
+                order
+            });
+        }
+
+        filepath2.push(`${path}relationships/`);
+    }
+
+    const relationship1 = {
+        user_id: userId,
+        filepath: filepath1,
+        other_subject_id: subjectId2,
+        other_subject_name: subject2.filename,
+        subject_name: subject1.filename,
+        filetype: `relationship`,
+        created_at: new Date(),
+        accessed_at: new Date(),
+        description:  description1,
+        other_relationship_id: '',
+    };
+
+    const relationship2 = {
+        user_id: userId,
+        filepath: filepath2,
+        other_subject_id: subjectId1,
+        other_subject_name: subject1.filename,
+        subject_name: subject2.filename,
+        filetype: `relationship`,
+        created_at: new Date(),
+        accessed_at: new Date(),
+        description: description2,
+        other_relationship_id: '',
+    };
+
+    let response = await db.collection('objects').insertMany([relationship1, relationship2]);
+
+    //add the id of the other relationship to each relationship
+    let rel_id1 = EJSON.deserialize({$oid:response.insertedIds[0]})
+    let rel_id2 = EJSON.deserialize({$oid:response.insertedIds[1]})
+ 
+    let update_response = await db.collection('objects').updateOne({user_id: userId, _id: rel_id1}, 
+        {$set: {
+            other_relationship_id: rel_id2
+        }}
+    )
+    if (update_response.modifiedCount < 1) {
+        error(500, "Failed to update relationship object")
+    }
+    update_response = await db.collection('objects').updateOne({user_id: userId, _id: rel_id2}, 
+        {$set: {
+            other_relationship_id: rel_id1
+        }}
+    )
+    if (update_response.modifiedCount < 1) {
+        error(500, "Failed to update relationship object")
+    }
+
+
+    return EJSON.serialize([relationship1, relationship2]);
+}
+
 /*
 BIG NOTE!!!! for adding content
 export async function addContent(userId, params blah blah){
@@ -533,4 +683,21 @@ export async function deleteObject(userId, objectId) {
         }
     }
     
+}
+
+export async function deleteRelationship(userId, objectId, otherRelId) {
+    const bson_id = EJSON.deserialize({$oid:objectId})
+    const other_bson_id = EJSON.deserialize({$oid:otherRelId})
+
+    const query = {
+        user_id: userId,
+        _id: {$in: [bson_id, other_bson_id ]}
+    }
+
+    const response = await db.collection('objects').deleteMany(query);
+
+    if (response.deletedCount < 2) {
+        console.log("deleteRelationship", response)
+        error(500, "Failed to delete object")
+    }
 }
