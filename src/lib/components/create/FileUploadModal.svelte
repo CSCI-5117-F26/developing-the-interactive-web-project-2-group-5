@@ -8,6 +8,7 @@ attach to addbutton
     import { goto, refreshAll } from '$app/navigation';
     import { page } from '$app/state';
     import AutoComplete from 'simple-svelte-autocomplete';
+    import { uploadFile } from '#lib/upload.js'
 
     let { folders } = $props();
     let fileName = $state('');
@@ -17,6 +18,12 @@ attach to addbutton
     let description = $state('');
     let submitError = $state('');
     let status = $state('');
+    let selectedFile = $state(null);
+
+    // URL.createObjectURL makes temp link to file in user's browser, so preview shows before anything is uploaded
+    let previewUrl = $derived(
+	    selectedFile?.type.startsWith('image/') ? URL.createObjectURL(selectedFile) : null
+    );
 
     $effect(() => {
       if (fileLocationText.trim() === '') {
@@ -35,14 +42,27 @@ attach to addbutton
       event.preventDefault();
       submitError = '';
 
-      // TODO: edit file upload functions such that they can be uploaded to any folder
-      // Make form submission fetch and routing
-
-      if (!response.ok) {
-        const result = await response.json();
-        submitError = result.message ?? 'Could not upload file.';
+      if (!selectedFile) {
+        submitError = 'Please choose a file.';
         return;
       }
+
+      status = 'Uploading...';
+      // I don't use enough try catches as I should man
+      try {
+        await uploadFile(selectedFile, {
+          filename: fileName,
+          description,
+          folderId: selectedFolder?.id ?? null
+        });
+      } catch (err) {
+        submitError = err.message;
+        status = '';
+        return;
+      }
+
+      // TODO: edit file upload functions such that they can be uploaded to any folder
+      // Make form submission fetch and routing
 
       await refreshAll();
       closeModal();
@@ -79,16 +99,16 @@ attach to addbutton
 
     function filePreview(event) {
         selectedFileName = event.currentTarget.files[0].name;
-        // TODO: preview file, if there is an img we probs want to see that image
+        selectedFile = event.currentTarget.files[0] ?? null;
     }
 </script>
 
-<div class="modal is-active">
+<div class="modal is-active not-modal-on-mobile">
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">
       <p class="modal-card-title">Upload New File</p>
-      <button class="delete" type="button" aria-label="close" onclick={closeModal}></button>
+      <!-- <button class="delete" type="button" aria-label="close" onclick={closeModal}></button> -->
     </header>
     <section class="modal-card-body">
     <form
@@ -125,6 +145,10 @@ attach to addbutton
                     <span class="file-name">{selectedFileName}</span>
                 </label>
                 </div>
+                <!-- file preview -->
+                {#if previewUrl}
+	                <img src={previewUrl} alt="Preview" style="max-height: 200px; object-fit: contain;" />
+                {/if}
                 {#if status}<p>{status}</p>
                 {/if}
             </div>
@@ -135,7 +159,6 @@ attach to addbutton
               <!-- https://github.com/pstanoev/simple-svelte-autocomplete -->
               <AutoComplete
                 items={ folders }
-                hideArrow="true"
                 labelFieldName="label" // filepath displayed as text for easy user search 
                 valueFieldName="id" // actual value is the selected folder's id
                 bind:selectedItem={selectedFolder}
@@ -182,5 +205,25 @@ attach to addbutton
 <style>
   .modal{
     z-index: 101;
+  }
+
+    .modal{
+    z-index: 101;
+  }
+
+@media screen and (max-width: 768px) {
+  .modal.not-modal-on-mobile .modal-card {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .modal.not-modal-on-mobile .modal-card-head,
+  .modal.not-modal-on-mobile .modal-card-foot {
+    border-radius: 0;
+    display: block;
+  }
   }
 </style>

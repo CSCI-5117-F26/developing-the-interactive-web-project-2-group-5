@@ -2,6 +2,7 @@ import { MONGO_MONGODB_URI } from '$app/env/private';
 import { BSON, MongoClient, ObjectId } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
 import { error } from "@sveltejs/kit";
+import { deleteFileR2 } from '#lib/r2.server.js';
 
 export const EJSON = BSON.EJSON;
 
@@ -427,6 +428,8 @@ export async function deleteObject(userId, objectId) {
         error(500, "Failed to delete object")
     }
     
+    // if it's an uploaded file, remove it from R2 too
+    if (deletedObject.storage_key) await deleteFileR2(deletedObject.storage_key);
 
     let path = deletedObject.filepath[0] + deletedObject._id + "/"
 
@@ -442,10 +445,14 @@ export async function deleteObject(userId, objectId) {
             }
 
             const result = await db.collection('objects').deleteOne(query);
+            
+            // files inside the folder get removed from R2 too
+            if (child.storage_key) await deleteFileR2(child.storage_key);
 
             if (result.deletedCount !== 1) {
                 error(500, "Failed to delete object")
             }
+
         }
     }
     

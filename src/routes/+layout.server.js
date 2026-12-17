@@ -11,7 +11,8 @@ export async function load({ request, params, locals }) {
 	if (session) {
 		userId = session.user.id;
 	}
-	const worlds = await getWorlds(userId);
+	const worlds = getWorlds(userId);
+	const folder_locations = getReadablePaths(userId);
 
-	return { folder_locations: await getReadablePaths(userId), worlds };
+	return { folder_locations: folder_locations, worlds };
 }

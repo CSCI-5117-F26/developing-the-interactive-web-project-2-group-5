@@ -11,11 +11,13 @@ attach to addbutton
 	import CreateRelationshipForm from './CreateRelationshipForm.svelte';
 
     let { folders } = $props();
+    const folderId = page.params.id;
+    const currentFolder = folders.find((folder) => folder.id == folderId);
     //for folders
     let folderName = $state('');
     let folderType = $state('World');
-    let selectedFolder = $state(null);
-    let folderLocationText = $state('');
+    let selectedFolder = $state(currentFolder ?? null);
+    let folderLocationText = $state(currentFolder?.label ?? ''); // auto grab location of current url
     let description = $state('');
     let submitError = $state('');
 
@@ -89,19 +91,23 @@ attach to addbutton
     }
 </script>
 
-<div class="modal is-active">
+<div class="modal is-active not-modal-on-mobile">
   <div class="modal-background"></div>
   <div class="modal-card">
     <header class="modal-card-head">
-      <p class="modal-card-title">Create Item</p>
-      <button class="delete" type="button" aria-label="close" onclick={closeModal}></button>
+      <p class="modal-card-title">Create Entry
+        <span class="help has-text-grey">
+          New entries are automatically created as "folders" that can hold other entries!
+        </span>
+      </p>
+      <!-- <button class="delete" type="button" aria-label="close" onclick={closeModal}></button> -->
     </header>
     <section class="modal-card-body">
     <form
           id="create-folder-form"
           onsubmit={submitForm}>
           <div class="field">
-            <label for="folderType" class="label">New Item</label>
+            <label for="folderType" class="label">Type</label>
             <div class="control">
               <div class="select">
                 <select id="folderType" name="folderType" bind:value={folderType}>
@@ -154,4 +160,20 @@ attach to addbutton
   .modal{
     z-index: 101;
   }
+
+@media screen and (max-width: 768px) {
+  .modal.not-modal-on-mobile .modal-card {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .modal.not-modal-on-mobile .modal-card-head,
+  .modal.not-modal-on-mobile .modal-card-foot {
+    border-radius: 0;
+    display: block;
+  }
+}
 </style>
