@@ -28,12 +28,14 @@
 	/>
 </svelte:head>
 {#if showCreateFolderModal}
-	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
+	{#await data.folder_locations then folders}
+		<CreateFolderModal folders={folders}></CreateFolderModal>
+	{/await}
 {:else if showFileUploadModal}
-	<FileUploadModal folders={data.folder_locations}></FileUploadModal>
+	{#await data.folder_locations then folders}
+		<FileUploadModal folders={folders}></FileUploadModal>
+	{/await}
 {/if}
-
-<div class="columns"></div>
 
 <div class="layout">
 	{#if $session.data}
@@ -42,25 +44,25 @@
 		<NavBar contents={worlds} />
 	{/if}
 
-	<main class="main">
-		{#if $session.data}
-			<div class="is-flex is-justify-context-center is-align-items-center">
-				<Search></Search>
-				<a class="mr-3 is-hidden-mobile" href="/settings">
-					<img class="image is-32x32" src={temp} alt="pfp" />
-				</a>
+	{#if !$session.isPending}
+		<main class="main">
+			<!-- <h1>YE FILE UPLOAD:</h1>
+    <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
+			{#if $session.data}
+				<div class="is-flex is-justify-context-center is-align-items-center">
+					<Search></Search>
+					<a class="mr-3 is-hidden-mobile" href="/settings">
+						<img class="image is-32x32" src={temp} alt="pfp" />
+					</a>
+				</div>
+			{/if}
+			{@render children()}
+			<div class="add">
+				<AddButton />
 			</div>
-		{/if}
-		{@render children()}
-		
-		{#if $session.data}
-		<div class="add">
-			<AddButton />
-		</div>
-		{/if}
-	</main>
+		</main>
+	{/if}
 </div>
-
 <style>
 	.add {
 		position: fixed;
@@ -70,13 +72,17 @@
 	}
 	.layout {
 		display: flex;
+		width: 100%;
+		min-width: 0;
 	}
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
+		overflow-x: hidden;
 	}
 	.main {
 		flex: 1;
+		width: 100%;
 		min-width: 0;
 	}
 	img {

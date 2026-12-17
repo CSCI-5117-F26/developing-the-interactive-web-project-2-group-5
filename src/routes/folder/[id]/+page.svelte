@@ -6,12 +6,33 @@
 	import ContentText from "#lib/components/ContentText.svelte";
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
 
+    import { page } from "$app/state";
+	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
+	import DeleteButton from "#lib/components/DeleteButton.svelte";
+
     let { data } = $props()
 
     const folder = $derived(data.folder)
-    const subfolders = $derived(data.subfolders)
+    let subfolders = $derived(data.subfolders)
+
+    let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
     
+    function onDelete(item) {
+        subfolders = subfolders.filter((folder) => folder._id != item._id);
+    }
+
 </script>
+
+<div class="column is-full">
+    <div class="level">
+        <div class="level-left"></div>
+        <div class="level-right">
+            <div class="level-item">
+                <DeleteButton folder={folder}></DeleteButton>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">
@@ -26,21 +47,31 @@
 
 <div id="foldername" class="container has-text-centered">
     <h1 class="title">
-        <EditableFolderText folder={folder} type="filename"></EditableFolderText>
+        <EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}></EditableFolderText>
     </h1>
 </div>
 
 <div id="description" class="container has-text-centered">
-     <p><EditableFolderText folder={folder} type="description"></EditableFolderText></p>
+     <p><EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}></EditableFolderText></p>
 </div>
 
 
 {#each subfolders as subfolder}
     {#if subfolder.filetype == "text/richtext"}
-        <ContentText content={subfolder}></ContentText>
+        <ContentText content={subfolder} onDelete={onDelete}></ContentText>
     {:else if ["items", "characters", "locations"].includes(subfolder.filename)}
-        <ContentCarousel content={subfolder}></ContentCarousel>
+        {#key subfolders}
+            <ContentCarousel content={subfolder}></ContentCarousel>
+        {/key}
     {:else}
-        <ContentCardFolder content={subfolder}></ContentCardFolder>
+        <ContentCardFolder content={subfolder} isTopLevel={true} parentId={folder._id.$oid}></ContentCardFolder>
     {/if}
 {/each}
+
+<a class="box has-text-weight-bold is-flex is-align-items-center" href="?modal=create-textContent">
+    <span class="icon mr-1"><i class="fas fa-solid fa-plus"></i></span>
+    Create text content</a>
+
+{#if showCreateTextModal}
+    <CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>
+{/if}
