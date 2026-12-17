@@ -76,6 +76,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</div>
 
 				<div class="is-flex-grow-1">
+					<span>{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
 					<a href={href} class="title is-5">{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}</a>
 					{#if content.description}
 						<p class="subtitle is-6">{content.description}</p>
