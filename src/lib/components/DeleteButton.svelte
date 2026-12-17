@@ -5,7 +5,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
 <script>
 	import { goto, refreshAll } from "$app/navigation";
 
-    let { folder, onDelete=()=>{} } = $props()
+    let { folder, onDelete=()=>{}, active=$bindable(""), showTrigger=true } = $props()
     let objectId = $derived(folder._id.$oid)
     let objectType = $derived(folder.filetype)
     let otherRelationshipId = $derived(folder.other_relationship_id ?? null)
@@ -42,14 +42,16 @@ Delete button that deletes a folder with the id given in $props() and all folder
     }
 </script>
 
-{#if objectType === 'folder' || objectType.startsWith('folder/')}
-<button class="button is-danger" onclick={openModal}>Delete Folder</button>
-{:else}
-<button class="button is-danger is-medium is-ghost" onclick={openModal} aria-label="delete">
+{#if showTrigger}
+    {#if objectType === 'folder' || objectType.startsWith('folder/')}
+    <button class="button is-danger" onclick={openModal}>Delete Folder</button>
+    {:else}
+    <button class="button is-danger is-medium is-ghost" onclick={openModal} aria-label="delete">
     <span class="icon is-medium has-text-danger">
         <i class="fas fa-solid fa-trash"></i>
     </span>
 </button>
+    {/if}
 {/if}
 
 

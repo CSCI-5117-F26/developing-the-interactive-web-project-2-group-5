@@ -7,19 +7,38 @@
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
 
     import { page } from "$app/state";
+    import { error } from '@sveltejs/kit';
+    import { refreshAll } from "$app/navigation";
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
 	import UpdateAccessedTime from "#lib/components/UpdateAccessedTime.svelte";
+	import EllipsisMenu from "#lib/components/EllipsisMenu.svelte";
 
     let { data } = $props()
 
     const folder = $derived(data.folder)
     let subfolders = $derived(data.subfolders)
+    let deleteModalActive = $state("")
 
     let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
     
     function onDelete(item) {
         subfolders = subfolders.filter((folder) => folder._id != item._id);
+    }
+
+    async function toggleStarred(){
+        const response = await fetch(`/api/update_folder`, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: folder._id.$oid, data: {starred: !folder.starred}})
+            })
+
+        if (!response.ok){
+            error(500, "Failed to star/unstar item")
+        }
+        else{
+            await refreshAll(); 
+        }
     }
 
 </script>
@@ -33,11 +52,17 @@
         <div class="level-left"></div>
         <div class="level-right">
             <div class="level-item">
-                <DeleteButton folder={folder}></DeleteButton>
+                <EllipsisMenu options={[
+                    { label: folder.starred === true ? "Remove from starred" : "Add to starred", action: () => {toggleStarred()} },
+                    { label: "Change folder color", action: () => {} },
+                    { label: "Move", href: "?modal=move-folder", disabled: ["folder", "folder/world"].includes(folder.filetype)},
+                    { label: "Delete", action: () => deleteModalActive = "is-active" }
+                ]}/>
             </div>
         </div>
     </div>
 </div>
+<DeleteButton folder={folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 
 <!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">
