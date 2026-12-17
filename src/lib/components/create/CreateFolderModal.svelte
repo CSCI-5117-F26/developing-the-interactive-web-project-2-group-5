@@ -13,6 +13,7 @@ attach to addbutton
     let { folders } = $props();
     const folderId = page.params.id;
     const currentFolder = folders.find((folder) => folder.id == folderId);
+
     //for folders
     let folderName = $state('');
     let folderType = $state('World');
@@ -23,8 +24,8 @@ attach to addbutton
 
     //for relationships
     let relationshipName = $state(''); 
-    let selectedFolder1 = $state(null);
-    let folderLocationText1 = $state('');
+    let selectedFolder1 = $state(currentFolder ?? null);
+    let folderLocationText1 = $state(currentFolder?.label ?? '');
     let selectedFolder2 = $state(null);
     let folderLocationText2 = $state('');
     let description1 = $state('');

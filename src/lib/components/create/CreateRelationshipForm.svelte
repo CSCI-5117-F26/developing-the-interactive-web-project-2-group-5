@@ -18,6 +18,9 @@
     }
 </script>
 
+<span class="help has-text-grey mt-3">
+    Relationships are special entries that represent a link between two folders!
+</span>
 
 <div class="field">
 <label for="name" class="label">Name</label>
@@ -33,6 +36,7 @@
     />
 </div>
 </div>
+
 
 <div class="field">
 <label for="subject1" class="label">Subject 1</label>

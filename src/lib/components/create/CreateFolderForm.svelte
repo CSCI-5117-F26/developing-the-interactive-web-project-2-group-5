@@ -31,7 +31,6 @@
     <!-- https://github.com/pstanoev/simple-svelte-autocomplete -->
     <AutoComplete
     items={ folders }
-    hideArrow="true"
     labelFieldName="label" // filepath displayed as text for easy user search 
     valueFieldName="id" // actual value is the selected folder's id
     bind:selectedItem={selectedFolder}

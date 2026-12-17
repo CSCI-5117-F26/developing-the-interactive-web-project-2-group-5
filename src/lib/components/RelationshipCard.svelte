@@ -7,7 +7,7 @@
 <div class="cell">
 	<div class="card">
 		<div class="card-content">
-			<a href="/folder/{item._id.$oid}" class="title is-5">{item.filename}</a>
+			<p class="title is-5">{item.filename}</p>
 			<p class="subtitle is-6">
 				{item.subject_name} & {item.other_subject_name}
 			</p>
