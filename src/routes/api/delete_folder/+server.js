@@ -1,4 +1,4 @@
-import { deleteObject } from '#lib/mongo.server.js';
+import { deleteObject, deleteRelationship } from '#lib/mongo.server.js';
 import { error } from '@sveltejs/kit';
 import { auth } from '#lib/auth.server.js';
 
@@ -10,9 +10,17 @@ export async function DELETE({request}) {
     });
     let userId = session?.user.id;
 
-    const {objectId} = await request.json();
+    const {objectId, type, otherRelId} = await request.json();
 
-    await deleteObject(userId, objectId)
+    if (type == "relationship"){
+        if (!otherRelId) {
+            error(400), "Unable to delete item"
+        }
+        await deleteRelationship(userId, objectId, otherRelId)
+    }
+    else {
+        await deleteObject(userId, objectId)
+    }
 
     return Response.json({status: 200})
 }

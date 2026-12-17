@@ -8,6 +8,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
     let { folder, onDelete=()=>{} } = $props()
     let objectId = $derived(folder._id.$oid)
     let objectType = $derived(folder.filetype)
+    let otherRelationshipId = $derived(folder.other_relationship_id ?? null)
 
     let active = $state("")
 
@@ -15,18 +16,19 @@ Delete button that deletes a folder with the id given in $props() and all folder
         const response = await fetch('/api/delete_folder', {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ objectId: objectId })
+            body: JSON.stringify({ objectId: objectId, type: objectType, otherRelId: otherRelationshipId})
         });
 
         active = "";
 
         if (response.ok) {
-            if (objectType !== 'text/richtext'){
+            if (objectType !== 'text/richtext' && objectType !== "relationship"){
                 await goto('/home');
                 await refreshAll();
             }
             else {
                 onDelete();
+                await refreshAll();
             }
         }
     }
@@ -43,7 +45,11 @@ Delete button that deletes a folder with the id given in $props() and all folder
 {#if objectType === 'folder' || objectType.startsWith('folder/')}
 <button class="button is-danger" onclick={openModal}>Delete Folder</button>
 {:else}
-<button class="button is-danger" onclick={openModal}>Delete</button>
+<button class="button is-danger is-medium is-ghost" onclick={openModal} aria-label="delete">
+    <span class="icon is-medium has-text-danger">
+        <i class="fas fa-solid fa-trash"></i>
+    </span>
+</button>
 {/if}
 
 
@@ -53,16 +59,16 @@ Delete button that deletes a folder with the id given in $props() and all folder
     <header class="modal-card-head">
         {#if objectType === 'folder' || objectType.startsWith('folder/')}
         <p class="modal-card-title">Are you sure you want to delete this folder?</p>
-        {:else if objectType === 'text/richtext'}
-        <p class="modal-card-title">Are you sure you want to delete this text content?</p>
         {:else}
-        <p class="modal-card-title">Are you sure you want to delete this file?</p>
+        <p class="modal-card-title">Are you sure you want to delete this item?</p>
         {/if}  
       <!-- <button class="delete" aria-label="close" onclick={closeModal}></button> -->
     </header>
     <section class="modal-card-body">
         {#if objectType === 'folder' || objectType.startsWith('folder/')}
         <p>Deleting a folder will also delete <strong>all</strong> content contained within it.</p>
+        {:else if objectType === 'relationship'}
+        <p>Deleting a relationship will delete both sides of the relationship.</p>
         {/if}
     </section>
     <footer class="modal-card-foot">

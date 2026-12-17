@@ -382,6 +382,7 @@ export async function createRelationship(userId, subjectId1, subjectId2, descrip
         created_at: new Date(),
         accessed_at: new Date(),
         description:  description1,
+        other_relationship_id: '',
     };
 
     const relationship2 = {
@@ -394,9 +395,33 @@ export async function createRelationship(userId, subjectId1, subjectId2, descrip
         created_at: new Date(),
         accessed_at: new Date(),
         description: description2,
+        other_relationship_id: '',
     };
 
-    await db.collection('objects').insertMany([relationship1, relationship2]);
+    let response = await db.collection('objects').insertMany([relationship1, relationship2]);
+
+    //add the id of the other relationship to each relationship
+    let rel_id1 = EJSON.deserialize({$oid:response.insertedIds[0]})
+    let rel_id2 = EJSON.deserialize({$oid:response.insertedIds[1]})
+ 
+    let update_response = await db.collection('objects').updateOne({user_id: userId, _id: rel_id1}, 
+        {$set: {
+            other_relationship_id: rel_id2
+        }}
+    )
+    if (update_response.modifiedCount < 1) {
+        error(500, "Failed to update relationship object")
+    }
+    update_response = await db.collection('objects').updateOne({user_id: userId, _id: rel_id2}, 
+        {$set: {
+            other_relationship_id: rel_id1
+        }}
+    )
+    if (update_response.modifiedCount < 1) {
+        error(500, "Failed to update relationship object")
+    }
+
+
     return EJSON.serialize([relationship1, relationship2]);
 }
 
@@ -454,4 +479,21 @@ export async function deleteObject(userId, objectId) {
         }
     }
     
+}
+
+export async function deleteRelationship(userId, objectId, otherRelId) {
+    const bson_id = EJSON.deserialize({$oid:objectId})
+    const other_bson_id = EJSON.deserialize({$oid:otherRelId})
+
+    const query = {
+        user_id: userId,
+        _id: {$in: [bson_id, other_bson_id ]}
+    }
+
+    const response = await db.collection('objects').deleteMany(query);
+
+    if (response.deletedCount < 2) {
+        console.log("deleteRelationship", response)
+        error(500, "Failed to delete object")
+    }
 }

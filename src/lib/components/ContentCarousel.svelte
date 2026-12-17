@@ -17,7 +17,6 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
     let {content} = $props()
 	let filename = $derived(content.filename)
 	let filetype = $derived(content.filetype)
-	console.log("EFEERIRU", filename, filetype)
 
 	let active = $state("")
 

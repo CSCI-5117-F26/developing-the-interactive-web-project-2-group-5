@@ -1,4 +1,5 @@
 <script>
+	import DeleteButton from "./DeleteButton.svelte";
 	import EditableFolderText from "./EditableFolderText.svelte";
 
 
@@ -17,7 +18,19 @@
 				<EditableFolderText folderId={item._id.$oid} type="description" text={item.description}></EditableFolderText>
 			</div>
 
-            <a href="/folder/{item.other_subject_id}">See related item</a>
+			<div class="level">
+				<div class="level-left">
+					<div class="level-item">
+						<a href="/folder/{item.other_subject_id}">See related item</a>
+					</div>
+				</div>
+
+				<div class="level-right">
+					<div class="level-item">
+						<DeleteButton folder={item}></DeleteButton>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>
