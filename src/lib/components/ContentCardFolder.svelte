@@ -13,16 +13,41 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isOpen = $state(false);
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
-	let isWorld = $derived(content.filetype === 'folder/world');
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let href = $derived(content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`);
 
-	function getContentsPath() {
-		if (isWorld) return `/worlds/${content._id['$oid']}/`;
+	function getContentsPath(folder = content) {
+		if (folder.filetype === 'folder/world') return `/worlds/${folder._id['$oid']}/`;
 
-		const parentPath = content.filepath ?? '/';
-		if (content.filetype == 'folder') return `${parentPath}${content.filename}/`;
-		return `${parentPath}${content._id.$oid}/`;
+		const parentPath = folder.filepath ?? '/';
+		if (folder.filetype === 'folder') return `${parentPath}${folder.filename}/`;
+		return `${parentPath}${folder._id.$oid}/`;
+	}
+
+	async function getFolderContents(folder) {
+		const response = await fetch(
+			`/api/folder_structure?filepath=${encodeURIComponent(getContentsPath(folder))}`
+		);
+		if (!response.ok) error(500, "Couldn't load folder");
+		return response.json();
+	}
+
+	async function getDisplayContents(items, parentId) {
+		// This funct gets rid of the "customs" category folder in the display so that custom folders look
+		// like direct children of the original folder (so it's the same level as characters, stories, etc)
+		// Returns the array of contents to be displayed
+		const displayContents = [];
+		for (const item of items) {
+			if (item.filetype == 'folder' && item.filename == 'customs') {
+				const customContents = await getDisplayContents( await getFolderContents(item), parentId);
+				for (const customContent of customContents) {
+					displayContents.push(customContent);
+				}
+			} else {
+				displayContents.push({ content: item, parentId });
+			}
+		}
+		return displayContents;
 	}
 
 	async function toggleFolder() {
@@ -31,12 +56,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			return;
 		}
 
-		const response = await fetch(
-			`/api/folder_structure?filepath=${encodeURIComponent(getContentsPath())}`
-		);
-		if (!response.ok) error(500, "Couldn't load folder");
-
-		contents = await response.json();
+		contents = await getDisplayContents(await getFolderContents(content), content._id.$oid);
 		isOpen = !isOpen;
 	}
 	
@@ -69,7 +89,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					aria-label={isOpen}
 				>
 					<span class="icon">
-						<i class="fas fa-chevron-right"></i>
+						<i class='fas fa-chevron-down'></i>
 					</span>
 				</button>
 			</div>
@@ -77,10 +97,15 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			{#if isOpen}
 				<div class="folder-children">
 					{#if contents.length === 0}
-						<p class="has-text-grey is-size-7">Empty</p>
+						<div class="folder-header p-2 is-flex is-align-items-center is-gray">
+							<span class="icon ml-5">
+								<i class="fa-regular fa-file"></i>
+							</span>
+							<span>Empty folder</span>
+						</div>
 					{:else}
-						{#each contents as item (item._id.$oid)}
-							<ContentCardFolder content={item} parentId={content._id.$oid} />
+						{#each contents as item (item.content._id.$oid)}
+							<ContentCardFolder content={item.content} parentId={item.parentId} />
 						{/each}
 					{/if}
 				</div>
@@ -100,7 +125,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					aria-label={isOpen}
 				>
 					<span class="icon">
-						<i class={isOpen ? 'fas fa-chevron-down' : 'fas fa-chevron-right'}></i>
+						<i class='fas fa-chevron-down'></i>
 					</span>
 				</button>
 				<span class="icon has-text-black">
@@ -131,8 +156,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 		{#if isFolder && isOpen}
 			<div class="folder-children ml-2 tree-line">
-				{#each contents as item (item._id.$oid)}
-					<ContentCardFolder content={item} parentId={content._id.$oid} />
+				{#each contents as item (item.content._id.$oid)}
+					<ContentCardFolder content={item.content} parentId={item.parentId} />
 				{/each}
 				{#if contents.length === 0}
 					<div class="folder-header p-2 is-flex is-align-items-center is-gray">
