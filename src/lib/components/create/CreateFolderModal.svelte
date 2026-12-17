@@ -23,7 +23,6 @@ attach to addbutton
     let submitError = $state('');
 
     //for relationships
-    let relationshipName = $state(''); 
     let selectedFolder1 = $state(currentFolder ?? null);
     let folderLocationText1 = $state(currentFolder?.label ?? '');
     let selectedFolder2 = $state(null);
@@ -68,7 +67,6 @@ attach to addbutton
       }
       else {
         const data = {
-          name: relationshipName,
           subjectId1: selectedFolder1?.id ?? '',
           subjectId2: selectedFolder2?.id ?? '',
           description1,
@@ -132,8 +130,7 @@ attach to addbutton
             folders={folders}>
           </CreateFolderForm>
           {:else}
-          <CreateRelationshipForm
-            bind:relationshipName={relationshipName} 
+          <CreateRelationshipForm 
             bind:selectedFolder1={selectedFolder1}
             bind:folderLocationText1={folderLocationText1}
             bind:selectedFolder2={selectedFolder2}

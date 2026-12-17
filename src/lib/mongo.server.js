@@ -275,7 +275,7 @@ export async function createTextContent(userId, filename, parentId) {
     return EJSON.serialize(object);
 }
 
-export async function createRelationship(userId, filename, subjectId1, subjectId2, description1, description2) {
+export async function createRelationship(userId, subjectId1, subjectId2, description1, description2) {
     const subject1 = await getFolder(subjectId1, userId);
     const subject2 = await getFolder(subjectId2, userId);
 
@@ -374,7 +374,6 @@ export async function createRelationship(userId, filename, subjectId1, subjectId
 
     const relationship1 = {
         user_id: userId,
-        filename,
         filepath: filepath1,
         other_subject_id: subjectId2,
         other_subject_name: subject2.filename,
@@ -387,7 +386,6 @@ export async function createRelationship(userId, filename, subjectId1, subjectId
 
     const relationship2 = {
         user_id: userId,
-        filename,
         filepath: filepath2,
         other_subject_id: subjectId1,
         other_subject_name: subject1.filename,

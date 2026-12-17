@@ -14,14 +14,14 @@ export async function POST({ request }) {
         error(400);
     }
 
-    let { name, subjectId1, subjectId2, description1 = '', description2 = ''} = data;
-    if (name.length > 40) {
-        name = name.substring(0,40);
-    }
+    let { subjectId1, subjectId2, description1 = '', description2 = ''} = data;
     if (description1.length > 200) {
         description1 = description1.substring(0,200);
     }
-    const folder = await createRelationship(userId, name, subjectId1, subjectId2, description1, description2);
+    if (description2.length > 200) {
+        description1 = description2.substring(0,200);
+    }
+    const folder = await createRelationship(userId, subjectId1, subjectId2, description1, description2);
 
     return Response.json({ folder }, { status: 200 });
 }

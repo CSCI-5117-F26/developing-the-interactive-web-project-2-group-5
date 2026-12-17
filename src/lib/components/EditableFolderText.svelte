@@ -25,9 +25,9 @@ For the title and description in a folder view, text with edit button that bring
 
 {#if isEditing}
 	{#if type === "filename"}
-	<input style:font="inherit" bind:value={text} />
+	<input style:font="inherit" maxlength="40" bind:value={text} />
 	{:else}
-	<textarea style:font="inherit" bind:value={text} class="textarea"></textarea>
+	<textarea style:font="inherit" maxlength="200" bind:value={text} class="textarea"></textarea>
 	{/if}
 	<button onclick={update_text} class="button">Save</button>
 	<button

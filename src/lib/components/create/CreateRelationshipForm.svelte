@@ -1,8 +1,7 @@
 <script>
     import AutoComplete from 'simple-svelte-autocomplete';
     
-    let {
-        relationshipName=$bindable(), 
+    let { 
         selectedFolder1=$bindable(),
         folderLocationText1=$bindable(),
         selectedFolder2=$bindable(),
@@ -21,21 +20,6 @@
 <span class="help has-text-grey mt-3">
     Relationships are special entries that represent a link between two folders!
 </span>
-
-<div class="field">
-<label for="name" class="label">Name</label>
-<div class="control">
-    <input
-    class="input"
-    maxlength="40"
-    placeholder="Name"
-    name="name"
-    autocomplete="off"
-    required
-    bind:value={relationshipName}
-    />
-</div>
-</div>
 
 
 <div class="field">
