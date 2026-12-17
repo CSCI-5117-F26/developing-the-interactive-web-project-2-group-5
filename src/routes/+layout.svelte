@@ -52,9 +52,12 @@
 			</div>
 		{/if}
 		{@render children()}
+		
+		{#if $session.data}
 		<div class="add">
 			<AddButton />
 		</div>
+		{/if}
 	</main>
 </div>
 
