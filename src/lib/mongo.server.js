@@ -146,6 +146,20 @@ export async function getReadablePathItems(userId, filepaths) {
     }));
 }
 
+export async function getStarred(userId){
+    const starred  = await db.collection('objects').find({
+        user_id : userId,
+        starred: true
+    }).toArray();
+
+    if (starred) {
+        return starred.map((star) => EJSON.serialize(star));
+    }
+    else {
+        error(404, "Not Found")
+    }
+}
+
 // --------------------- UPDATE ---------------------
 
 export async function updateFolder(id, userId, data) {

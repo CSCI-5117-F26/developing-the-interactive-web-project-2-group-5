@@ -7,6 +7,8 @@
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
 
     import { page } from "$app/state";
+    import { error } from '@sveltejs/kit';
+    import { refreshAll } from "$app/navigation";
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
 	import EllipsisMenu from "#lib/components/EllipsisMenu.svelte";
@@ -23,6 +25,21 @@
         subfolders = subfolders.filter((folder) => folder._id != item._id);
     }
 
+    async function toggleStarred(){
+        const response = await fetch(`/api/update_folder`, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: folder._id.$oid, data: {starred: !folder.starred}})
+            })
+
+        if (!response.ok){
+            error(500, "Failed to star/unstar item")
+        }
+        else{
+            await refreshAll(); 
+        }
+    }
+
 </script>
 
 <div class="column is-full">
@@ -31,7 +48,7 @@
         <div class="level-right">
             <div class="level-item">
                 <EllipsisMenu options={[
-                    { label: "Add to starred", action: () => {} },
+                    { label: folder.starred === true ? "Remove from starred" : "Add to starred", action: () => {toggleStarred()} },
                     { label: "Change folder color", action: () => {} },
                     { label: "Move", href: "?modal=move-folder", disabled: ["folder", "folder/world"].includes(folder.filetype)},
                     { label: "Delete", action: () => deleteModalActive = "is-active" }
