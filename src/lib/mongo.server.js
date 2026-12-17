@@ -178,12 +178,12 @@ export async function moveFolder(userId, folderId, oldPath, parentId) {
 
     if (!folder) error(404, 'Folder not found');
 
-    if (folder.filetype === 'folder') {
+    if (folder.filetype === 'folder') { // do not move folders named worlds, characters, locations, items, stories, customs
         error(400, 'Category folders cannot be moved');
     }
 
     if (!folder.filepath.includes(oldPath)) {
-        error(400, 'Invalid source path');
+        error(400, 'Invalid new path');
     }
 
     // destination parent
@@ -275,8 +275,8 @@ export async function moveFolder(userId, folderId, oldPath, parentId) {
     );
 
     // only replace one selected old path, removing the one old and adding however much the new one has
-    const updatedFolderPaths = folder.filepath.filter(path => path !== oldPath);
-    updatedFolderPaths.push(...parentpaths);
+    let updatedFolderPaths = folder.filepath.filter(path => path !== oldPath);
+    updatedFolderPaths = updatedFolderPaths.concat(parentpaths);
 
     result = await objects.updateOne(
         { _id: folder._id, user_id: userId },
