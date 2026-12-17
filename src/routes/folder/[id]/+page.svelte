@@ -9,11 +9,13 @@
     import { page } from "$app/state";
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
+	import EllipsisMenu from "#lib/components/EllipsisMenu.svelte";
 
     let { data } = $props()
 
     const folder = $derived(data.folder)
     let subfolders = $derived(data.subfolders)
+    let deleteModalActive = $state("")
 
     let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
     
@@ -28,11 +30,17 @@
         <div class="level-left"></div>
         <div class="level-right">
             <div class="level-item">
-                <DeleteButton folder={folder}></DeleteButton>
+                <EllipsisMenu options={[
+                    { label: "Add to starred", action: () => {} },
+                    { label: "Change folder color", action: () => {} },
+                    { label: "Move", href: "?modal=move-folder", disabled: ["folder", "folder/world"].includes(folder.filetype)},
+                    { label: "Delete", action: () => deleteModalActive = "is-active" }
+                ]}/>
             </div>
         </div>
     </div>
 </div>
+<DeleteButton folder={folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 
 <!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">

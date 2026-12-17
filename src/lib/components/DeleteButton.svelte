@@ -5,11 +5,9 @@ Delete button that deletes a folder with the id given in $props() and all folder
 <script>
 	import { goto, refreshAll } from "$app/navigation";
 
-    let { folder, onDelete=()=>{} } = $props()
+    let { folder, onDelete=()=>{}, active=$bindable(""), showTrigger=true } = $props()
     let objectId = $derived(folder._id.$oid)
     let objectType = $derived(folder.filetype)
-
-    let active = $state("")
 
     async function deleteFolder() {
         const response = await fetch('/api/delete_folder', {
@@ -40,10 +38,12 @@ Delete button that deletes a folder with the id given in $props() and all folder
     }
 </script>
 
-{#if objectType === 'folder' || objectType.startsWith('folder/')}
-<button class="button is-danger" onclick={openModal}>Delete Folder</button>
-{:else}
-<button class="button is-danger" onclick={openModal}>Delete</button>
+{#if showTrigger}
+    {#if objectType === 'folder' || objectType.startsWith('folder/')}
+    <button class="button is-danger" onclick={openModal}>Delete Folder</button>
+    {:else}
+    <button class="button is-danger" onclick={openModal}>Delete</button>
+    {/if}
 {/if}
 
 
