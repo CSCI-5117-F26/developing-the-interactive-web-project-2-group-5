@@ -93,7 +93,7 @@ Modal that moves the given object (folder, img, whatever)
             </div>
           </div>
           <div class="field">
-            <label for="folderLocation" class="label">Folder Location</label>
+            <label for="folderLocation" class="label">New Location</label>
             <div class="control">
               <!-- https://github.com/pstanoev/simple-svelte-autocomplete -->
               <AutoComplete
