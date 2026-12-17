@@ -43,7 +43,7 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	}
 </style>
 
-<div class="level">
+<div class="level is-mobile m-2">
 	<div class="level-left">
 		<p class="title is-5">{filename}</p>
 	</div>

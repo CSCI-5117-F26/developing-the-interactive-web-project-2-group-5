@@ -64,7 +64,7 @@
 {#each subfolders as subfolder}
     {#if subfolder.filetype == "text/richtext"}
         <ContentText content={subfolder} onDelete={onDelete}></ContentText>
-    {:else if ["items", "characters", "locations", "relationships"].includes(subfolder.filename)}
+    {:else if ["items", "characters", "locations", "relationships", "media"].includes(subfolder.filename)}
         {#key subfolders}
             <ContentCarousel content={subfolder}></ContentCarousel>
         {/key}

@@ -105,7 +105,9 @@
             </div>
         </div>
     </div>
+    {#if !isEditing}
     <article class="tiptap content">{@html savedHTML}</article>
+    {/if}
 </div>
 
 <div style="position: relative" class="app" hidden={!isEditing}>
