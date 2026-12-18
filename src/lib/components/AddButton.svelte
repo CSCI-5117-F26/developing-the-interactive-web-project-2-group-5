@@ -20,7 +20,7 @@
 	onmouseenter={toggleDropdown} onmouseleave={toggleDropdown} aria-label="dropdown" aria-haspopup="true">
 	<div class="dropdown-trigger">
 		<button type="button" class="button is-circle is-primary has-text-white" 
-			aria-label="Add" aria-haspopup="true" onclick={toggleDropdown}>
+			aria-label="Add" aria-haspopup="true">
 			<span class="icon">
 				<i class="fas fa-plus" aria-hidden="true"></i>
 			</span>
