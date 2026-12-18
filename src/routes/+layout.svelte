@@ -93,6 +93,7 @@
 		margin: 0;
 		padding: 0;
 		overflow-x: hidden;
+		background-color: var(--primary-color);
 	}
 	.main {
 		flex: 1;
@@ -114,8 +115,10 @@
 	}
 
 	.section {
-		border-radius: 2em 0 0 0;
-		overflow-y: auto;
+		border-radius: 1em 0 0 0;
+		background-color: var(--background-color);
+		height: 100%;
+		overflow: auto;
 	}
 
 	@media screen and (max-width: 768px) {

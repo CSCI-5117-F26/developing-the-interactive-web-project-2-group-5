@@ -62,3 +62,11 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	.card  {
+		background-color: var(--background-color2);
+		box-shadow: none;
+	}
+	
+</style>
