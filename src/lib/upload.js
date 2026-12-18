@@ -25,3 +25,27 @@ export async function uploadFile(file, details = {}) {
 
 	return key;
 }
+
+// Preview img upload
+// Just uploadFile but pointing it at the preview route
+export async function uploadPreview(file, folderId) {
+	const res = await fetch('/api/upload_preview', {
+		method: 'POST',
+		body: JSON.stringify({ 
+			folderId, 
+			contentType: file.type })
+	});
+
+	if (!res.ok) {
+		throw new Error((await res.json()).message ?? 'Could not upload preview img');
+	}
+
+	const { url } = await res.json();
+
+	const put = await fetch(url, {
+		method: 'PUT',
+		body: file,
+		headers: { 'Content-Type': file.type }
+	});
+	if (!put.ok) throw new Error('Upload to storage failed.');
+}
