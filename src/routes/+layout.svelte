@@ -6,6 +6,7 @@
 	import temp from '#lib/assets/real_chungus.png';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
+	import MoveFolderModal from '#lib/components/MoveFolderModal.svelte';
 	import { page } from '$app/state';
 	import Search from '#lib/components/Search.svelte';
 
@@ -18,6 +19,7 @@
 	let { children, data } = $props();
 	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
+	let showMoveFolderModal = $derived(page.url.searchParams.get('modal') === 'move-folder');
 	let worlds = $derived(data.worlds);
 </script>
 
@@ -35,6 +37,10 @@
 {:else if showFileUploadModal}
 	{#await data.folder_locations then folders}
 		<FileUploadModal {folders}></FileUploadModal>
+	{/await}
+{:else if showMoveFolderModal}
+	{#await data.folder_locations then folders}
+		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
 	{/await}
 {/if}
 

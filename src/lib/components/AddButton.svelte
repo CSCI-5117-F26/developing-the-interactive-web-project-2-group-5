@@ -1,11 +1,11 @@
 <script>
 	const addMenuItems = [
 		// TODO: need to implement extra funct like add existing (rn just disabled) and the add media
-		// TODO: merge new relationship into new
 		{ label: 'New', href: '?modal=create-folder' },
-		{ label: 'New relationship', href: '?modal=create-relationship', disabled: true },
+		// { label: 'New relationship', href: '?modal=create-relationship', disabled: true },
 		{ label: 'File upload', href: '?modal=file-upload' },
-		{ label: 'Add existing', href: '?modal=add-existing', disabled: true }
+		{ label: 'Add from camera', href: '?modal=camera' },
+		// { label: 'Add existing', href: '?modal=add-existing', disabled: true }
 	];
 
 	let dropdownOpen = $state(false);
@@ -20,7 +20,7 @@
 	onmouseenter={toggleDropdown} onmouseleave={toggleDropdown} aria-label="dropdown" aria-haspopup="true">
 	<div class="dropdown-trigger">
 		<button type="button" class="button is-circle is-primary has-text-white" 
-			aria-label="Add" aria-haspopup="true" onclick={toggleDropdown}>
+			aria-label="Add" aria-haspopup="true">
 			<span class="icon">
 				<i class="fas fa-plus" aria-hidden="true"></i>
 			</span>

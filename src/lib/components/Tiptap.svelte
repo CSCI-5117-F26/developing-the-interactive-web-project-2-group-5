@@ -88,7 +88,7 @@
 </script>
 
 <div class="column is-full">
-    <div class="level">
+    <div class="level is-mobile">
         <div class="level-left">
           <div class="level-item">
             {#if isEditing}
@@ -105,7 +105,9 @@
             </div>
         </div>
     </div>
+    {#if !isEditing}
     <article class="tiptap content">{@html savedHTML}</article>
+    {/if}
 </div>
 
 <div style="position: relative" class="app" hidden={!isEditing}>

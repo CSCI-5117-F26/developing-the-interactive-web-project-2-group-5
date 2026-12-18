@@ -33,8 +33,9 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	}
 
 	async function getDisplayContents(items, parentId) {
-		// This funct gets rid of the "customs" category folder in the display so that custom folders look
+		// This funct gets rid of the "customs" category folder in the children display so that custom folders look
 		// like direct children of the original folder (so it's the same level as characters, stories, etc)
+		// NOTE: customs folders are displayed as "folders" in wiki view
 		// Returns the array of contents to be displayed
 		const displayContents = [];
 		for (const item of items) {
@@ -75,7 +76,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</div>
 
 				<div class="is-flex-grow-1">
-					<a href={href} class="title is-5">{content.filename}</a>
+					<span>{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
+					<a href={href} class="title is-5">{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}</a>
 					{#if content.description}
 						<p class="subtitle is-6">{content.description}</p>
 					{/if}
@@ -128,7 +130,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						<i class='fas fa-chevron-down'></i>
 					</span>
 				</button>
-				<span class="icon has-text-black">
+				<span class="icon">
 					<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
 				</span>
 				<a href="/folder/{content._id.$oid}" class="has-text-weight-bold  has-text-black">{content.filename}</a>
@@ -138,7 +140,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				<button class="button is-white is-invisible" type="button" disabled>
 					<span class="icon"></span>
 				</button>
-				<span class="icon has-text-black">
+				<span class="icon">
 					<i class="fas fa-file-alt"></i>
 				</span>
 				{#if isRichText && parentId}
