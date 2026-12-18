@@ -1,5 +1,6 @@
 <script>
 	// @ts-nocheck
+	import '#lib/style.css';
 	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import temp from '#lib/assets/real_chungus.png';
@@ -29,11 +30,11 @@
 </svelte:head>
 {#if showCreateFolderModal}
 	{#await data.folder_locations then folders}
-		<CreateFolderModal folders={folders}></CreateFolderModal>
+		<CreateFolderModal {folders}></CreateFolderModal>
 	{/await}
 {:else if showFileUploadModal}
 	{#await data.folder_locations then folders}
-		<FileUploadModal folders={folders}></FileUploadModal>
+		<FileUploadModal {folders}></FileUploadModal>
 	{/await}
 {/if}
 
@@ -41,7 +42,7 @@
 	{#if $session.data}
 		<!-- <h1>YE FILE UPLOAD:</h1>  -->
 		<!-- <FileUpload onuploaded={(f) => console.log('saved:', f)}  -->
-		<NavBar contents={worlds} />
+		<NavBar style="height: 100dvh;" contents={worlds} />
 	{/if}
 
 	{#if !$session.isPending}
@@ -49,32 +50,45 @@
 			<!-- <h1>YE FILE UPLOAD:</h1>
     <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
 			{#if $session.data}
-				<div class="is-flex is-justify-context-center is-align-items-center">
+				<div class="search-head is-flex is-justify-context-center is-align-items-center">
 					<Search></Search>
 					<a class="mr-3 is-hidden-mobile" href="/settings">
 						<img class="image is-32x32" src={temp} alt="pfp" />
 					</a>
 				</div>
 			{/if}
-			{@render children()}
+			<div class="section p-6">
+				{@render children()}
+			</div>
+			{#if $session.data}
 			<div class="add">
 				<AddButton />
 			</div>
+			{/if}
 		</main>
 	{/if}
 </div>
+
 <style>
 	.add {
 		position: fixed;
-		bottom: 20px;
-		right: 20px;
+		bottom: 2em;
+		right: 2em;
 		z-index: 100;
 	}
 	.layout {
 		display: flex;
 		width: 100%;
+		height: 100vh;
 		min-width: 0;
 	}
+
+	.content-container {
+		padding: 0;
+		margin: 0;
+		height: 100vh;
+	}
+
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
@@ -83,10 +97,32 @@
 	.main {
 		flex: 1;
 		width: 100%;
+		max-height: 100vh;
 		min-width: 0;
+		overflow: hidden;
 	}
 	img {
 		border-radius: 50%;
-		background-color: aliceblue;
+		background-color: var(--primary-color);
 	}
+
+	.search-head {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background-color: var(--primary-color);
+	}
+
+	.section {
+		border-radius: 2em 0 0 0;
+		overflow-y: auto;
+	}
+
+	@media screen and (max-width: 768px) {
+		.add {
+			bottom: 6em;
+			right: 1em;
+		}
+	}
+
 </style>

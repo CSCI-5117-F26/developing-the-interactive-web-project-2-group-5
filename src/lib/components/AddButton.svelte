@@ -51,7 +51,9 @@
 		border-radius: 50%;
 		padding-left: 0;
 		padding-right: 0;
-		width: 3em;
-		height: 3em;
+		width: 4em;
+		height: 4em;
 	}
+
+
 </style>

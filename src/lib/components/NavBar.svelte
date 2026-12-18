@@ -8,12 +8,14 @@ desktop nav bar-->
 	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
 </script>
 
-<div class=" content">
+<div class="content p-4">
+	<a class="is-hidden-mobile" href="/home"><h1>Curio</h1></a>
 	<aside class="menu">
-		<a href="/home" class="menu-label">Home</a>
-		<a class="menu-label" href="/recent">Recent</a>
-		<a class="menu-label" href="/starred">Starred</a>
-		<hr class="" />
+		<a href="/home" class="menu-label"><div class="icon"><i class="fa-solid fa-house"></i></div><div class="nav-label">Home</div></a>
+		<a class="menu-label" href="/recent"><div class="icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="nav-label">Recent</div></a>
+		<a class="menu-label" href="/starred"><div class="icon"><i class="fa-solid fa-star"></i></div><div class="nav-label">Starred</div></a>
+		<a class="menu-label is-hidden-tablet is-hidden-desktop" href="/settings"><div class="icon"><i class="fa-solid fa-gear"></i></div><div class="nav-label">Settings</div></a>
+		<hr class="is-hidden-mobile" />
 		<div class="worlds">
 			<p class="menu-label">Worlds</p>
 
@@ -31,12 +33,9 @@ desktop nav bar-->
 <style>
 	@media screen and (min-width: 768px) {
 		.menu-label {
-			display: block;
-			margin: 1rem;
-			align-items: stretch;
-		}
-		.menu {
-			padding: 10px;
+			display: flex;
+			text-align: left;
+			align-items: center;
 		}
 		li {
 			list-style: none;
@@ -47,9 +46,14 @@ desktop nav bar-->
 			display: flex;
 			flex-direction: column;
 			min-height: 100dvh;
-			padding: 0;
 			margin: 0;
+			background-color: var(--primary-color);
 		}
+
+		.nav-label {
+			padding-left: 0.5em;
+		}
+		
 	}
 	@media screen and (max-width: 768px) {
 		.menu {
@@ -57,7 +61,7 @@ desktop nav bar-->
 			bottom: 0;
 			left: 0;
 			width: 100%;
-			padding: 15px;
+			padding: 1em 0;
 			display: flex;
 			flex-direction: row;
 			justify-content: space-evenly;
@@ -66,12 +70,25 @@ desktop nav bar-->
 			background-color: rgb(208, 208, 208);
 		}
 		.menu-label {
+			flex: 1 1 10px;
 			margin: 0 !important;
 			text-align: center;
 		}
 
 		.worlds {
 			display: none;
+		}
+
+		.nav-label {
+			padding-left: 0em;
+		}
+
+		.icon {
+			font-size: 1.25rem !important;
+		}
+		.content {
+			margin: 0; 
+			padding: 0 !important;
 		}
 	}
 </style>

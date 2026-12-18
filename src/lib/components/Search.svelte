@@ -22,6 +22,11 @@
 		width: 100%;
 		top: 0; 
 		z-index: 100;
-		background-color: transparent;
+	}
+	input {
+		background-color: var(--primary-color);
+	}
+	input::placeholder {
+		color: white;
 	}
 </style>

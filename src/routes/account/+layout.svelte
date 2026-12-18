@@ -19,6 +19,10 @@
 
 <style>
 	.container {
-		height: 100vh;
+		height: 100%;
+	}
+	.columns {
+		height: 100%;
+		margin: 0;
 	}
 </style>
