@@ -44,7 +44,9 @@
 		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
 	{/await}
 {:else if showCamera}
-	<Camera></Camera>
+	{#await data.folder_locations then folders}
+		<Camera folders={folders}></Camera>
+	{/await}
 {/if}
 
 <div class="layout">
