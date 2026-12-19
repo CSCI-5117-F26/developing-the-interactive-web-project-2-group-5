@@ -11,11 +11,11 @@ export const load = async ({ request }) => {
 
 	if (session) {
 		userId = session.user.id;
-		console.log(userId);
+		// console.log(userId);
 		const worlds = await getWorlds(userId);
 		const unfiled = await getUnfile(userId);
-		console.log('home');
-		console.log(worlds);
+		// console.log('home');
+		// console.log(worlds);
 		return { worlds: worlds, unfiled: unfiled };
 	}
 };

@@ -2,7 +2,7 @@ import { getFolder, getReadablePaths, getReadablePathItems } from '#lib/mongo.se
 import { auth } from '#lib/auth.server.js';
 import { getWorlds } from '#lib/mongo.server.js';
 
-export async function load({ request, url, params, locals }) {
+export async function load({ request, url, params }) {
 	let userId = null;
 	const session = await auth.api.getSession({
 		headers: request.headers

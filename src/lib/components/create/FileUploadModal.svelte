@@ -32,11 +32,11 @@ attach to addbutton
     });
 
 
-    function closeModal() {
-      const url = new URL(page.url);
-      url.searchParams.delete('modal');
-      goto(`${url.pathname}${url.search}${url.hash}`);
-    }
+	function closeModal() {
+		const url = new URL(page.url);
+		url.searchParams.delete('modal');
+		goto(`${url.pathname}${url.search}${url.hash}`);
+	}
 
     async function submitForm(event) {
       event.preventDefault();
@@ -173,33 +173,32 @@ attach to addbutton
             </div>
           </div>
 
-          <div class="field">
-            <label for="description" class="label">Description</label>
-            <div class="control">
-              <textarea
-                class="textarea"
-                maxlength="200"
-                rows=4
-                placeholder="A short description"
-                name="description"
-                autocomplete="off"
-                bind:value={description}
-              ></textarea>
-            </div>
-          </div>
-        </form>
-    </section>
-    <footer class="modal-card-foot">
-      <div class="buttons">
-        <button class="button is-primary" type="submit" form="create-file-form">Create File</button>
-        <button class="button" type="button" onclick={closeModal}>Cancel</button>
-          {#if submitError}
-          <span class="help is-danger">{submitError}</span>
-          {/if}
-          <span class="help is-danger">Right now this isn't routed up</span>
-      </div>
-    </footer>
-  </div>
+				<div class="field">
+					<label for="description" class="label">Description</label>
+					<div class="control">
+						<textarea
+							class="textarea"
+							maxlength="200"
+							rows="4"
+							placeholder="A short description"
+							name="description"
+							autocomplete="off"
+							bind:value={description}></textarea>
+					</div>
+				</div>
+			</form>
+		</section>
+		<footer class="modal-card-foot">
+			<div class="buttons">
+				<button class="button is-primary" type="submit" form="create-file-form">Create File</button>
+				<button class="button" type="button" onclick={closeModal}>Cancel</button>
+				{#if submitError}
+					<span class="help is-danger">{submitError}</span>
+				{/if}
+				<span class="help is-danger">Right now this isn't routed up</span>
+			</div>
+		</footer>
+	</div>
 </div>
 
 <style>
