@@ -1,17 +1,24 @@
 import { getStarred } from '#lib/mongo.server.js';
+import { error, redirect } from '@sveltejs/kit';
 import { auth } from '#lib/auth.server.js';
 
 export const load = async ({ request }) => {
-    let userId = null;
-
     const session = await auth.api.getSession({
         headers: request.headers
     });
 
-    if (session) {
-        userId = session.user.id;
-        console.log(userId);
-        const starred = await getStarred(userId);
-        return { starred: starred };
+    let userId = session?.user.id;
+
+    if (!userId) {
+        redirect(302, "/login");
     }
+
+    if (session?.session.userId != userId) {
+        error(403, "/login");
+    }
+    
+    console.log(userId);
+    const starred = await getStarred(userId);
+    return { starred: starred };
+
 };

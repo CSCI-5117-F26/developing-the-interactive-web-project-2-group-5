@@ -7,7 +7,12 @@ export async function POST({ request }) {
         headers: request.headers
     });
     const userId = session?.user.id;
+
     if (!userId) error(401, 'Unauthorized');
+
+    if (session?.session.userId != userId) {
+		error(403, "Forbidden");
+	}
 
     const { id, oldPath, parentId } = await request.json();
 

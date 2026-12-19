@@ -7,6 +7,7 @@ The equal spaced grid of content populating unfiled content, recents, and starre
 	import ContentCard from '#lib/components/ContentCard.svelte';
 	import RelationshipCard from './RelationshipCard.svelte';
 	let { contents = [] } = $props();
+
 </script>
 
 <div class="fixed-grid has-2-cols-mobile has-4-cols-tablet">
@@ -22,3 +23,8 @@ The equal spaced grid of content populating unfiled content, recents, and starre
 		{/each}
 	</div>
 </div>
+
+<style>
+ 
+	
+</style>

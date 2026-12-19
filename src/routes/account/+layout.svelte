@@ -20,6 +20,7 @@
 <style>
 	.container {
 		height: 100%;
+		background-color: var(--background-color);
 	}
 	.columns {
 		height: 100%;

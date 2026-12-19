@@ -9,6 +9,14 @@ export async function PATCH({ locals, request}) {
     });
     let userId = session?.user.id;
 
+    if (!userId) {
+        error(401, "Unauthorized");
+    }
+
+    if (session?.session.userId != userId) {
+        error(403, "Forbidden");
+    }
+
     const {id, data} = await request.json();
 
     const result = await updateFolder(id, userId, data)

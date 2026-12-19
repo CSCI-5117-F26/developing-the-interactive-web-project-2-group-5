@@ -8,13 +8,25 @@
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=LINE+Seed+JP&display=swap"rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=LINE+Seed+JP&display=swap"
+		rel="stylesheet">
 
 	<script src="https://kit.fontawesome.com/2a1f77cd08.js" crossorigin="anonymous"></script>
 	%sveltekit.head%
 </head>
+<style>
+	:root{
+		--bulma-primary: 'Line Seed JP';
+		--bulma-secondary: 'Line Seed JP';
+		--bulma-family-code: 'Line Seed JP';
+		--bulma-link-h: 0deg;
+		--bulma-link-s: 0%;
+		--bulma-link-l: 9%;
+	}
+</style>
 
-<body data-sveltekit-preload-data="hover" style="font-family: 'Line Seed JP', 'sans-serif'; height: 100vh">
+<body data-sveltekit-preload-data="hover" style="height: 100vh">
 	<div style="display: contents">%sveltekit.body%</div>
 </body>
 

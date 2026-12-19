@@ -1,16 +1,23 @@
 import { getFolder, getReadablePaths, getReadablePathItems } from '#lib/mongo.server.js';
 import { auth } from '#lib/auth.server.js';
+import { error, redirect } from '@sveltejs/kit';
 import { getWorlds } from '#lib/mongo.server.js';
 
 export async function load({ request, url, params, locals }) {
-	let userId = null;
 	const session = await auth.api.getSession({
 		headers: request.headers
 	});
 
-	if (session) {
-		userId = session.user.id;
+	let userId = session?.user.id;
+
+	if (!userId) {
+		redirect(302, "/login");
 	}
+
+	if (session?.session.userId != userId) {
+		error(403, "/login");
+	}
+
 	const worlds = getWorlds(userId);
 	const folder_locations = getReadablePaths(userId, params.id);
 	let source_path_items = [];

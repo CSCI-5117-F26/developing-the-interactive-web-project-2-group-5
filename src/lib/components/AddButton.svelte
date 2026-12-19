@@ -53,6 +53,7 @@
 		padding-right: 0;
 		width: 4em;
 		height: 4em;
+		background-color: var(--text-color);
 	}
 
 

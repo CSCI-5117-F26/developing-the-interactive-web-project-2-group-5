@@ -6,10 +6,11 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	// @ts-nocheck
 
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
+	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
 	import realChungus from '#lib/assets/real_chungus.png';
 	import { error } from '@sveltejs/kit';
 
-	let { content, isTopLevel = false, parentId = null } = $props();
+	let { content, isTopLevel = false, parentId = null, children } = $props();
 	let isOpen = $state(false);
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
@@ -65,42 +66,46 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 <!-- Top-level folders use a card, everything nested stays in the card and don't make new one -->
 {#if isTopLevel}
-	<div class="card">
-		<div class="card-content p-3">
-			<div class="is-flex is-align-items-center folder-top-row">
-				<div class="is-hidden-mobile mr-3"> 
-					<!-- removing the folder pic from mobile view -->
-					<figure class="image is-48x48">
-						<img src={realChungus} alt="" />
-					</figure>
+	<div class="card p-3">
+		<div class="card-content p-3 is-flex is-justify-content-space-between">
+				<div class="text-content is-flex-grow-1">
+					<a class="is-flex is-align-items-center folder-top-row" href={href}>
+						<div class="is-hidden-mobile"> 
+							<!-- removing the folder pic from mobile view -->
+							<figure class="image is-48x48">
+								<img src={realChungus} alt="" />
+							</figure>
+						</div>
+						<div class="truncate px-4">
+							<span>{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
+							<div class="title is-5">{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}</div>
+							{#if content.description}
+								<p class="truncate subtitle is-6">{content.description}</p>
+							{/if}
+						</div>
+					</a>
 				</div>
-
-				<div class="is-flex-grow-1">
-					<span>{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
-					<a href={href} class="title is-5">{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}</a>
-					{#if content.description}
-						<p class="subtitle is-6">{content.description}</p>
-					{/if}
+				<div><EllipsisMenu></EllipsisMenu></div>
+				<div>
+					<button
+						class="button is-white"
+						type="button"
+						onclick={toggleFolder}
+						aria-expanded={isOpen}
+						aria-label={isOpen}
+					>
+						<span class="icon">
+							<i class='fas fa-chevron-down'></i>
+						</span>
+					</button>
 				</div>
-
-				<button
-					class="button is-white"
-					type="button"
-					onclick={toggleFolder}
-					aria-expanded={isOpen}
-					aria-label={isOpen}
-				>
-					<span class="icon">
-						<i class='fas fa-chevron-down'></i>
-					</span>
-				</button>
 			</div>
 
 			{#if isOpen}
-				<div class="folder-children">
+				<div class="folder-children pb-3">
 					{#if contents.length === 0}
-						<div class="folder-header p-2 is-flex is-align-items-center is-gray">
-							<span class="icon ml-5">
+						<div class="folder-header py-2 pl-5 is-flex is-align-items-center is-gray">
+							<span class="icon">
 								<i class="fa-regular fa-file"></i>
 							</span>
 							<span>Empty folder</span>
@@ -112,11 +117,11 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					{/if}
 				</div>
 			{/if}
-		</div>
+		
 	</div>
 {:else}
 <!-- each folder layer goes right slightly more (idk what happens if it gets super nested)-->
-	<div class="ml-2"> 
+	<div class="ml-4"> 
 		{#if isFolder}
 			<div class="folder-header is-flex is-align-items-center">
 				<button
@@ -133,7 +138,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				<span class="icon">
 					<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
 				</span>
-				<a href="/folder/{content._id.$oid}" class="has-text-weight-bold  has-text-black">{content.filename}</a>
+				<a href="/folder/{content._id.$oid}" class="has-text-weight-bold">{content.filename}</a>
 			</div>
 		{:else}
 			<div class="folder-header is-flex is-align-items-center">
@@ -145,11 +150,11 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</span>
 				{#if isRichText && parentId}
 				<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
-					<a href="/folder/{parentId}#content-{content._id.$oid}" class="has-text-black">
+					<a href="/folder/{parentId}#content-{content._id.$oid}">
 						{content.filename}
 					</a>
 				{:else if content.storage_key}
-					<a href={href} class="has-text-black">{content.filename}</a>
+					<a href={href} class="has-text-link">{content.filename}</a>
 				{:else}
 					<span>{content.filename}</span>
 				{/if}
@@ -157,12 +162,12 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		{/if}
 
 		{#if isFolder && isOpen}
-			<div class="folder-children ml-2 tree-line">
+			<div class="folder-children ml-4 tree-line">
 				{#each contents as item (item.content._id.$oid)}
 					<ContentCardFolder content={item.content} parentId={item.parentId} />
 				{/each}
 				{#if contents.length === 0}
-					<div class="folder-header p-2 is-flex is-align-items-center is-gray">
+					<div class="folder-header ml-5 py-2 is-flex is-align-items-center is-gray">
 						<span class="icon ml-5">
 							<i class="fa-regular fa-file"></i>
 						</span>
@@ -185,8 +190,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	}
 
 	.tree-line {
-		margin-left: 0.3rem;
-		padding-left: 0.5rem;
+		margin-left: 0;
 		border-left: 1px solid #b8b8b8;
 	}
 
@@ -194,5 +198,33 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		.folder-children {
 			margin-left: 0;
 		}
+		.text-content {
+			width: 60%;
+		}
 	}
+
+	.card {
+		border: 0.01em solid var(--secondary-color);
+		background-color: var(--background-color);
+		box-shadow: none;
+		min-width: 0;
+		overflow:hidden;
+	}
+
+	.card-content {
+		max-width: 100%;
+		overflow: hidden;
+	}
+
+	.text-content {
+		max-width: 100%;
+		overflow: hidden;
+	}
+
+	.truncate {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
 </style>

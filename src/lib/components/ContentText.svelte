@@ -17,9 +17,9 @@ Text content component that goes inside a folder
     }
 
 </script>
-<p id="content-{content._id.$oid}" class="title is-5">{content.filename}</p>
+<p id="content-{content._id.$oid}" class="title is-5 pt-4">{content.filename}</p>
 
-<div class="box">
+<div class="box p-3">
     {#key item}
         <Tiptap item={item} onDelete={onDeleteContentText}></Tiptap>
     {/key}

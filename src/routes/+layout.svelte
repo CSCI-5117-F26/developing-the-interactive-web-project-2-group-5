@@ -6,7 +6,6 @@
 	import temp from '#lib/assets/real_chungus.png';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
-	import MoveFolderModal from '#lib/components/MoveFolderModal.svelte';
 	import { page } from '$app/state';
 	import Search from '#lib/components/Search.svelte';
 
@@ -19,7 +18,6 @@
 	let { children, data } = $props();
 	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
-	let showMoveFolderModal = $derived(page.url.searchParams.get('modal') === 'move-folder');
 	let worlds = $derived(data.worlds);
 </script>
 
@@ -38,10 +36,6 @@
 	{#await data.folder_locations then folders}
 		<FileUploadModal {folders}></FileUploadModal>
 	{/await}
-{:else if showMoveFolderModal}
-	{#await data.folder_locations then folders}
-		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
-	{/await}
 {/if}
 
 <div class="layout">
@@ -59,13 +53,13 @@
 				<div class="search-head is-flex is-justify-context-center is-align-items-center">
 					<Search></Search>
 					<a class="mr-3 is-hidden-mobile" href="/settings">
-						<img class="image is-32x32" src={temp} alt="pfp" />
+						<img class="image is-32x32" style="object-fit: cover; border: 0.1em solid var(--secondary-color)" src={temp} alt="pfp" />
 					</a>
 				</div>
 			{/if}
-			<div class="section p-6">
-				{@render children()}
-			</div>
+			
+			{@render children()}
+
 			{#if $session.data}
 			<div class="add">
 				<AddButton />
@@ -87,6 +81,7 @@
 		width: 100%;
 		height: 100vh;
 		min-width: 0;
+		min-height: 0;
 	}
 
 	.content-container {
@@ -99,15 +94,15 @@
 		margin: 0;
 		padding: 0;
 		overflow-x: hidden;
-		background-color: var(--primary-color);
 	}
 	.main {
 		flex: 1;
 		width: 100%;
-		max-height: 100vh;
-		min-width: 0;
+		max-height: 100%;
 		overflow: hidden;
+		background-color: var(--background-color2);
 	}
+
 	img {
 		border-radius: 50%;
 		background-color: var(--primary-color);
@@ -117,20 +112,17 @@
 		position: sticky;
 		top: 0;
 		z-index: 100;
-		background-color: var(--primary-color);
-	}
-
-	.section {
-		border-radius: 1em 0 0 0;
-		background-color: var(--background-color);
-		height: 100%;
-		overflow: auto;
+		background-color: var(--background-color2);
 	}
 
 	@media screen and (max-width: 768px) {
 		.add {
 			bottom: 6em;
 			right: 1em;
+		}
+		.layout {
+			display: flex;
+			flex-direction: column-reverse;
 		}
 	}
 
