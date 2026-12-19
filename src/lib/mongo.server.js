@@ -348,6 +348,7 @@ export async function createFolder(userId, filename, folderType, parentId, descr
 	let filetype_folder = folderType.toLowerCase() + 's';
 	if (folderType == 'Story') filetype_folder = 'stories';
 	if (folderType == 'Media') filetype_folder = "media";
+	if (folderType == 'Custom') filetype_folder = "custom";
 	// note: fileId/contentType/storageKey is for media/file upload, since it's a little different
 
 	let parentpaths = ['/unfiled/'];

@@ -9,6 +9,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	import realChungus from '#lib/assets/real_chungus.png';
 	import { error } from '@sveltejs/kit';
 	import { R2_PUBLIC_URL } from '$app/env/public';
+	import {categoryIcons} from '#lib/categoryIcons.js';
 
 	let { content, isTopLevel = false, parentId = null } = $props();
 	let isOpen = $state(false);
@@ -17,6 +18,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
 	let href = $derived(content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`);
+	let categoryIcon = $derived(content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null);
 
 	// https://svelte.dev/docs/svelte/$derived needed to review this for a hot sec hehe
 	let thumbSrc = $derived.by(() => {
@@ -94,9 +96,13 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						<figure class="image is-48x48 mr-1">
 							<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
 						</figure>
+					{:else if categoryIcon}
+						<span class="icon is-large">
+							<i class="fas {categoryIcon} fa-2x"></i>
+						</span>
 					{:else}
 						<span class="icon">
-							<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
+							<i class="fas fa-folder fa-2x"></i>
 						</span>
 					{/if}
 				</div>

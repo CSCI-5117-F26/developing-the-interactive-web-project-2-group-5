@@ -2,6 +2,8 @@
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import realChungus from '#lib/assets/real_chungus.png';
 	import pdfIcon from '#lib/assets/pdf_icon.png';
+	import { categoryIcons } from '#lib/categoryIcons.js';
+
 	let { item } = $props();
 	let type = $derived(item.filetype ?? '');
 
@@ -9,6 +11,7 @@
 
 	let fileUrl = $derived(item.storage_key ? `${R2_PUBLIC_URL}/${item.storage_key}` : null);
 	let previewUrl = $derived(item.preview_img ? `${R2_PUBLIC_URL}/${item.preview_img}` : null);
+	let categoryIcon = $derived(item.filetype === 'folder' ? (categoryIcons[item.filename] ?? 'fa-folder') : null);
 
 
 	// imgs show themselves, folders/worlds show their preview imgs
@@ -43,6 +46,13 @@
 					<video src="{fileUrl}#t=0.1" preload="metadata" muted playsinline style="object-fit: cover; width: 100%; height: 100%;"></video>
 				{:else if type === 'application/pdf'}
 					<img src={pdfIcon} alt="PDF" style="object-fit: contain;"/>
+				{:else if categoryIcon}
+					<!-- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset -->
+					<!-- https://bulma.io/documentation/components/card/ -->
+					<!-- lawd all because im too lazy to make placeholder images but I htink this was more work lol-->
+					<div class="is-flex is-align-items-center is-justify-content-center has-background-light" style="position: absolute; inset: 0; border-radius: var(--bulma-card-radius) var(--bulma-card-radius) 0 0;">
+						<i class="fas {categoryIcon} fa-4x has-text-grey"></i>
+					</div>
 				{:else if previewUrl}
 					<img src={previewUrl} alt="{item.filename}" onerror = {fallbackPlaceholder} style="object-fit: cover"/>
 				{:else}
