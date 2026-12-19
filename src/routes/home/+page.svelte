@@ -16,7 +16,7 @@
 	<Section></Section>
 	<h1 class="title">WORLDS</h1>
 	{#each worlds as world (world._id['$oid'])}
-		<ContentCardFolder content={world} />
+		<ContentCardFolder content={world} isTopLevel={true} />
 	{/each}
 
 	<h1 class="title">UNFILED</h1>

@@ -5,6 +5,7 @@
 	import temp from '#lib/assets/real_chungus.png';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
+	import MoveFolderModal from '#lib/components/MoveFolderModal.svelte';
 	import { page } from '$app/state';
 	import Search from '#lib/components/Search.svelte';
 
@@ -17,6 +18,7 @@
 	let { children, data } = $props();
 	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
+	let showMoveFolderModal = $derived(page.url.searchParams.get('modal') === 'move-folder');
 	let worlds = $derived(data.worlds);
 </script>
 
@@ -28,9 +30,17 @@
 	/>
 </svelte:head>
 {#if showCreateFolderModal}
-	<CreateFolderModal folders={data.folder_locations}></CreateFolderModal>
+	{#await data.folder_locations then folders}
+		<CreateFolderModal folders={folders}></CreateFolderModal>
+	{/await}
 {:else if showFileUploadModal}
-	<FileUploadModal folders={data.folder_locations}></FileUploadModal>
+	{#await data.folder_locations then folders}
+		<FileUploadModal folders={folders}></FileUploadModal>
+	{/await}
+{:else if showMoveFolderModal}
+	{#await data.folder_locations then folders}
+		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
+	{/await}
 {/if}
 
 <div class="layout">
@@ -40,22 +50,25 @@
 		<NavBar contents={worlds} />
 	{/if}
 
-	<main class="main">
-		{#if $session.data}
-			<div class="is-flex is-justify-context-center is-align-items-center">
-				<Search></Search>
-				<a class="mr-3 is-hidden-mobile" href="/settings">
-					<img class="image is-32x32" src={temp} alt="pfp" />
-				</a>
+	{#if !$session.isPending}
+		<main class="main">
+			<!-- <h1>YE FILE UPLOAD:</h1>
+    <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
+			{#if $session.data}
+				<div class="is-flex is-justify-context-center is-align-items-center">
+					<Search></Search>
+					<a class="mr-3 is-hidden-mobile" href="/settings">
+						<img class="image is-32x32" src={temp} alt="pfp" />
+					</a>
+				</div>
+			{/if}
+			{@render children()}
+			<div class="add">
+				<AddButton />
 			</div>
-		{/if}
-		{@render children()}
-		<div class="add">
-			<AddButton />
-		</div>
-	</main>
+		</main>
+	{/if}
 </div>
-
 <style>
 	.add {
 		position: fixed;
@@ -65,13 +78,17 @@
 	}
 	.layout {
 		display: flex;
+		width: 100%;
+		min-width: 0;
 	}
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
+		overflow-x: hidden;
 	}
 	.main {
 		flex: 1;
+		width: 100%;
 		min-width: 0;
 	}
 	img {

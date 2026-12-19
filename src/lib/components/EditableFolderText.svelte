@@ -4,21 +4,7 @@ For the title and description in a folder view, text with edit button that bring
 -->
 <script>
 	import { error } from '@sveltejs/kit';
-	let { folder, type } = $props(); //type differentiates whether we are editing a filename or description
-
-	const folderId = folder._id.$oid;
-
-	// let text = $state();
-	let text = $derived(folder.filename);
-
-	if (type == 'filename') {
-		text = folder.filename;
-	} else if (type == 'description') {
-		text = folder.description;
-	} else {
-		console.log("type passed to EditableFolderText is not 'filename' or 'description'");
-	}
-
+	let { folderId, type, text } = $props(); //type differentiates whether we are editing a filename or description
 
 	let isEditing = $state(false);
 
@@ -38,8 +24,11 @@ For the title and description in a folder view, text with edit button that bring
 </script>
 
 {#if isEditing}
-	<!-- TODO: make it a textarea when editing description -->
-	<input style:font="inherit" bind:value={text} />
+	{#if type === "filename"}
+	<input style:font="inherit" maxlength="40" bind:value={text} />
+	{:else}
+	<textarea style:font="inherit" maxlength="200" bind:value={text} class="textarea"></textarea>
+	{/if}
 	<button onclick={update_text} class="button">Save</button>
 	<button
 		onclick={() => {
@@ -50,13 +39,13 @@ For the title and description in a folder view, text with edit button that bring
 		Cancel
 	</button>
 {:else}
-	<!-- TODO: replace edit button with an icon -->
 	<span>{text}</span><button
 		onclick={() => {
 			isEditing = true;
 		}}
 		class="button is-ghost"
+		aria-label="edit"
 	>
-		edit
+		<span class="icon"><i class="fas fa-solid fa-pencil"></i></span>
 	</button>
 {/if}

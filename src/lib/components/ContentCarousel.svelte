@@ -11,9 +11,13 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	import { error } from "@sveltejs/kit";
 	import ContentCard from "./ContentCard.svelte";
 	import PopUpContentGrid from "./PopUpContentGrid.svelte";
+	import RelationshipCard from "./RelationshipCard.svelte";
 	
 
     let {content} = $props()
+	let filename = $derived(content.filename)
+	let filetype = $derived(content.filetype)
+
 	let active = $state("")
 
     let subfolders = $state([])
@@ -29,8 +33,6 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 </script>
 
 <style>
-	@import "https://cdn.jsdedivvr.net/npm/bulma@1.0.4/css/bulma.min.css";
-
 	.carousel-item {
 		scroll-snap-align: center;
 	}
@@ -41,9 +43,9 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	}
 </style>
 
-<div class="level">
+<div class="level is-mobile m-2">
 	<div class="level-left">
-		<p class="title is-5">{content.filename}</p>
+		<p class="title is-5">{filename}</p>
 	</div>
 
 	<!-- TODO/NOTE the trigger to show the grid view of carousel items might be moved elsewhere later on -->
@@ -58,10 +60,14 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 <div class="carousel columns is-mobile m-1">
 	{#each subfolders as folder}
 	<div class="carousel-item column is-half-mobile is-one-quarter-tablet m-3">
+		{#if filename == "relationships" && filetype == "folder"}
+		<RelationshipCard item={folder}></RelationshipCard>
+		{:else}
 		<ContentCard item={folder}></ContentCard>
+		{/if}
 	</div>
 	{/each}
 
 </div>
 
-<PopUpContentGrid bind:active={active} title={content.filename} folders={subfolders}></PopUpContentGrid>
+<PopUpContentGrid bind:active={active} title={filename} folders={subfolders}></PopUpContentGrid>

@@ -19,9 +19,11 @@ desktop nav bar-->
 			<p class="menu-label">Worlds</p>
 
 			<ul class="menu-list">
-				{#each contents as world (world._id['$oid'])}
-					<li><NavOnlyContCardFolder content={world} /></li>
-				{/each}
+				{#await contents then worlds}
+					{#each worlds as world (world._id['$oid'])}
+						<li><NavOnlyContCardFolder content={world} /></li>
+					{/each}
+				{/await}
 			</ul>
 		</div>
 	</aside>
@@ -31,11 +33,11 @@ desktop nav bar-->
 	@media screen and (min-width: 768px) {
 		.menu-label {
 			display: block;
-			margin: 2rem;
+			margin: 1rem;
 			align-items: stretch;
 		}
 		.menu {
-			padding: 20px;
+			padding: 10px;
 		}
 		li {
 			list-style: none;
@@ -62,6 +64,7 @@ desktop nav bar-->
 			justify-content: space-evenly;
 			align-items: center;
 			z-index: 100;
+			background-color: rgb(208, 208, 208);
 		}
 		.menu-label {
 			margin: 0 !important;
