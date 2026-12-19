@@ -18,6 +18,11 @@
     let fileLocationText = $state('');
     let description = $state('');
     let status = $state('');
+
+    let constraints = $state({
+        video: {facingMode: "environment"}, 
+        audio: false
+    })
 	
 	// when stream is running attach it to the video
 	$effect(()=>{
@@ -43,7 +48,7 @@
 
     async function start_camera() {
 		try {
-			stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+			stream = await navigator.mediaDevices.getUserMedia(constraints)
 		} catch (err) {
 			submitError = `An error occurred: ${err}`
 		}
@@ -63,8 +68,6 @@
 
 	let videoDevice = $derived(stream?.getVideoTracks()[0])
 	let captureDevice = $derived(videoDevice ? new ImageCapture(videoDevice) : null)
-
-    let cameraMode = $state("user")
 
     let photo = $state()
 
@@ -119,19 +122,21 @@
       closeModal();
     }
 
-    // https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API/Constraints#getting_the_constraints_in_effect
-    function flipCamera() {
-        if (cameraMode == "user"){
-            cameraMode = "environment"
+    // https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API/Constraints
+    // https://code-literacy.medium.com/using-web-apis-to-create-a-camera-application-26fc0fc2b8c3
+    // https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#:~:text=the%20rear%20one%3A-,JS,-Copy
+    async function flipCamera() {
+        // set constraints
+        if (constraints.video.facingMode == "user"){
+            constraints.video.facingMode = "environment"
         }
         else {
-            cameraMode = "user"
+            constraints.video.facingMode = "user"
         }
-        console.log(cameraMode)
-        const constraints = videoDevice.getConstraints();
-        constraints.facingMode = cameraMode;
-        videoDevice.applyConstraints(constraints);
-        console.log(constraints)
+
+        // restart camera with new constraints
+        stop_camera()
+        await start_camera()
     }
 </script>
 
