@@ -64,6 +64,7 @@
 	let videoDevice = $derived(stream?.getVideoTracks()[0])
 	let captureDevice = $derived(videoDevice ? new ImageCapture(videoDevice) : null)
 
+    let cameraMode = $state("user")
 
     let photo = $state()
 
@@ -117,6 +118,21 @@
       await refreshAll();
       closeModal();
     }
+
+    // https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API/Constraints#getting_the_constraints_in_effect
+    function flipCamera() {
+        if (cameraMode == "user"){
+            cameraMode = "environment"
+        }
+        else {
+            cameraMode = "user"
+        }
+        console.log(cameraMode)
+        const constraints = videoDevice.getConstraints();
+        constraints.facingMode = cameraMode;
+        videoDevice.applyConstraints(constraints);
+        console.log(constraints)
+    }
 </script>
 
 <div class="modal is-active not-modal-on-mobile">
@@ -131,6 +147,7 @@
                 {#if stream}
                     <div class="mb-5">
                         <button onclick={stop_camera} class="button">Close Camera</button>
+                        <button onclick={flipCamera} class="button">Flip Camera</button>
                     </div>
                     <div class="columns is-centered is-mobile">
                         <video bind:this={video} width={width} height={height}>Video stream not available.</video>
