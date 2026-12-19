@@ -44,7 +44,9 @@
 		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
 	{/await}
 {:else if showCamera}
-	<Camera></Camera>
+	{#await data.folder_locations then folders}
+		<Camera folders={folders}></Camera>
+	{/await}
 {/if}
 
 <div class="layout">
@@ -76,8 +78,8 @@
 <style>
 	.add {
 		position: fixed;
-		bottom: 20px;
-		right: 20px;
+		bottom: 3rem;
+		right: 3rem;
 		z-index: 100;
 	}
 	.layout {
@@ -94,6 +96,17 @@
 		flex: 1;
 		width: 100%;
 		min-width: 0;
+	}
+	@media screen and (min-width: 768px) {
+		.main {
+			width: 85%;
+			margin-left: 15%;
+		}
+	}
+	@media screen and (max-width: 767px) {
+		.main {
+			margin-left: 0;
+		}
 	}
 	img {
 		border-radius: 50%;
