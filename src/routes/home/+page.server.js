@@ -15,7 +15,7 @@ export const load = async ({ request }) => {
 		const worlds = await getWorlds(userId);
 		const unfiled = await getUnfile(userId);
 		console.log('home');
-		console.log(worlds);
+		// console.log(worlds);
 		return { worlds: worlds, unfiled: unfiled };
 	}
 };
