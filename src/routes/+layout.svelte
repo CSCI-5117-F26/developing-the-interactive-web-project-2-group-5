@@ -91,6 +91,17 @@
 		width: 100%;
 		min-width: 0;
 	}
+	@media screen and (min-width: 768px) {
+		.main {
+			width: 85%;
+			margin-left: 15%;
+		}
+	}
+	@media screen and (max-width: 767px) {
+		.main {
+			margin-left: 0;
+		}
+	}
 	img {
 		border-radius: 50%;
 		background-color: aliceblue;

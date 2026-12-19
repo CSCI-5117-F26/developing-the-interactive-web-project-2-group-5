@@ -45,6 +45,7 @@ desktop nav bar-->
 
 		.content {
 			width: 15%;
+			position: fixed;
 			display: flex;
 			flex-direction: column;
 			min-height: 100dvh;
