@@ -8,6 +8,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
 	import realChungus from '#lib/assets/real_chungus.png';
 	import { error } from '@sveltejs/kit';
+	import { R2_PUBLIC_URL } from '$app/env/public';
 
 	let { content, isTopLevel = false, parentId = null } = $props();
 	let isOpen = $state(false);
@@ -15,6 +16,24 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let href = $derived(content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`);
+
+	// https://svelte.dev/docs/svelte/$derived needed to review this for a hot sec hehe
+	let thumbSrc = $derived.by(() => {
+		// folders/worlds: use their chosen preview image
+		if (content.preview_img) {
+			return `${R2_PUBLIC_URL}/${content.preview_img}`;
+		}
+
+		// uploaded images: show the image itself
+		if (content.filetype?.startsWith('image/') && content.storage_key) {
+			return `${R2_PUBLIC_URL}/${content.storage_key}`;
+		}
+
+		// everything else: no thumbnail (placeholder gets put instead)
+		return null;
+	});
+	// the fallback
+	let previewSrc = $derived(thumbSrc ?? realChungus);
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype === 'folder/world') return `/worlds/${folder._id['$oid']}/`;
@@ -70,9 +89,15 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			<div class="is-flex is-align-items-center folder-top-row">
 				<div class="is-hidden-mobile mr-3"> 
 					<!-- removing the folder pic from mobile view -->
-					<figure class="image is-48x48">
-						<img src={realChungus} alt="" />
-					</figure>
+					{#if thumbSrc}
+						<figure class="image is-48x48 mr-1">
+							<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
+						</figure>
+					{:else}
+						<span class="icon">
+							<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
+						</span>
+					{/if}
 				</div>
 
 				<div class="is-flex-grow-1">
@@ -140,9 +165,18 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				<button class="button is-white is-invisible" type="button" disabled>
 					<span class="icon"></span>
 				</button>
-				<span class="icon">
-					<i class="fas fa-file-alt"></i>
-				</span>
+
+				<!-- img icon -->
+				{#if thumbSrc}
+					<figure class="image is-48x48 mr-1">
+						<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
+					</figure>
+				{:else}
+					<span class="icon has-text-black">
+						<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
+					</span>
+				{/if}
+
 				{#if isRichText && parentId}
 				<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
 					<a href="/folder/{parentId}#content-{content._id.$oid}" class="has-text-black">

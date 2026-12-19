@@ -8,7 +8,8 @@ attach to addbutton
     import { goto, refreshAll } from '$app/navigation';
     import { page } from '$app/state';
 	  import CreateFolderForm from './CreateFolderForm.svelte';
-	import CreateRelationshipForm from './CreateRelationshipForm.svelte';
+	  import CreateRelationshipForm from './CreateRelationshipForm.svelte';
+    import { uploadPreview } from '#lib/upload.js';
 
     let { folders } = $props();
     const folderId = page.params.id;
@@ -21,6 +22,10 @@ attach to addbutton
     let folderLocationText = $state(currentFolder?.label ?? ''); // auto grab location of current url
     let description = $state('');
     let submitError = $state('');
+
+    // optional preview image
+    let previewFile = $state(null);
+    let previewUrl = $derived(previewFile ? URL.createObjectURL(previewFile) : null);
 
     //for relationships
     let selectedFolder1 = $state(currentFolder ?? null);
@@ -64,6 +69,18 @@ attach to addbutton
           submitError = result.message ?? 'Could not create folder';
           return;
         }
+
+        if (previewFile) {
+          const { folder } = await response.json();
+          try {
+            await uploadPreview(previewFile, folder._id.$oid);
+          } catch (err) {
+            submitError = 'Folder created, but the image failed to upload: ' + err.message;
+            await refreshAll();
+            return;
+          }
+        }
+        
       }
       else {
         const data = {
@@ -129,6 +146,19 @@ attach to addbutton
             bind:description={description}
             folders={folders}>
           </CreateFolderForm>
+          
+          <div class="field">
+            <label for="previewImg" class="label">Preview Image (optional)</label>
+            <div class="control">
+              <!-- imjustkeepingthisinline -->
+              <input id="previewImg" type="file" accept="image/*" onchange={(e) => (previewFile = e.currentTarget.files[0] ?? null)}/>
+            </div>
+            {#if previewUrl}
+              <img src={previewUrl} alt="Preview" style="max-height: 150px; object-fit: contain; margin-top: 0.75rem;" />
+            {/if}
+          </div>
+
+
           {:else}
           <CreateRelationshipForm 
             bind:selectedFolder1={selectedFolder1}
