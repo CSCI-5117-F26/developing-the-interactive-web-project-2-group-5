@@ -150,17 +150,24 @@
         <section class="modal-card-body">
             <div class="camera">
                 {#if stream}
-                    <div class="mb-5">
-                        <button onclick={stop_camera} class="button">Close Camera</button>
-                        <button onclick={flipCamera} class="button">Flip Camera</button>
-                    </div>
                     <div class="columns is-centered is-mobile">
                         <video bind:this={video} width={width} height={height}>Video stream not available.</video>
                     </div>
-                    <div class="columns is-centered is-mobile m-2">
-                        <button onclick={take_photo} class="button is-large is-rounded" aria-label="Take photo" title="Take photo">
-                            <span class="icon"><i class="fas fa-solid fa-camera"></i></span>
-                        </button>
+                    <div class="columns is-mobile m-1 is-vcentered is-centered">
+                        <div class="column is-narrow">
+                            <button onclick={stop_camera} class="button">Close Camera</button>
+                        </div>
+                        <div class="column is-narrow">
+                            <button onclick={take_photo} class="button is-large is-rounded" aria-label="Take photo" title="Take photo">
+                                <span class="icon"><i class="fas fa-solid fa-camera"></i></span>
+                            </button>
+                        </div>
+                        <div class="column is-narrow">
+                            <button onclick={flipCamera} class="button is-hidden-desktop">Flip Camera</button>
+
+                            <!-- Button disabled on desktop -->
+                            <button onclick={flipCamera} class="button is-hidden-touch" disabled >Flip Camera</button>
+                        </div>
                     </div>
                 {:else}
                     <button onclick={start_camera} class="button mb-2">Open Camera</button>
