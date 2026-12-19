@@ -6,6 +6,7 @@
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
 	import MoveFolderModal from '#lib/components/MoveFolderModal.svelte';
+	import Camera from '#lib/components/Camera.svelte';
 	import { page } from '$app/state';
 	import Search from '#lib/components/Search.svelte';
 
@@ -19,6 +20,7 @@
 	let showCreateFolderModal = $derived(page.url.searchParams.get('modal') === 'create-folder');
 	let showFileUploadModal = $derived(page.url.searchParams.get('modal') === 'file-upload');
 	let showMoveFolderModal = $derived(page.url.searchParams.get('modal') === 'move-folder');
+	let showCamera = $derived(page.url.searchParams.get('modal') === 'camera');
 	let worlds = $derived(data.worlds);
 </script>
 
@@ -40,6 +42,10 @@
 {:else if showMoveFolderModal}
 	{#await data.folder_locations then folders}
 		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
+	{/await}
+{:else if showCamera}
+	{#await data.folder_locations then folders}
+		<Camera folders={folders}></Camera>
 	{/await}
 {/if}
 
