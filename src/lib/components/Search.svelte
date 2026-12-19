@@ -3,10 +3,10 @@
 </script>
 
 <search class="p-4">
-	<form method="POST">
+	<form method="GET">
 		<div class="field">
 			<p class="control has-icons-left has-icons-right">
-				<input bind:value={search} class="input" type="text" placeholder="Search" />
+				<input bind:value={search} class="input" name="query" type="text" placeholder="Search" />
 				<span class="icon is-small is-left">
 					<i class="fa-solid fa-magnifying-glass"></i>
 				</span>
@@ -20,7 +20,7 @@
 		position: sticky;
 		align-items: flex-start;
 		width: 100%;
-		top: 0; 
+		top: 0;
 		z-index: 100;
 		background-color: transparent;
 	}

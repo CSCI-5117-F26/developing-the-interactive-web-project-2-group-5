@@ -59,8 +59,8 @@
 <style>
 	.add {
 		position: fixed;
-		bottom: 5rem;
-		right: 5rem;
+		bottom: 3rem;
+		right: 3rem;
 		z-index: 100;
 	}
 	.layout {
