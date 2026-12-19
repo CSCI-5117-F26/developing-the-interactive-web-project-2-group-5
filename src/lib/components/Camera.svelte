@@ -59,9 +59,6 @@
 	}
 	onDestroy(() => {
 		stop_camera();
-		// for (let photo of photos) {
-			URL.revokeObjectURL(photo.url);
-		// }
 	})
 
 	let videoDevice = $derived(stream?.getVideoTracks()[0])
@@ -132,17 +129,28 @@
         <section class="modal-card-body">
             <div class="camera">
                 {#if stream}
-                    <video bind:this={video} width={width} height={height}>Video stream not available.</video>
-                    <button onclick={stop_camera}>Stop Capture</button>
-                    <button onclick={take_photo}>Take photo</button>
+                    <div class="mb-5">
+                        <button onclick={stop_camera} class="button">Close Camera</button>
+                    </div>
+                    <div class="columns is-centered is-mobile">
+                        <video bind:this={video} width={width} height={height}>Video stream not available.</video>
+                    </div>
+                    <div class="columns is-centered is-mobile m-2">
+                        <button onclick={take_photo} class="button is-large is-rounded" aria-label="Take photo" title="Take photo">
+                            <span class="icon"><i class="fas fa-solid fa-camera"></i></span>
+                        </button>
+                    </div>
                 {:else}
-                    <button onclick={start_camera}>Start Capture</button>
+                    <button onclick={start_camera} class="button mb-2">Open Camera</button>
                 {/if}
                 <!-- {#each photos as photo}
                     <img src={photo.url}>
                 {/each} -->
                 {#if photo}
-                    <img src={photo.url}>
+                <p class="label">Preview</p>
+                <figure class="image">
+                    <img alt="Camera preview" src={photo.url}>
+                </figure>    
                 {/if}
                 
             </div>
@@ -197,12 +205,6 @@
                 </div>
             </div>
 
-            {#if status}
-            <div>
-                <p>{status}</p>
-            </div>
-            {/if}
-
         </section>
         <footer class="modal-card-foot">
         <div class="buttons">
@@ -210,6 +212,11 @@
             <button class="button" type="button" onclick={closeModal}>Close</button>
             {#if submitError}
             <span class="help is-danger">{submitError}</span>
+            {/if}
+            {#if status}
+            <div>
+                <p>{status}</p>
+            </div>
             {/if}
         </div>
         </footer>
