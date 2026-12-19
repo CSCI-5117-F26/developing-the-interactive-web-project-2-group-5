@@ -344,9 +344,11 @@ export async function moveFolder(userId, folderId, oldPath, parentId) {
 }
 // --------------------- CREATE ---------------------
 
-export async function createFolder(userId, filename, folderType, parentId, description) {
+export async function createFolder(userId, filename, folderType, parentId, description, fileId = null, contentType = null, storageKey = null) {
 	let filetype_folder = folderType.toLowerCase() + 's';
 	if (folderType == 'Story') filetype_folder = 'stories';
+	if (folderType == 'Media') filetype_folder = "media";
+	// note: fileId/contentType/storageKey is for media/file upload, since it's a little different
 
 	let parentpaths = ['/unfiled/'];
 
@@ -411,8 +413,13 @@ export async function createFolder(userId, filename, folderType, parentId, descr
 		accessed_at: new Date(),
 		description,
 		preview_img: null,
-		starred: false
+		starred: false,
 	};
+
+	// matching the file fields with the folder fields
+	if (fileId) folder._id = fileId;
+	if (contentType) folder.filetype = contentType;
+	if (storageKey) folder.storage_key = storageKey;
 
 	await db.collection('objects').insertOne(folder);
 	return EJSON.serialize(folder);
