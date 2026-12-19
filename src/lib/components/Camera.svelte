@@ -1,22 +1,31 @@
 <script>
     import { goto, refreshAll } from '$app/navigation';
     import { page } from '$app/state';
-    // swiped from kluver playground, the difference being that instead of using a polyfill image-capture, we have a canvas
+    // swiped from kluver playground: 
+    // https://github.com/CSCI-5117-F26/Kluver-lec17-playground-svelte/blob/main/src/routes/camera_test/%2Bpage.svelte
 	import { onDestroy } from 'svelte';
-	// import { toast } from 'svelte-sonner';
+    import AutoComplete from 'simple-svelte-autocomplete';
+
+    import { uploadFile } from '#lib/upload.js';
 
     let video = $state();
-	let canvas = $state();
     let stream = $state();
     let submitError = $state('');
+
+    let { folders } = $props();
+    let fileName = $state('');
+    let selectedFolder = $state(null);
+    let fileLocationText = $state('');
+    let description = $state('');
+    let status = $state('');
 	
 	// when stream is running attach it to the video
 	$effect(()=>{
 		if (stream && video) {
-			video.srcObject = stream;
-			video.play().catch((err) => {
-				submitError = `Unable to play camera preview: ${err}`;
-			});
+			// save the associated stream so I can tear it down properly
+			let stream_used = $state.snapshot(stream)
+			video.srcObject = stream_used;
+			video.play();
 		}
 	})
 
@@ -45,46 +54,71 @@
 			for (let track of stream.getTracks()) {
 				track.stop()
 			}
-			if (video) video.srcObject = null;
 			stream = null;
 		}
 	}
 	onDestroy(() => {
 		stop_camera();
-		for (let photo of photos) {
+		// for (let photo of photos) {
 			URL.revokeObjectURL(photo.url);
-		}
+		// }
 	})
 
-	// a list of photos is kind of madness, but it's _fine_.
+	let videoDevice = $derived(stream?.getVideoTracks()[0])
+	let captureDevice = $derived(videoDevice ? new ImageCapture(videoDevice) : null)
 
-	let photos = $state([])
-	async function take_photo() {
-        // make a canvas to display stream in (here is the difference!!!)- G
-        // maybe look at this? i haven't studied it much yet
-        // https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API/Taking_still_photos
-        const context = canvas.getContext("2d");
-        if (width && height) {
-            canvas.width = width;
-            canvas.height = height;
-		    context.drawImage(video, 0, 0, width, height);
 
-        // uh convert to jpeg and store into photos. nothing else much - G
-		const blob = await new Promise((resolve) => {
-                canvas.toBlob(resolve, 'image/jpeg');
-            });
+    let photo = $state()
 
-            if (blob) {
-                const url = URL.createObjectURL(blob);
-                photos.push({ blob, url });
-            }
-        }
+    async function take_photo() {
+		if (captureDevice) {
+			const blob = await captureDevice.takePhoto()
+			const url = URL.createObjectURL(blob)
+			// photos.push({blob, url})
+            photo = {blob, url}
+            console.log("youoru", blob)
+		}
 	}
+
+    $effect(() => {
+      if (fileLocationText.trim() === '') {
+        selectedFolder = null;
+      }
+    });
 
     function closeModal(){
       const url = new URL(page.url);
       url.searchParams.delete('modal');
       goto(`${url.pathname}${url.search}${url.hash}`);
+    }
+
+    async function savePic() {
+      submitError = '';
+
+      if (!photo) {
+        submitError = 'Please take a photo before submitting.';
+        return;
+      }
+
+      status = 'Uploading...';
+
+      console.log("LKWJIRAP", fileName, description, selectedFolder?.id ?? null)
+      console.log("IFJOIEUR", photo.blob)
+
+      try {
+        await uploadFile(photo.blob, {
+          filename: fileName,
+          description,
+          folderId: selectedFolder?.id ?? null
+        });
+      } catch (err) {
+        submitError = err.message;
+        status = '';
+        return;
+      }
+
+      await refreshAll();
+      closeModal();
     }
 </script>
 
@@ -101,19 +135,78 @@
                     <video bind:this={video} width={width} height={height}>Video stream not available.</video>
                     <button onclick={stop_camera}>Stop Capture</button>
                     <button onclick={take_photo}>Take photo</button>
-                    <canvas bind:this={canvas} hidden></canvas>
                 {:else}
                     <button onclick={start_camera}>Start Capture</button>
                 {/if}
-                {#each photos as photo}
+                <!-- {#each photos as photo}
                     <img src={photo.url}>
-                {/each}
+                {/each} -->
+                {#if photo}
+                    <img src={photo.url}>
+                {/if}
                 
             </div>
+
+            <div class="field">
+                <label for="name" class="label">Name</label>
+                <div class="control">
+                <input
+                    class="input"
+                    maxlength="40"
+                    placeholder="Name"
+                    name="name"
+                    autocomplete="off"
+                    required
+                    bind:value={fileName}
+                />
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="fileLocation" class="label">File Location</label>
+                <div class="control">
+                <!-- https://github.com/pstanoev/simple-svelte-autocomplete -->
+                <AutoComplete
+                    items={ folders }
+                    labelFieldName="label" // filepath displayed as text for easy user search 
+                    valueFieldName="id" // actual value is the selected folder's id
+                    bind:selectedItem={selectedFolder}
+                    bind:text={fileLocationText}
+                    inputId="fileLocation"
+                    inputClassName="input"
+                    selectName="id"
+                    placeholder="Search a folder name"
+                    maxItemsToShowInList=3
+                />
+                <p class="help">If you leave this empty, the file will by default go into unfiled.</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="description" class="label">Description</label>
+                <div class="control">
+                <textarea
+                    class="textarea"
+                    maxlength="200"
+                    rows=4
+                    placeholder="A short description"
+                    name="description"
+                    autocomplete="off"
+                    bind:value={description}
+                ></textarea>
+                </div>
+            </div>
+
+            {#if status}
+            <div>
+                <p>{status}</p>
+            </div>
+            {/if}
+
         </section>
         <footer class="modal-card-foot">
         <div class="buttons">
-            <button class="button is-primary " type="submit" form="create-picture-form">Save Picture</button>
+            <button class="button is-primary" onclick={savePic}>Save Picture</button>
             <button class="button" type="button" onclick={closeModal}>Close</button>
             {#if submitError}
             <span class="help is-danger">{submitError}</span>
