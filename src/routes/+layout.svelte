@@ -72,8 +72,8 @@
 <style>
 	.add {
 		position: fixed;
-		bottom: 20px;
-		right: 20px;
+		bottom: 3rem;
+		right: 3rem;
 		z-index: 100;
 	}
 	.layout {
