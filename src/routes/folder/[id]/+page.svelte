@@ -1,14 +1,18 @@
 <script>
+    // @ts-nocheck
     import ContentCardFolder from "#lib/components/ContentCardFolder.svelte";
 
     import real_chungus from "#lib/assets/real_chungus.png"
 	import EditableFolderText from "#lib/components/EditableFolderText.svelte";
 	import ContentText from "#lib/components/ContentText.svelte";
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
+    import { uploadPreview } from '#lib/upload.js'; 
 
     import { page } from "$app/state";
     import { error } from '@sveltejs/kit';
-    import { refreshAll } from "$app/navigation";
+    import { goto } from "$app/navigation";
+    import { onMount, tick } from "svelte";
+    import { R2_PUBLIC_URL } from '$app/env/public';
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
 	import DeleteButton from "#lib/components/DeleteButton.svelte";
 	import UpdateAccessedTime from "#lib/components/UpdateAccessedTime.svelte";
@@ -21,6 +25,17 @@
     let deleteModalActive = $state("")
 
     let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
+
+    // It seems that the components on the page don't load fast enough for when you click on the link to the
+    // category/content #s. Current measure is to wait and manually send user to the url. Other idea: maybe
+    // use bind on the components to check for their existence as a trigger to goto
+    let milliseconds = $state(300);
+	$effect(() => {
+        window.scrollTo(0, 0);
+		setTimeout(() => {
+			goto(page.url.href);
+		}, milliseconds);
+	});
     
     function onDelete(item) {
         subfolders = subfolders.filter((folder) => folder._id != item._id);
@@ -38,6 +53,20 @@
         }
         else{
             await refreshAll(); 
+        }
+    }
+
+    let previewError = $state('');
+
+    async function changePreview(e) {
+        const file = e.currentTarget.files[0];
+        if (!file) return;
+        previewError = '';
+        try {
+            await uploadPreview(file, folder._id.$oid);
+            await refreshAll(); // reloading folder so image shows
+        } catch (err) {
+            previewError = err.message;
         }
     }
 
@@ -66,13 +95,18 @@
 
 <!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">
-    <figure class="image is-square">
-        {#if folder.preview_img}
-            <img src={real_chungus} alt="chungus">
-        {:else}
-            <span>No image</span>
-        {/if}
-    </figure>
+	<figure class="image is-square">
+		<img
+			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : real_chungus}
+			alt={folder.filename}
+			style="object-fit: cover;"
+		/>
+	</figure>
+	<label class="button is-small mt-2">
+		Change image
+		<input type="file" accept="image/*" onchange={changePreview} hidden />
+	</label>
+	{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
 </div>
 
 <div id="foldername" class="container has-text-centered">
@@ -87,14 +121,21 @@
 
 
 {#each subfolders as subfolder}
+<!-- allow navigation to each elemnt on page with unique id -->
     {#if subfolder.filetype == "text/richtext"}
-        <ContentText content={subfolder} onDelete={onDelete}></ContentText>
+        <div id="content-{subfolder._id.$oid}">
+            <ContentText content={subfolder} onDelete={onDelete}></ContentText>
+        </div>
     {:else if ["items", "characters", "locations", "relationships", "media"].includes(subfolder.filename)}
         {#key subfolders}
-            <ContentCarousel content={subfolder}></ContentCarousel>
+            <div id="category-{subfolder._id.$oid}">
+                <ContentCarousel content={subfolder}></ContentCarousel>
+            </div>
         {/key}
     {:else}
-        <ContentCardFolder content={subfolder} isTopLevel={true} parentId={folder._id.$oid}></ContentCardFolder>
+        <div id="category-{subfolder._id.$oid}">
+            <ContentCardFolder content={subfolder} isTopLevel={true} parentId={folder._id.$oid}></ContentCardFolder>
+        </div>
     {/if}
 {/each}
 

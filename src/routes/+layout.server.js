@@ -2,7 +2,7 @@ import { getFolder, getReadablePaths, getReadablePathItems } from '#lib/mongo.se
 import { auth } from '#lib/auth.server.js';
 import { getWorlds } from '#lib/mongo.server.js';
 
-export async function load({ request, url, params, locals }) {
+export async function load({ request, url, params }) {
 	let userId = null;
 	const session = await auth.api.getSession({
 		headers: request.headers
@@ -12,7 +12,13 @@ export async function load({ request, url, params, locals }) {
 		userId = session.user.id;
 	}
 	const worlds = getWorlds(userId);
-	const folder_locations = getReadablePaths(userId, params.id);
+	let folder_locations;
+	if (url.searchParams.get('modal') === 'move-folder'){
+		folder_locations = getReadablePaths(userId, params.id);
+	}
+	else{
+		folder_locations = getReadablePaths(userId);
+	}
 	let source_path_items = [];
 	if (userId && url.pathname.startsWith('/folder/')) {
 		const folder = await getFolder(params.id, userId);

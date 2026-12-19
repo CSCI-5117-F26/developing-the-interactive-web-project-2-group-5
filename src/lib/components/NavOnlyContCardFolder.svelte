@@ -13,11 +13,12 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
+	let isCategoryFolder = $derived(content.filetype === 'folder');
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype == 'folder/world') return `/worlds/${folder._id['$oid']}/`;
 
-		const parentPath = folder.filepath ?? '/';
+		const parentPath = folder.filepath[0] ?? '/';
 		if (folder.filetype == 'folder') return `${parentPath}${folder.filename}/`;
 		return `${parentPath}${folder._id.$oid}/`;
 	}
@@ -72,12 +73,20 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				<i class={isOpen ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder'}></i>
 			</span>
 		</button>
-		<a
-			href="/folder/{content._id.$oid}"
-			class="folder-title has-text-weight-bold  is-size-7"
-		>
-			{content.filename}
-		</a>
+		{#if isCategoryFolder}
+			{#if parentId}
+				<a data-sveltekit-preload-data href="/folder/{parentId}#category-{content._id.$oid}" 
+				class="folder-title has-text-weight-bold is-size-7">
+					{content.filename}
+				</a>
+			{:else}
+				<span class="folder-title has-text-weight-bold is-size-7">{content.filename}</span>
+			{/if}
+		{:else}
+			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-bold  is-size-7">
+				{content.filename}
+			</a>
+		{/if}
 	</div>
 	{#if isFolder && isOpen}
 		<div class="tree-line">
@@ -94,10 +103,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			</span>
 		</button>
 		{#if isRichText && parentId}
-			<a
-				href="/folder/{parentId}#content-{content._id.$oid}"
-				class="folder-title  is-size-7"
-			>
+			<a data-sveltekit-preload-data href="/folder/{parentId}#content-{content._id.$oid}"
+				class="folder-title  is-size-7">
 				{content.filename}
 			</a>
 		{:else}
