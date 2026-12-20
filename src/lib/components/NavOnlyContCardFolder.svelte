@@ -7,6 +7,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
 	import { error } from '@sveltejs/kit';
+	import { categoryIcons } from '#lib/categoryIcons.js';
 
 	let { content, parentId = null } = $props();
 	let isOpen = $state(false);
@@ -14,6 +15,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
+	let categoryIcon = $derived(content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null);
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype == 'folder/world') return `/worlds/${folder._id['$oid']}/`;
@@ -70,7 +72,11 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			aria-label={isOpen}
 		>
 			<span class="icon ">
-				<i class={isOpen ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder'}></i>
+				{#if categoryIcon}
+					<i class="fa-solid {categoryIcon}"></i>
+				{:else}
+					<i class={isOpen ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder'}></i>
+				{/if}
 			</span>
 		</button>
 		{#if isCategoryFolder}

@@ -172,9 +172,22 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						<i class='fas fa-chevron-down'></i>
 					</span>
 				</button>
-				<span class="icon">
-					<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
-				</span>
+
+				<!-- unsure if we want a teenytiny previewimg so im keeping this commented out -->
+				<!-- {#if thumbSrc}
+					<figure class="image is-24x24 mr-1">
+						<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
+					</figure> -->
+
+				{#if categoryIcon}
+					<span class="icon has-text-grey">
+						<i class="fas {categoryIcon}"></i>
+					</span>
+				{:else}
+					<span class="icon">
+						<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
+					</span>
+				{/if}
 				{#if isCategoryFolder && parentId}
 					<a data-sveltekit-preload-data href="/folder/{parentId}#category-{content._id.$oid}" class="has-text-weight-bold has-text-black">
 						{content.filename}
