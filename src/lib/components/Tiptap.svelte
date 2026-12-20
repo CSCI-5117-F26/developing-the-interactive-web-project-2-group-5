@@ -42,23 +42,23 @@
     }
 
 
-    editorState.editor = new Editor({
-      element: element,
-      extensions: extensions,
-      content: savedHTML,
-      onTransaction: ({ editor }) => {
-        // Update the state signal to force a re-render
-        editorState = { editor }
-      },
-    })
-  })
-  onDestroy(() => {
-    editorState.editor?.destroy()
-  })
+		editorState.editor = new Editor({
+			element: element,
+			extensions: extensions,
+			content: savedHTML,
+			onTransaction: ({ editor }) => {
+				// Update the state signal to force a re-render
+				editorState = { editor };
+			}
+		});
+	});
+	onDestroy(() => {
+		editorState.editor?.destroy();
+	});
 
-  async function save() {
-    if (!editorState.editor) return;
-    const json = editorState.editor.getJSON();
+	async function save() {
+		if (!editorState.editor) return;
+		const json = editorState.editor.getJSON();
 
 
     const response = await fetch(`/api/update_folder`, {
@@ -497,14 +497,14 @@
     
   {/if}
 
-  <div class="content" bind:this={element}></div>
+	<div class="content" bind:this={element}></div>
 </div>
 
 <style>
-  button.active {
-    background: black;
-    color: white;
-  }
+	button.active {
+		background: black;
+		color: white;
+	}
 
   .scroll {
     overflow-x: scroll;
