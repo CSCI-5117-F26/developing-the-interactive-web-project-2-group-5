@@ -1,7 +1,7 @@
 <script>
     import ContentCardFolder from "#lib/components/ContentCardFolder.svelte";
 
-    import real_chungus from "#lib/assets/real_chungus.png"
+    import placeholderImg from "#lib/assets/placeholder.png"
 	import EditableFolderText from "#lib/components/EditableFolderText.svelte";
 	import ContentText from "#lib/components/ContentText.svelte";
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";

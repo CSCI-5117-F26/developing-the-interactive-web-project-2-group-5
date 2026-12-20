@@ -2,7 +2,7 @@
 	// @ts-nocheck
 	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
-	import temp from '#lib/assets/real_chungus.png';
+	import placeholderImg from '#lib/assets/placeholder.png';
 	import CreateFolderModal from '#lib/components/create/CreateFolderModal.svelte';
 	import FileUploadModal from '#lib/components/create/FileUploadModal.svelte';
 	import MoveFolderModal from '#lib/components/MoveFolderModal.svelte';
@@ -64,7 +64,7 @@
 				<div class="is-flex is-justify-context-center is-align-items-center">
 					<Search></Search>
 					<a class="mr-3 is-hidden-mobile" href="/settings">
-						<img class="image is-32x32" src={temp} alt="pfp" />
+						<img class="image is-32x32" src={placeholderImg} alt="pfp" />
 					</a>
 				</div>
 			{/if}

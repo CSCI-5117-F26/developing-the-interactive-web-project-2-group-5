@@ -1,6 +1,6 @@
 <script>
 	import { R2_PUBLIC_URL } from '$app/env/public';
-	import realChungus from '#lib/assets/real_chungus.png';
+	import placeholderImg from '#lib/assets/placeholder.png';
 	import pdfIcon from '#lib/assets/pdf_icon.png';
 	import { categoryIcons } from '#lib/categoryIcons.js';
 
@@ -20,12 +20,12 @@
 	);
 
 	// r2 public link
-	let imageSrc = $derived(imageKey ? `${R2_PUBLIC_URL}/${imageKey}` : realChungus);
+	let imageSrc = $derived(imageKey ? `${R2_PUBLIC_URL}/${imageKey}` : placeholderImg);
 
 	// in case link don't work (like if an upload fails)
 	function fallbackPlaceholder(e) {
-		if (e.currentTarget.src !== realChungus) {
-			e.currentTarget.src = realChungus;
+		if (e.currentTarget.src !== placeholderImg) {
+			e.currentTarget.src = placeholderImg;
 		}
 	}
 
@@ -56,7 +56,7 @@
 				{:else if previewUrl}
 					<img src={previewUrl} alt="{item.filename}" onerror = {fallbackPlaceholder} style="object-fit: cover"/>
 				{:else}
-					<img src={realChungus} alt="no preview lol" style="object-fit: cover;"/>
+					<img src={placeholderImg} alt="no preview lol" style="object-fit: cover;"/>
 				{/if}
 			</figure>
 		</div>

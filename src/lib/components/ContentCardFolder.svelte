@@ -6,7 +6,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	// @ts-nocheck
 
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
-	import realChungus from '#lib/assets/real_chungus.png';
+	import placeholderImg from '#lib/assets/placeholder.png';
 	import { error } from '@sveltejs/kit';
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import {categoryIcons} from '#lib/categoryIcons.js';
@@ -36,7 +36,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		return null;
 	});
 	// the fallback
-	let previewSrc = $derived(thumbSrc ?? realChungus);
+	let previewSrc = $derived(thumbSrc ?? placeholderImg);
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype === 'folder/world') return `/worlds/${folder._id['$oid']}/`;
