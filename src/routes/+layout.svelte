@@ -1,5 +1,6 @@
 <script>
 	// @ts-nocheck
+	import '#lib/style.css';
 	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
@@ -33,7 +34,7 @@
 </svelte:head>
 {#if showCreateFolderModal}
 	{#await data.folder_locations then folders}
-		<CreateFolderModal folders={folders}></CreateFolderModal>
+		<CreateFolderModal {folders}></CreateFolderModal>
 	{/await}
 {:else if showFileUploadModal}
 	{#await data.folder_locations then folders}
@@ -53,7 +54,7 @@
 	{#if $session.data}
 		<!-- <h1>YE FILE UPLOAD:</h1>  -->
 		<!-- <FileUpload onuploaded={(f) => console.log('saved:', f)}  -->
-		<NavBar contents={worlds} />
+		<NavBar style="height: 100dvh;" contents={worlds} />
 	{/if}
 
 	{#if !$session.isPending}
@@ -61,32 +62,46 @@
 			<!-- <h1>YE FILE UPLOAD:</h1>
     <FileUpload onuploaded={(f) => console.log('saved:', f)} /> -->
 			{#if $session.data}
-				<div class="is-flex is-justify-context-center is-align-items-center">
+				<div class="search-head is-flex is-justify-context-center is-align-items-center">
 					<Search></Search>
 					<a class="mr-3 is-hidden-mobile" href="/settings">
-						<img class="image is-32x32" src={placeholderImg} alt="pfp" />
+						<img class="image is-32x32" style="object-fit: cover; border: 0.1em solid var(--secondary-color)" src={placeholderImg} alt="pfp" />
 					</a>
 				</div>
 			{/if}
+			
 			{@render children()}
+
+			{#if $session.data}
 			<div class="add">
 				<AddButton />
 			</div>
+			{/if}
 		</main>
 	{/if}
 </div>
+
 <style>
 	.add {
 		position: fixed;
-		bottom: 3rem;
-		right: 3rem;
+		bottom: 2em;
+		right: 2em;
 		z-index: 100;
 	}
 	.layout {
 		display: flex;
 		width: 100%;
+		height: 100vh;
 		min-width: 0;
+		min-height: 0;
 	}
+
+	.content-container {
+		padding: 0;
+		margin: 0;
+		height: 100vh;
+	}
+
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
@@ -95,21 +110,32 @@
 	.main {
 		flex: 1;
 		width: 100%;
-		min-width: 0;
+		max-height: 100%;
+		overflow: hidden;
+		background-color: var(--background-color2);
 	}
-	@media screen and (min-width: 768px) {
-		.main {
-			width: 85%;
-			margin-left: 15%;
-		}
-	}
-	@media screen and (max-width: 767px) {
-		.main {
-			margin-left: 0;
-		}
-	}
+
 	img {
 		border-radius: 50%;
-		background-color: aliceblue;
+		background-color: var(--primary-color);
 	}
+
+	.search-head {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background-color: var(--background-color2);
+	}
+
+	@media screen and (max-width: 768px) {
+		.add {
+			bottom: 6em;
+			right: 1em;
+		}
+		.layout {
+			display: flex;
+			flex-direction: column-reverse;
+		}
+	}
+
 </style>

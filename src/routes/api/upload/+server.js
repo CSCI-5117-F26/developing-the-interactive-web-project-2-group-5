@@ -17,7 +17,6 @@ function getStorageFolder(contentType) {
 export async function POST({ request }) {
     const { filename, contentType, description, folderId } = await request.json();
     const _id = new ObjectId();
-
     
     const storageFolder = getStorageFolder(contentType || '');
 	if (!storageFolder) {
@@ -28,6 +27,17 @@ export async function POST({ request }) {
         headers: request.headers,
     });
     let userId = session?.user.id;
+
+
+    if (!userId) {
+        error(401, "Unauthorized");
+    }
+
+    if (session?.session.userId != userId) {
+        error(403, "Forbidden");
+    }
+    
+
 
     const key = `${storageFolder}/${_id}`;
 

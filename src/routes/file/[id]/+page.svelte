@@ -17,7 +17,7 @@
     let url = $derived(`${R2_PUBLIC_URL}/${file.storage_key}`);
 
 </script>
-
+<div class="section">
 <div class="column is-full">
     <div class="level">
         <div class="level-left"></div>
@@ -59,6 +59,9 @@
     {/if}
 
 </div>
+</div>
+
+
 
 <!-- <div id="foldername" class="container has-text-centered">
     <h1 class="title">

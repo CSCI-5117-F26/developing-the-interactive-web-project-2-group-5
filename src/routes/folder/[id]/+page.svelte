@@ -76,6 +76,7 @@
 <UpdateAccessedTime folder={folder}></UpdateAccessedTime>
 {/key}
 
+<div class="section px-6">
 <div class="column is-full">
     <div class="level is-mobile">
         <div class="level-left"></div>
@@ -148,3 +149,14 @@
 {#if showCreateTextModal}
     <CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>
 {/if}
+
+</div>
+
+<style>
+	.section {
+		border-radius: 1em 0 0 0;
+		overflow-y: auto;
+		height: 90%;
+	}
+    
+</style>

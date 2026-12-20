@@ -11,9 +11,9 @@ attach to addbutton
 	  import CreateRelationshipForm from './CreateRelationshipForm.svelte';
     import { uploadPreview } from '#lib/upload.js';
 
-    let { folders } = $props();
-    const folderId = page.params.id;
-    const currentFolder = folders.find((folder) => folder.id == folderId);
+	let { folders } = $props();
+	const folderId = page.params.id;
+	const currentFolder = folders.find((folder) => folder.id == folderId);
 
     //for folders
     let folderName = $state('');
@@ -27,25 +27,25 @@ attach to addbutton
     let previewFile = $state(null);
     let previewUrl = $derived(previewFile ? URL.createObjectURL(previewFile) : null);
 
-    //for relationships
-    let selectedFolder1 = $state(currentFolder ?? null);
-    let folderLocationText1 = $state(currentFolder?.label ?? '');
-    let selectedFolder2 = $state(null);
-    let folderLocationText2 = $state('');
-    let description1 = $state('');
-    let description2 = $state('');
+	//for relationships
+	let selectedFolder1 = $state(currentFolder ?? null);
+	let folderLocationText1 = $state(currentFolder?.label ?? '');
+	let selectedFolder2 = $state(null);
+	let folderLocationText2 = $state('');
+	let description1 = $state('');
+	let description2 = $state('');
 
-    $effect(() => {
-      if (folderLocationText.trim() === '') {
-        selectedFolder = null;
-      }
-    });
+	$effect(() => {
+		if (folderLocationText.trim() === '') {
+			selectedFolder = null;
+		}
+	});
 
-    function closeModal() {
-      const url = new URL(page.url);
-      url.searchParams.delete('modal');
-      goto(`${url.pathname}${url.search}${url.hash}`);
-    }
+	function closeModal() {
+		const url = new URL(page.url);
+		url.searchParams.delete('modal');
+		goto(`${url.pathname}${url.search}${url.hash}`);
+	}
 
     async function submitForm(event) {
       event.preventDefault();
@@ -102,9 +102,9 @@ attach to addbutton
         }
       }
 
-      await refreshAll();
-      closeModal();
-    }
+		await refreshAll();
+		closeModal();
+	}
 </script>
 
 <div class="modal is-active not-modal-on-mobile">
@@ -185,23 +185,33 @@ attach to addbutton
 </div>
 
 <style>
-  .modal{
-    z-index: 101;
+	.modal {
+		z-index: 101;
+	}
+
+  .modal-card-head {
+    box-shadow: none;
+    border-bottom: 0.01em solid var(--secondary-color);
   }
 
-@media screen and (max-width: 768px) {
-  .modal.not-modal-on-mobile .modal-card {
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    margin: 0;
-    border-radius: 0;
+  .modal-card-foot {
+    border-top: 0.01em solid var(--secondary-color);
+    background-color: var(--background-color);
   }
 
-  .modal.not-modal-on-mobile .modal-card-head,
-  .modal.not-modal-on-mobile .modal-card-foot {
-    border-radius: 0;
-    display: block;
-  }
-}
+	@media screen and (max-width: 768px) {
+		.modal.not-modal-on-mobile .modal-card {
+			width: 100%;
+			height: 100%;
+			max-height: 100%;
+			margin: 0;
+			border-radius: 0;
+		}
+
+		.modal.not-modal-on-mobile .modal-card-head,
+		.modal.not-modal-on-mobile .modal-card-foot {
+			border-radius: 0;
+			display: block;
+		}
+	}
 </style>

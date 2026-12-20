@@ -19,7 +19,12 @@
 
 <style>
 	.container {
-		height: 100vh;
+		height: 100%;
+		background-color: var(--background-color);
+	}
+	.columns {
+		height: 100%;
+		margin: 0;
 	}
 	.columns {
 		margin: 0%;

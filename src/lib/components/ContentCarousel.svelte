@@ -38,12 +38,12 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	}
 
 	.carousel {
-		overflow-x: scroll;
+		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 	}
 </style>
 
-<div class="level is-mobile m-2">
+<div class="level my-3 is-mobile">
 	<div class="level-left">
 		<p class="title is-5">{filename}</p>
 	</div>
@@ -57,9 +57,9 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 </div>
 
 
-<div class="carousel columns is-mobile m-1">
+<div class="carousel columns is-mobile m-0 pb-5">
 	{#each subfolders as folder}
-	<div class="carousel-item column is-half-mobile is-one-quarter-tablet m-3">
+	<div class="carousel-item column is-half-mobile is-one-quarter-tablet mr-3 p-0">
 		{#if filename == "relationships" && filetype == "folder"}
 		<RelationshipCard item={folder}></RelationshipCard>
 		{:else}

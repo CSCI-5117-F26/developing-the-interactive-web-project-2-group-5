@@ -6,7 +6,17 @@ export async function POST({ request }) {
 	const session = await auth.api.getSession({
 		headers: request.headers,
 	});
+
 	let userId = session?.user.id;
+
+	if (!userId) {
+		error(401, "Unauthorized");
+	}
+
+	if (session?.session.userId != userId) {
+		error(403, "Forbidden");
+	}
+
 	let data;
 	try {
 		({ data } = await request.json());

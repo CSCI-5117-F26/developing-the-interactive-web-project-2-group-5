@@ -31,7 +31,7 @@
 <svelte:window onclick={handleClose} />
 <div class="dropdown" class:is-active={showResults} bind:this={dropdown}>
 	<div class="dropdown-trigger">
-		<search class="p-4">
+		<search class="px-4 py-3">
 			<form onsubmit={handleSubmit}>
 				<div class="field">
 					<p class="control has-icons-left">
@@ -69,11 +69,36 @@
 </div>
 
 <style>
+	search {
+		position: sticky;
+		align-items: flex-start;
+		width: 100%;
+		top: 0;
+		z-index: 100;
+		background-color: var(--background-color2);
+	}
+	input {
+		background-color: transparent;
+		border: none;
+		box-shadow: none;
+	}
+	
+	input:active,
+	input:focus {
+		border: none !important;
+		box-shadow: none !important;
+		outline: none;
+	}
+
+	.control:focus-within .icon {
+		color: var(--text-color2) !important;
+	}
 	.dropdown {
 		position: sticky;
 		top: 0;
 		width: 100%;
 		z-index: 100;
+		background-color: var(--background-color2);
 	}
 
 	.dropdown-trigger {
@@ -93,5 +118,8 @@
 	.dropdown-item {
 		white-space: normal;
 		overflow-wrap: anywhere;
+		border: none;
+		box-shadow: none;
 	}
+	
 </style>

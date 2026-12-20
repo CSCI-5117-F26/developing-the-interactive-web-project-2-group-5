@@ -1,5 +1,6 @@
 <script>
 	import { R2_PUBLIC_URL } from '$app/env/public';
+	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import pdfIcon from '#lib/assets/pdf_icon.png';
 	import { categoryIcons } from '#lib/categoryIcons.js';
@@ -28,8 +29,6 @@
 			e.currentTarget.src = placeholderImg;
 		}
 	}
-
-
 </script>
 
 <div class="cell">
@@ -62,14 +61,52 @@
 		</div>
         <!-- make view all for carcoul this make img less prominet and have a folder file thing -->
 
-		<div class="card-content">
-			<span>{#if item.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
-			<a href="{href}" class="title is-5">{item.filename}</a>
-			<p class="subtitle is-6">
-				{item.filetype.split('/')[1]}
-			</p>
+		<div class="card-content p-4">
+			<div class="is-flex is-align-items-center is-justify-content-space-between truncate">
+				<div class="is-flex is-align-items-center truncate title is-flex-grow-1 is-5 m-0">
+					<div class="truncate" style="max-width:90%">
+						<a {href}>
+							<span>
+								{#if item.starred}<i style="color: #FFE59A" class="fa-solid fa-star pr-2"
+									></i>{:else}{/if}
+							</span>{item.filename}
+						</a>
+					</div>
+				</div>
+				<div><EllipsisMenu></EllipsisMenu></div>
+			</div>
 
-			<p>{item.description}</p>
+			<a {href}>
+				<p class="truncate subtitle is-6 m-0">
+					{item.filetype.split('/')[1]}
+				</p>
+				<p class="truncate">{item.description}</p>
+			</a>
 		</div>
 	</div>
 </div>
+
+<style>
+	.cell {
+		width: 100%;
+		overflow: hidden;
+	}
+	.card {
+		border: 0.01em solid var(--secondary-color);
+		background-color: var(--background-color);
+		box-shadow: none;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.card-content {
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.truncate {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+</style>
