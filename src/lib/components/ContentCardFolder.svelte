@@ -7,9 +7,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
-	import realChungus from '#lib/assets/real_chungus.png';
+	import placeholderImg from '#lib/assets/placeholder.png';
 	import { error } from '@sveltejs/kit';
 	import { R2_PUBLIC_URL } from '$app/env/public';
+	import { categoryIcons } from '#lib/categoryIcons.js';
 
 	let { content, isTopLevel = false, parentId = null, children } = $props();
 	let isOpen = $state(false);
@@ -17,7 +18,12 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
-	let href = $derived(content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`);
+	let href = $derived(
+		content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
+	);
+	let categoryIcon = $derived(
+		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
+	);
 
 	// https://svelte.dev/docs/svelte/$derived needed to review this for a hot sec hehe
 	let thumbSrc = $derived.by(() => {
@@ -35,7 +41,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		return null;
 	});
 	// the fallback
-	let previewSrc = $derived(thumbSrc ?? realChungus);
+	let previewSrc = $derived(thumbSrc ?? placeholderImg);
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype === 'folder/world') return `/worlds/${folder._id['$oid']}/`;
@@ -61,7 +67,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		const displayContents = [];
 		for (const item of items) {
 			if (item.filetype == 'folder' && item.filename == 'customs') {
-				const customContents = await getDisplayContents( await getFolderContents(item), parentId);
+				const customContents = await getDisplayContents(await getFolderContents(item), parentId);
 				for (const customContent of customContents) {
 					displayContents.push(customContent);
 				}
@@ -81,83 +87,95 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		contents = await getDisplayContents(await getFolderContents(content), content._id.$oid);
 		isOpen = !isOpen;
 	}
-	
 </script>
 
 <!-- Top-level folders use a card, everything nested stays in the card and don't make new one -->
 {#if isTopLevel}
 	<div class="card p-3">
 		<div class="card-content p-3 is-flex is-justify-content-space-between">
-				<div class="text-content is-flex-grow-1">
-					<a class="is-flex is-align-items-center folder-top-row" href={href}>
-						<div class="is-hidden-mobile"> 
-							<!-- removing the folder pic from mobile view -->
-							{#if thumbSrc}
-						<figure class="image is-48x48 mr-1">
-									<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
-								</figure>
-							{:else}
-						<span class="icon">
-							<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
-						</span>
-					{/if}
-				</div>
-						<div class="truncate px-4">
-							<span>{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}</span>
-							{#if isCategoryFolder}
-						{#if parentId}
-							<a data-sveltekit-preload-data href="/folder/{parentId}#category-{content._id.$oid}" class="title is-5">
-								{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
-							</a>
-						{:else}
-							<span class="title is-5">{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}</span>
-						{/if}
-					{:else}
-						<div class="title is-5">{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}</div>
-							{/if}
-					{#if content.description}
-								<p class="truncate subtitle is-6">{content.description}</p>
-							{/if}
-						</div>
-					</a>
-				</div>
-				<div><EllipsisMenu></EllipsisMenu></div>
-				<div>
-					<button
-						class="button is-white"
-						type="button"
-						onclick={toggleFolder}
-						aria-expanded={isOpen}
-						aria-label={isOpen}
-					>
-						<span class="icon">
-							<i class='fas fa-chevron-down'></i>
-						</span>
-					</button>
-				</div>
-			</div>
-
-			{#if isOpen}
-				<div class="folder-children pb-3">
-					{#if contents.length === 0}
-						<div class="folder-header py-2 pl-5 is-flex is-align-items-center is-gray">
-							<span class="icon">
-								<i class="fa-regular fa-file"></i>
+			<div class="text-content is-flex-grow-1">
+				<a class="is-flex is-align-items-center folder-top-row" {href}>
+					<div class="is-hidden-mobile">
+						<!-- removing the folder pic from mobile view -->
+						{#if thumbSrc}
+							<figure class="image is-48x48 mr-1">
+								<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
+							</figure>
+						{:else if categoryIcon}
+							<span class="icon is-large">
+								<i class="fas {categoryIcon} fa-2x"></i>
 							</span>
-							<span>Empty folder</span>
-						</div>
-					{:else}
-						{#each contents as item (item.content._id.$oid)}
-							<ContentCardFolder content={item.content} parentId={item.parentId} />
-						{/each}
-					{/if}
-				</div>
-			{/if}
-		
+						{:else}
+							<span class="icon">
+								<i class="fas fa-folder fa-2x"></i>
+							</span>
+						{/if}
+					</div>
+					<div class="truncate px-4">
+						<span>
+							{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}
+						</span>
+						{#if isCategoryFolder}
+							{#if parentId}
+								<a
+									data-sveltekit-preload-data
+									href="/folder/{parentId}#category-{content._id.$oid}"
+									class="title is-5"
+								>
+									{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+								</a>
+							{:else}
+								<span class="title is-5">
+									{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+								</span>
+							{/if}
+						{:else}
+							<div class="title is-5">
+								{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+							</div>
+						{/if}
+						{#if content.description}
+							<p class="truncate subtitle is-6">{content.description}</p>
+						{/if}
+					</div>
+				</a>
+			</div>
+			<div><EllipsisMenu></EllipsisMenu></div>
+			<div>
+				<button
+					class="button is-white"
+					type="button"
+					onclick={toggleFolder}
+					aria-expanded={isOpen}
+					aria-label={isOpen}
+				>
+					<span class="icon">
+						<i class="fas fa-chevron-down"></i>
+					</span>
+				</button>
+			</div>
+		</div>
+
+		{#if isOpen}
+			<div class="folder-children pb-3">
+				{#if contents.length === 0}
+					<div class="folder-header py-2 pl-5 is-flex is-align-items-center is-gray">
+						<span class="icon">
+							<i class="fa-regular fa-file"></i>
+						</span>
+						<span>Empty folder</span>
+					</div>
+				{:else}
+					{#each contents as item (item.content._id.$oid)}
+						<ContentCardFolder content={item.content} parentId={item.parentId} />
+					{/each}
+				{/if}
+			</div>
+		{/if}
 	</div>
 {:else}
-<!-- each folder layer goes right slightly more (idk what happens if it gets super nested)-->
-	<div class="ml-4"> 
+	<!-- each folder layer goes right slightly more (idk what happens if it gets super nested)-->
+	<div class="ml-4">
 		{#if isFolder}
 			<div class="folder-header is-flex is-align-items-center">
 				<button
@@ -168,14 +186,31 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					aria-label={isOpen}
 				>
 					<span class="icon">
-						<i class='fas fa-chevron-down'></i>
+						<i class="fas fa-chevron-down"></i>
 					</span>
 				</button>
-				<span class="icon">
-					<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
-				</span>
+
+				<!-- unsure if we want a teenytiny previewimg so im keeping this commented out -->
+				<!-- {#if thumbSrc}
+					<figure class="image is-24x24 mr-1">
+						<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
+					</figure> -->
+
+				{#if categoryIcon}
+					<span class="icon has-text-grey">
+						<i class="fas {categoryIcon}"></i>
+					</span>
+				{:else}
+					<span class="icon">
+						<i class={isOpen ? 'fas fa-folder-open' : 'fas fa-folder'}></i>
+					</span>
+				{/if}
 				{#if isCategoryFolder && parentId}
-					<a data-sveltekit-preload-data href="/folder/{parentId}#category-{content._id.$oid}" class="has-text-weight-bold has-text-black">
+					<a
+						data-sveltekit-preload-data
+						href="/folder/{parentId}#category-{content._id.$oid}"
+						class="has-text-weight-bold has-text-black"
+					>
 						{content.filename}
 					</a>
 				{:else}
@@ -202,12 +237,16 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				{/if}
 
 				{#if isRichText && parentId}
-				<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
-					<a data-sveltekit-preload-data href="/folder/{parentId}#content-{content._id.$oid}" class="has-text-black">
+					<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
+					<a
+						data-sveltekit-preload-data
+						href="/folder/{parentId}#content-{content._id.$oid}"
+						class="has-text-black"
+					>
 						{content.filename}
 					</a>
 				{:else if content.storage_key}
-					<a href={href} class="has-text-link">{content.filename}</a>
+					<a {href} class="has-text-link">{content.filename}</a>
 				{:else}
 					<span>{content.filename}</span>
 				{/if}
@@ -228,8 +267,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					</div>
 				{/if}
 			</div>
-			{/if}
-		</div>
+		{/if}
+	</div>
 {/if}
 
 <style>
@@ -261,7 +300,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		background-color: var(--background-color);
 		box-shadow: none;
 		min-width: 0;
-		overflow:hidden;
+		overflow: hidden;
 	}
 
 	.card-content {
@@ -279,5 +318,4 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		white-space: nowrap;
 		text-overflow: ellipsis;
 	}
-
 </style>

@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import { psUpload } from '#lib/r2.server.js';
-import { filesCollection, getFolder } from '#lib/mongo.server.js';
+import { filesCollection, createFolder } from '#lib/mongo.server.js';
 import { ObjectId } from 'mongodb';
 import { auth } from '#lib/auth.server.js';
 
@@ -18,8 +18,8 @@ export async function POST({ request }) {
     const { filename, contentType, description, folderId } = await request.json();
     const _id = new ObjectId();
     
-    const folder = getStorageFolder(contentType || '');
-	if (!folder) {
+    const storageFolder = getStorageFolder(contentType || '');
+	if (!storageFolder) {
         error(400, 'Only audio, image, PDF, text, and video files are allowed');
 	}
 
@@ -28,6 +28,7 @@ export async function POST({ request }) {
     });
     let userId = session?.user.id;
 
+<<<<<<< HEAD
     if (!userId) {
         error(401, "Unauthorized");
     }
@@ -42,37 +43,11 @@ export async function POST({ request }) {
 	let filepath = ['/unfiled/'];
 	if (folderId) {
 		const parent = await getFolder(folderId, userId); // 404s if it doesn't exist or isn't theirs
+=======
+    const key = `${storageFolder}/${_id}`;
+>>>>>>> f7487d105c21e6032441bfca8833ed0f992be95f
 
-		if (parent.filetype !== 'folder' && !parent.filetype.startsWith('folder/')) {
-			error(400, 'Parent is not a folder');
-		}
-
-		if (parent.filetype === 'folder/world') {
-			filepath = [`/worlds/${folderId}/`];
-		} 
-        else if (parent.filetype === 'folder') {
-			filepath = parent.filepath.map((path) => `${path}${parent.filename}/`);
-		} 
-        else {
-			filepath = parent.filepath.map((path) => `${path}${folderId}/`);
-		}
-	}
-
-
-
-    const key = `${folder}/${_id}`;
-
-    const files = await filesCollection();
-    await files.insertOne({
-        _id,
-        user_id: userId, //replace when auth's in !!!!
-        filename: filename,
-        filepath,
-        filetype: contentType,
-        storage_key: key,
-        created_at: new Date(),
-        accessed_at: new Date()
-    });
+	await createFolder(userId, filename, 'Media', folderId, description ?? '', _id, contentType, key);
 
     const url = await psUpload(key, contentType);
     return json({ url, key });
