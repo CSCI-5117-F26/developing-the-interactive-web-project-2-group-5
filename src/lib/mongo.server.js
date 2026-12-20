@@ -168,6 +168,171 @@ export async function getStarred(userId) {
 	}
 }
 
+export async function getRecent(userId, itemsPerPage) {
+	let regex = new RegExp('^folder\/');
+
+	const recent = await db
+		.collection('objects')
+		.find({user_id: userId, filetype: { $regex: regex }}) 
+		.sort({ accessed_at: -1 })
+		.limit(itemsPerPage)
+		.toArray();
+
+	let items
+	if (!recent){
+		error(404, 'Not Found');
+	}
+	else {
+		items = recent.map((item) => EJSON.serialize(item))
+	}
+
+	//check if there are more pages
+	let next = await db
+		.collection('objects')
+		.find({
+			$and: [
+				{user_id: userId},
+				{filetype: { $regex: regex }},
+				{$or: [
+					{accessed_at: { $lt: items.at(-1).accessed_at }},      
+					{ accessed_at: items.at(-1).accessed_at, _id: { $lt: items.at(-1)._id.$oid } }
+				]}
+			]
+		})
+		.sort({ accessed_at: -1, _id: -1 })
+		.limit(itemsPerPage)
+		.toArray();
+
+	let hasNext = true;
+
+	if (!next){
+		error(404, 'Not Found');
+	}
+	else {
+		if (next.length < 1){
+			hasNext = false
+		}
+		return {items: items, hasNext: hasNext}
+	}
+}
+
+//https://medium.com/mongodb/mongodb-pagination-offset-based-vs-keyset-vs-pre-generated-result-pages-4177e05d88ec
+export async function getNextRecent(userId, itemsPerPage, lastDate, lastId) {
+	let regex = new RegExp('^folder\/');
+
+	let recent = await db
+		.collection('objects')
+		.find({
+			$and: [
+				{user_id: userId},
+				{filetype: { $regex: regex }},
+				{$or: [
+					{accessed_at: { $lt: lastDate }},      
+					{ accessed_at: lastDate, _id: { $lt: lastId } }
+				]}
+			]
+		})
+		.sort({ accessed_at: -1, _id: -1 })
+		.limit(itemsPerPage)
+		.toArray();
+
+	let items
+	if (!recent){
+		error(404, 'Not Found');
+	}
+	else {
+		items = recent.map((item) => EJSON.serialize(item))
+	}
+
+	//check if there are more pages
+	let next = await db
+		.collection('objects')
+		.find({
+			$and: [
+				{user_id: userId},
+				{filetype: { $regex: regex }},
+				{$or: [
+					{accessed_at: { $lt: items.at(-1).accessed_at }},      
+					{ accessed_at: items.at(-1).accessed_at, _id: { $lt: items.at(-1)._id.$oid } }
+				]}
+			]
+		})
+		.sort({ accessed_at: -1, _id: -1 })
+		.limit(itemsPerPage)
+		.toArray();
+
+	let hasNext = true;
+
+	if (!next){
+		error(404, 'Not Found');
+	}
+	else {
+		if (next.length < 1){
+			hasNext = false;
+		}
+		return {items: items, hasNext: hasNext}
+	}
+}
+
+export async function getPreviousRecent(userId, itemsPerPage, firstDate, firstId) {
+	let regex = new RegExp('^folder\/');
+
+	let recent = await db
+		.collection('objects')
+		.find({
+			$and: [
+				{user_id: userId},
+				{filetype: { $regex: regex }},
+				{$or: [
+					{accessed_at: { $gt: firstDate }},      
+					{ accessed_at: firstDate, _id: { $gt: firstId } }
+				]}
+			]
+		})
+		.sort({ accessed_at: 1, _id: 1 })
+		.limit(itemsPerPage)
+		.toArray();
+
+	let items
+	if (!recent){
+		error(404, 'Not Found');
+	}
+	else {
+		items = recent.map((item) => EJSON.serialize(item))
+	}
+
+	items = items.toReversed();
+
+	//check if there are more pages
+	let prev = await db
+		.collection('objects')
+		.find({
+			$and: [
+				{user_id: userId},
+				{filetype: { $regex: regex }},
+				{$or: [
+					{accessed_at: { $gt: items.at(0).accessed_at }},      
+					{ accessed_at: items.at(0).accessed_at, _id: { $gt: items.at(0)._id.$oid } }
+				]}
+			]
+		})
+		.sort({ accessed_at: -1, _id: -1 })
+		.limit(itemsPerPage)
+		.toArray();
+
+	let hasPrev = true;
+
+	if (!prev){
+		error(404, 'Not Found');
+	}
+	else {
+		if (prev.length < 1){
+			hasPrev = false;
+		}
+		return {items: items, hasPrev: hasPrev}
+	}
+}
+
 // --------------------- UPDATE ---------------------
 
 export async function updateFolder(id, userId, data) {
@@ -410,8 +575,8 @@ export async function createFolder(userId, filename, folderType, parentId, descr
 		filename,
 		filepath,
 		filetype: `folder/${folderType.toLowerCase()}`,
-		created_at: new Date(),
-		accessed_at: new Date(),
+		created_at: new Date().toISOString(),
+		accessed_at: new Date().toISOString(),
 		description,
 		preview_img: null,
 		starred: false,
