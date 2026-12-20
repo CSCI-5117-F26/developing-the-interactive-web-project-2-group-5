@@ -28,7 +28,7 @@ export async function POST({ request }) {
     });
     let userId = session?.user.id;
 
-<<<<<<< HEAD
+
     if (!userId) {
         error(401, "Unauthorized");
     }
@@ -37,15 +37,9 @@ export async function POST({ request }) {
         error(403, "Forbidden");
     }
     
-	// referenced Aparmita's createTextContent
-    // thanks Aparmita!
-    // defualt unfiled
-	let filepath = ['/unfiled/'];
-	if (folderId) {
-		const parent = await getFolder(folderId, userId); // 404s if it doesn't exist or isn't theirs
-=======
+
+
     const key = `${storageFolder}/${_id}`;
->>>>>>> f7487d105c21e6032441bfca8833ed0f992be95f
 
 	await createFolder(userId, filename, 'Media', folderId, description ?? '', _id, contentType, key);
 
