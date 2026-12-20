@@ -193,7 +193,6 @@ attach to addbutton
 		</section>
 		<footer class="modal-card-foot is-flex is-justify-content-flex-end">
 			<div class="buttons">
-				<span class="help is-danger">Right now this isn't routed up</span>
 				<button class="button" type="button" onclick={closeModal}>Cancel</button>
 				<button class="button is-primary" type="submit" form="create-file-form">Create File</button>
 				{#if submitError}
