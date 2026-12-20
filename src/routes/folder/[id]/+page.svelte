@@ -10,7 +10,7 @@
 
     import { page } from "$app/state";
     import { error } from '@sveltejs/kit';
-    import { refreshAll, goto } from "$app/navigation";
+    import { goto } from "$app/navigation";
     import { onMount, tick } from "svelte";
     import { R2_PUBLIC_URL } from '$app/env/public';
 	import CreateTextContentModal from "#lib/components/create/CreateTextContentModal.svelte";
@@ -84,6 +84,7 @@
             <div class="level-item">
                 <EllipsisMenu options={[
                     { label: folder.starred === true ? "Remove from starred" : "Add to starred", action: () => {toggleStarred()} },
+                    { label: "Change folder color", action: () => {} },
                     { label: "Move", href: "?modal=move-folder", disabled: ["folder", "folder/world"].includes(folder.filetype)},
                     { label: "Delete", action: () => deleteModalActive = "is-active" }
                 ]}/>

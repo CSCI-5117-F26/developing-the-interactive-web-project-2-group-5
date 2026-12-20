@@ -18,8 +18,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
-	let href = $derived((isCategoryFolder && parentId) ? `/folder/${parentId}#category-${content._id.$oid}`
-			: content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
+	let href = $derived(
+		content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
 	);
 	let categoryIcon = $derived(
 		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
@@ -116,9 +116,19 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 							{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}
 						</span>
 						{#if isCategoryFolder}
-							<span class="title is-5">
-								{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
-							</span>
+							{#if parentId}
+								<a
+									data-sveltekit-preload-data
+									href="/folder/{parentId}#category-{content._id.$oid}"
+									class="title is-5"
+								>
+									{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+								</a>
+							{:else}
+								<span class="title is-5">
+									{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+								</span>
+							{/if}
 						{:else}
 							<div class="title is-5">
 								{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
