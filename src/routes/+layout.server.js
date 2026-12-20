@@ -10,27 +10,22 @@ export async function load({ request, url, params, locals }) {
 
 	let userId = session?.user.id;
 
-	if (!userId) {
-		redirect(302, "/login");
+	if (session) {
+		const worlds = getWorlds(userId);
+		let folder_locations;
+		if (url.searchParams.get('modal') === 'move-folder') {
+			folder_locations = getReadablePaths(userId, params.id);
+		}
+		else {
+			folder_locations = getReadablePaths(userId);
+		}
+		let source_path_items = [];
+		if (userId && url.pathname.startsWith('/folder/')) {
+			const folder = await getFolder(params.id, userId);
+			source_path_items = await getReadablePathItems(userId, folder.filepath);
+		}
+
+		return { folder_locations: folder_locations, source_path_items, worlds };
 	}
 
-	if (session?.session.userId != userId) {
-		error(403, "/login");
-	}
-
-	const worlds = getWorlds(userId);
-	let folder_locations;
-	if (url.searchParams.get('modal') === 'move-folder'){
-		folder_locations = getReadablePaths(userId, params.id);
-	}
-	else{
-		folder_locations = getReadablePaths(userId);
-	}
-	let source_path_items = [];
-	if (userId && url.pathname.startsWith('/folder/')) {
-		const folder = await getFolder(params.id, userId);
-		source_path_items = await getReadablePathItems(userId, folder.filepath);
-	}
-
-	return { folder_locations: folder_locations, source_path_items, worlds };
 }

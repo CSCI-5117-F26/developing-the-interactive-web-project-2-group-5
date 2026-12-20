@@ -10,13 +10,13 @@ export const load = async ({ request }) => {
     let userId = session?.user.id;
 
     if (!userId) {
-        redirect(302, "/login");
+        redirect(302, "/account/login");
     }
 
     if (session?.session.userId != userId) {
-        error(403, "/login");
+        redirect(302, "/account/login");
     }
-    
+
     console.log(userId);
     const starred = await getStarred(userId);
     return { starred: starred };

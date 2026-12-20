@@ -12,11 +12,11 @@ export async function load({ request, params }) {
     let userId = session?.user.id;
 
     if (!userId) {
-        redirect(302, "/login");
+        redirect(302, "/account/login");
     }
 
     if (session?.session.userId != userId) {
-        error(403, "/login");
+        redirect(302, "/account/login");
     }
 
 

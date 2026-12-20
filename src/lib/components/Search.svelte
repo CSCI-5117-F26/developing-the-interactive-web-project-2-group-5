@@ -69,14 +69,36 @@
 </div>
 
 <style>
+	search {
+		position: sticky;
+		align-items: flex-start;
+		width: 100%;
+		top: 0;
+		z-index: 100;
+		background-color: var(--background-color2);
+	}
+	input {
+		background-color: transparent;
+		border: none;
+		box-shadow: none;
+	}
+	
+	input:active,
+	input:focus {
+		border: none !important;
+		box-shadow: none !important;
+		outline: none;
+	}
+
+	.control:focus-within .icon {
+		color: var(--text-color2) !important;
+	}
 	.dropdown {
 		position: sticky;
 		top: 0;
 		width: 100%;
 		z-index: 100;
 		background-color: var(--background-color2);
-	}
-	input {
 	}
 
 	.dropdown-trigger {
@@ -99,14 +121,5 @@
 		border: none;
 		box-shadow: none;
 	}
-	input:active, input:focus{
-		border: none !important;
-		box-shadow: none !important;
-		outline: none;
-	}
-
-
-	.control:focus-within .icon {
-		color: var(--text-color2) !important;
-	}
+	
 </style>

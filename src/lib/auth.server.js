@@ -20,12 +20,12 @@ export const auth = betterAuth({
         enabled: true,
     },
 
-    session: {
-        cookieCache: {
-            enabled: true,
-            maxAge: 5 * 60, 
-        },
-    },
+    // session: {
+    //     cookieCache: {
+    //         enabled: true,
+    //         maxAge: 5 * 60, 
+    //     },
+    // },
 
     plugins: [sveltekitCookies(getRequestEvent)],
 
