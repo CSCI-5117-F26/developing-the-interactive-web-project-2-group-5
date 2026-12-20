@@ -2,7 +2,7 @@
     // @ts-nocheck
     import ContentCardFolder from "#lib/components/ContentCardFolder.svelte";
 
-    import real_chungus from "#lib/assets/real_chungus.png"
+    import placeholderImg from "#lib/assets/placeholder.png"
 	import EditableFolderText from "#lib/components/EditableFolderText.svelte";
 	import ContentText from "#lib/components/ContentText.svelte";
 	import ContentCarousel from "#lib/components/ContentCarousel.svelte";
@@ -97,7 +97,7 @@
 <div class="container" style:width="25%">
 	<figure class="image is-square">
 		<img
-			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : real_chungus}
+			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : placeholderImg}
 			alt={folder.filename}
 			style="object-fit: cover;"
 		/>
