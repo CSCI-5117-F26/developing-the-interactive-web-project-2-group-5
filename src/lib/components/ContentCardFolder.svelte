@@ -18,8 +18,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
-	let href = $derived(
-		content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
+	let href = $derived((isCategoryFolder && parentId) ? `/folder/${parentId}#category-${content._id.$oid}`
+			: content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
 	);
 	let categoryIcon = $derived(
 		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
@@ -100,7 +100,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						<!-- removing the folder pic from mobile view -->
 						{#if thumbSrc}
 							<figure class="image is-48x48 mr-1">
-								<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
+								<img src={thumbSrc} alt="" style="object-fit: cover; object-position: {content.preview_position ?? 'center'}; height: 100%;" />
 							</figure>
 						{:else if categoryIcon}
 							<span class="icon is-large">
