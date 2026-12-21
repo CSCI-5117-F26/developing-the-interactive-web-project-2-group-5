@@ -32,18 +32,6 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	});
 </script>
 
-<style>
-	.carousel-item {
-		scroll-snap-align: start;
-	}
-
-	.carousel {
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-	}
-
-</style>
-
 <div class="level my-4 is-mobile">
 	<div class="level-left">
 		<p class="title is-5">{filename}</p>
@@ -84,14 +72,3 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 </div>
 
 <PopUpContentGrid bind:active title={filename} folders={subfolders}></PopUpContentGrid>
-
-<style>
-	.carousel-item {
-		scroll-snap-align: center;
-	}
-
-	.carousel {
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-	}
-</style>

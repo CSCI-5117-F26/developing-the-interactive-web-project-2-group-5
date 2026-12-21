@@ -8,24 +8,9 @@
 	import ContentCarousel from '#lib/components/ContentCarousel.svelte';
 	import { uploadPreview } from '#lib/upload.js';
 
-	import { page } from '$app/state';
-	import { error } from '@sveltejs/kit';
 	import { refreshAll, goto, afterNavigate } from '$app/navigation';
-	import { onMount, tick } from 'svelte';
-	import { R2_PUBLIC_URL } from '$app/env/public';
-	import CreateTextContentModal from '#lib/components/create/CreateTextContentModal.svelte';
-	import DeleteButton from '#lib/components/DeleteButton.svelte';
-	import UpdateAccessedTime from '#lib/components/UpdateAccessedTime.svelte';
-	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
-
-	let { data } = $props();
-
-	const folder = $derived(data.folder);
-	let subfolders = $derived(data.subfolders);
-	let deleteModalActive = $state('');
 	import { page } from '$app/state';
 	import { error } from '@sveltejs/kit';
-	import { goto } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import CreateTextContentModal from '#lib/components/create/CreateTextContentModal.svelte';
