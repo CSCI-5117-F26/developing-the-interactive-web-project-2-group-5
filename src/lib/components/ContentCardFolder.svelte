@@ -11,12 +11,14 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	import { error } from '@sveltejs/kit';
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import { categoryIcons } from '#lib/categoryIcons.js';
+	import { dragHandle } from 'svelte-dnd-action';
 
-	let { content, isTopLevel = false, parentId = null, children } = $props();
+	let { content, isTopLevel = false, parentId = null, children, move = false } = $props();
 	let isOpen = $state(false);
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
+	let isStory = $derived(content.filetype === 'folder/story');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
 	let href = $derived(
 		content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
@@ -99,7 +101,12 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						<!-- removing the folder pic from mobile view -->
 						{#if thumbSrc}
 							<figure class="image is-48x48 mr-1">
-								<img src={thumbSrc} alt="" style="object-fit: cover; object-position: {content.preview_position ?? 'center'}; height: 100%;" />
+								<img
+									src={thumbSrc}
+									alt=""
+									style="object-fit: cover; object-position: {content.preview_position ??
+										'center'}; height: 100%;"
+								/>
 							</figure>
 						{:else if categoryIcon}
 							<span class="icon is-large">
@@ -111,6 +118,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 							</span>
 						{/if}
 					</div>
+
 					<div class="truncate px-4">
 						<span>
 							{#if content.starred}<i class="fa-solid fa-star has-text-grey-light"></i>{:else}{/if}
@@ -141,6 +149,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</a>
 			</div>
 			<div><EllipsisMenu></EllipsisMenu></div>
+
 			<div>
 				<button
 					class="button is-white"
@@ -154,6 +163,15 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					</span>
 				</button>
 			</div>
+			{#if move}
+				<div>
+					<button class="button handle" type="button" use:dragHandle aria-label="drag-handle">
+						<span class="icon">
+							<i class=" fa-solid fa-arrows-up-down"></i>
+						</span>
+					</button>
+				</div>
+			{/if}
 		</div>
 
 		{#if isOpen}

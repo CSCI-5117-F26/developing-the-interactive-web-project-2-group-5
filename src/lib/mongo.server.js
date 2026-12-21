@@ -507,6 +507,10 @@ export async function moveFolder(userId, folderId, oldPath, parentId) {
 		error(500, 'Database move folder failed');
 	}
 }
+
+export async function moveOrder(userId, world, order){
+
+}
 // --------------------- CREATE ---------------------
 
 export async function createFolder(userId, filename, folderType, parentId, description, fileId = null, contentType = null, storageKey = null) {
@@ -530,6 +534,7 @@ export async function createFolder(userId, filename, folderType, parentId, descr
 			parentpaths = [`/worlds/${parentId}/`];
 		} else if (parent.filetype == 'folder') {
 			parentpaths = parent.filepath.map((path) => `${path}${parent.filename}/`);
+			
 		} else {
 			parentpaths = parent.filepath.map((path) => {
 				return `${path}${parentId}/`;
