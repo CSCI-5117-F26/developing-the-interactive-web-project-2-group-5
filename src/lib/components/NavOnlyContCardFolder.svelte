@@ -15,7 +15,9 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
-	let categoryIcon = $derived(content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null);
+	let categoryIcon = $derived(
+		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
+	);
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype == 'folder/world') return `/worlds/${folder._id['$oid']}/`;
@@ -40,7 +42,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		const displayContents = [];
 		for (const item of items) {
 			if (item.filetype == 'folder' && item.filename == 'customs') {
-				const customContents = await getDisplayContents( await getFolderContents(item), parentId);
+				const customContents = await getDisplayContents(await getFolderContents(item), parentId);
 				for (const customContent of customContents) {
 					displayContents.push(customContent);
 				}
@@ -65,31 +67,36 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 {#if isFolder}
 	<div class="folder-header is-flex is-align-items-center">
 		<button
-			class="folder-toggle"
+			class="folder-toggle is-flex is-justify-content-center is-align-items-center"
 			type="button"
 			onclick={toggleFolder}
 			aria-expanded={isOpen}
 			aria-label={isOpen}
+			style="height: 100% !important;"
 		>
-			<span class="icon ">
-				{#if categoryIcon}
+			<span class="icon" is-flex>
+				<!-- {#if categoryIcon}
 					<i class="fa-solid {categoryIcon}"></i>
 				{:else}
 					<i class={isOpen ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder'}></i>
-				{/if}
+				{/if} -->
+				<i class="fa-solid fa-chevron-down" style="color: var(--text-color2)"></i>
 			</span>
 		</button>
 		{#if isCategoryFolder}
 			{#if parentId}
-				<a data-sveltekit-preload-data href="/folder/{parentId}#category-{content._id.$oid}" 
-				class="folder-title has-text-weight-bold is-size-7">
+				<a
+					data-sveltekit-preload-data
+					href="/folder/{parentId}#category-{content._id.$oid}"
+					class="folder-title has-text-weight-medium is-size-7"
+				>
 					{content.filename}
 				</a>
 			{:else}
-				<span class="folder-title has-text-weight-bold is-size-7">{content.filename}</span>
+				<span class="folder-title has-text-weight-medium is-size-7">{content.filename}</span>
 			{/if}
 		{:else}
-			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-bold  is-size-7">
+			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-medium is-size-7">
 				{content.filename}
 			</a>
 		{/if}
@@ -102,15 +109,17 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		</div>
 	{/if}
 {:else}
-	<div class="folder-header is-flex is-align-items-center">
-		<button class="folder-toggle" type="button" disabled>
-			<span class="icon">
-				<i class="fa-regular fa-file-alt"></i>
-			</span>
-		</button>
+	<div class="folder-header is-flex is-align-items-center my-1">
+		<span class="icon is-small" style="height: 24px; width: 24px;">
+			<i class="fa-regular fa-file-alt"></i>
+		</span>
+
 		{#if isRichText && parentId}
-			<a data-sveltekit-preload-data href="/folder/{parentId}#content-{content._id.$oid}"
-				class="folder-title  is-size-7">
+			<a
+				data-sveltekit-preload-data
+				href="/folder/{parentId}#content-{content._id.$oid}"
+				class="folder-title is-size-7"
+			>
 				{content.filename}
 			</a>
 		{:else}
@@ -122,6 +131,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 <style>
 	.folder-header {
 		width: 100%;
+		height: 100%;
 		display: flex;
 		align-items: center;
 		text-align: left;
@@ -134,8 +144,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	}
 
 	.tree-line {
-		margin-left: 0.3rem;
-		padding-left: 0.5rem;
+		margin-left: 0.7em;
+		padding-left: 1em;
 		border-left: 1px solid #b8b8b8;
 	}
 
@@ -144,5 +154,9 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	a {
+		color: var(--text-color2);
 	}
 </style>

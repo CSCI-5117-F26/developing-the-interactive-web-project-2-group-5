@@ -10,14 +10,17 @@ Text content component that goes inside a folder
 	let { content, move = false, onDelete = () => {} } = $props();
 
 	let item = $derived(content);
+	let item = $derived(content);
 
+	function onDeleteContentText() {
+		onDelete(content);
+	}
 	function onDeleteContentText() {
 		onDelete(content);
 	}
 </script>
 
-<div class="is-flex is-justify-content-space-between is-align-items-center">
-	<p class="title is-5 pt-4">{content.filename}</p>
+<p class="title is-5 pt-4">{content.filename}</p>
 
 	{#if move}
 		<div>

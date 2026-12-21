@@ -1,13 +1,28 @@
 <script>
 	// @ts-nocheck
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
-
+	import BackButton from '#lib/components/BackButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import EditableFolderText from '#lib/components/EditableFolderText.svelte';
 	import ContentText from '#lib/components/ContentText.svelte';
 	import ContentCarousel from '#lib/components/ContentCarousel.svelte';
 	import { uploadPreview } from '#lib/upload.js';
 
+	import { page } from '$app/state';
+	import { error } from '@sveltejs/kit';
+	import { refreshAll, goto, afterNavigate } from '$app/navigation';
+	import { onMount, tick } from 'svelte';
+	import { R2_PUBLIC_URL } from '$app/env/public';
+	import CreateTextContentModal from '#lib/components/create/CreateTextContentModal.svelte';
+	import DeleteButton from '#lib/components/DeleteButton.svelte';
+	import UpdateAccessedTime from '#lib/components/UpdateAccessedTime.svelte';
+	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
+
+	let { data } = $props();
+
+	const folder = $derived(data.folder);
+	let subfolders = $derived(data.subfolders);
+	let deleteModalActive = $state('');
 	import { page } from '$app/state';
 	import { error } from '@sveltejs/kit';
 	import { goto } from '$app/navigation';
@@ -128,7 +143,8 @@
 	<UpdateAccessedTime {folder}></UpdateAccessedTime>
 {/key}
 
-<div class="section px-6">
+<!-- <BackButton></BackButton> -->
+<div class="section pt-0 pb-6 px-6">
 	<div class="column is-full">
 		<div class="level is-mobile">
 			<div class="level-left"></div>
@@ -142,7 +158,6 @@
 									toggleStarred();
 								}
 							},
-							{ label: 'Change folder color', action: () => {} },
 							{
 								label: 'Move',
 								href: '?modal=move-folder',
@@ -240,10 +255,10 @@
 	{/if}
 </div>
 
-<style>
+<!-- <style>
 	.section {
 		border-radius: 1em 0 0 0;
 		overflow-y: auto;
 		height: 90%;
 	}
-</style>
+</style> -->
