@@ -10,18 +10,18 @@ desktop nav bar-->
 	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
 </script>
 
-<div class="content p-4">
-	<a class="is-hidden-mobile" href="/home"><h1>Curio</h1></a>
-	<aside class="menu">
+<div class="content">
+	<a class="is-hidden-mobile main-logo p-4" href="/home"><h1>Curio</h1></a>
+	<aside class="menu px-2 pt-0 pb-6">
 		<a href="/home" class="menu-label p-2 m-0" class:isActive={currentPath === "/home"}><div class="icon"><i class="fa-solid fa-house"></i></div><div class="nav-label">Home</div></a>
 		<a class="menu-label p-2 m-0" href="/recent" class:isActive={currentPath === "/recent"}><div class="icon"><i class="fa-solid fa-clock-rotate-left"></i></div><div class="nav-label">Recent</div></a>
 		<a class="menu-label p-2 m-0" href="/starred" class:isActive={currentPath === "/starred"}><div class="icon"><i class="fa-solid fa-star"></i></div><div class="nav-label">Starred</div></a>
 		<a class="menu-label p-2 m-0 is-hidden-tablet is-hidden-desktop" href="/settings" class:isActive={currentPath === "/settings"}><div class="icon"><i class="fa-solid fa-gear"></i></div><div class="nav-label">Settings</div></a>
 		<hr class="is-hidden-mobile" />
-		<div class="worlds">
+		<div class="worlds px-2">
 			<p class="menu-label" style="pointer-events: none">Worlds</p>
-
-			<ul class="menu-list">
+			
+			<ul class="menu-list m-0 is-flex-direction-row">
 				{#await contents then worlds}
 					{#each worlds as world (world._id['$oid'])}
 						<li><NavOnlyContCardFolder content={world} /></li>
@@ -33,6 +33,11 @@ desktop nav bar-->
 </div>
 
 <style>
+	.main-logo {
+		position: sticky; 
+		top: 0;
+		background-color: var(--background-color);
+	}
 	@media screen and (min-width: 768px) {
 		.menu-label {
 			display: flex;
@@ -61,7 +66,8 @@ desktop nav bar-->
 			width: 18%;
 			display: flex;
 			flex-direction: column;
-			min-height: 100dvh;
+			max-height: 100dvh;
+			overflow: auto;
 			margin: 0;
 			background-color: var(--background-color);
 			border-right: 0.01em solid var(--secondary-color);

@@ -3,7 +3,7 @@ import { auth } from '#lib/auth.server.js';
 import { error, redirect } from '@sveltejs/kit';
 import { getWorlds } from '#lib/mongo.server.js';
 
-export async function load({ request, url, params, locals }) {
+export async function load({ request, url, params }) {
 	const session = await auth.api.getSession({
 		headers: request.headers
 	});
