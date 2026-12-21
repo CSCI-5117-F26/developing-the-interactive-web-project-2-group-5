@@ -10,7 +10,7 @@ The equal spaced grid of content populating unfiled content, recents, and starre
 
 </script>
 
-<div class="fixed-grid has-1-cols-mobile has-4-cols-tablet">
+<div class="fixed-grid has-2-cols-mobile has-4-cols-tablet">
 	<div class="grid">
 		{#each contents as item (item._id.$oid)}
 			{#if item.filetype === 'relationship'}

@@ -31,10 +31,12 @@
 	// use bind on the components to check for their existence as a trigger to goto
 	let milliseconds = $state(300);
 	$effect(() => {
-		window.scrollTo(0, 0);
-		setTimeout(() => {
-			goto(page.url.href);
-		}, milliseconds);
+		if (page.url.hash){
+			window.scrollTo(0, 0);
+			setTimeout(() => {
+				goto(page.url.href);
+			}, milliseconds);
+		}
 	});
 
 	function onDelete(item) {
@@ -166,7 +168,7 @@
 			<div id="content-{subfolder._id.$oid}" class="pt-4">
 				<ContentText content={subfolder} {onDelete}></ContentText>
 			</div>
-		{:else if ['items', 'characters', 'locations', 'relationships', 'media'].includes(subfolder.filename)}
+		{:else if ['items', 'characters', 'locations', 'relationships', 'media', 'stories'].includes(subfolder.filename)}
 			{#key subfolders}
 				<div id="category-{subfolder._id.$oid}" class="pt-4">
 					<ContentCarousel content={subfolder}></ContentCarousel>
