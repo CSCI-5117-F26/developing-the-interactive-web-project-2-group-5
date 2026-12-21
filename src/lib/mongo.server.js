@@ -173,17 +173,16 @@ export async function getRecent(userId, itemsPerPage) {
 
 	const recent = await db
 		.collection('objects')
-		.find({user_id: userId, filetype: { $regex: regex }}) 
+		.find({ user_id: userId, filetype: { $regex: regex } })
 		.sort({ accessed_at: -1 })
 		.limit(itemsPerPage)
 		.toArray();
 
-	let items
-	if (!recent){
+	let items;
+	if (!recent) {
 		error(404, 'Not Found');
-	}
-	else {
-		items = recent.map((item) => EJSON.serialize(item))
+	} else {
+		items = recent.map((item) => EJSON.serialize(item));
 	}
 
 	//check if there are more pages
@@ -191,12 +190,14 @@ export async function getRecent(userId, itemsPerPage) {
 		.collection('objects')
 		.find({
 			$and: [
-				{user_id: userId},
-				{filetype: { $regex: regex }},
-				{$or: [
-					{accessed_at: { $lt: items.at(-1).accessed_at }},      
-					{ accessed_at: items.at(-1).accessed_at, _id: { $lt: items.at(-1)._id.$oid } }
-				]}
+				{ user_id: userId },
+				{ filetype: { $regex: regex } },
+				{
+					$or: [
+						{ accessed_at: { $lt: items.at(-1).accessed_at } },
+						{ accessed_at: items.at(-1).accessed_at, _id: { $lt: items.at(-1)._id.$oid } }
+					]
+				}
 			]
 		})
 		.sort({ accessed_at: -1, _id: -1 })
@@ -205,14 +206,13 @@ export async function getRecent(userId, itemsPerPage) {
 
 	let hasNext = true;
 
-	if (!next){
+	if (!next) {
 		error(404, 'Not Found');
-	}
-	else {
-		if (next.length < 1){
-			hasNext = false
+	} else {
+		if (next.length < 1) {
+			hasNext = false;
 		}
-		return {items: items, hasNext: hasNext}
+		return { items: items, hasNext: hasNext };
 	}
 }
 
@@ -224,24 +224,22 @@ export async function getNextRecent(userId, itemsPerPage, lastDate, lastId) {
 		.collection('objects')
 		.find({
 			$and: [
-				{user_id: userId},
-				{filetype: { $regex: regex }},
-				{$or: [
-					{accessed_at: { $lt: lastDate }},      
-					{ accessed_at: lastDate, _id: { $lt: lastId } }
-				]}
+				{ user_id: userId },
+				{ filetype: { $regex: regex } },
+				{
+					$or: [{ accessed_at: { $lt: lastDate } }, { accessed_at: lastDate, _id: { $lt: lastId } }]
+				}
 			]
 		})
 		.sort({ accessed_at: -1, _id: -1 })
 		.limit(itemsPerPage)
 		.toArray();
 
-	let items
-	if (!recent){
+	let items;
+	if (!recent) {
 		error(404, 'Not Found');
-	}
-	else {
-		items = recent.map((item) => EJSON.serialize(item))
+	} else {
+		items = recent.map((item) => EJSON.serialize(item));
 	}
 
 	//check if there are more pages
@@ -249,12 +247,14 @@ export async function getNextRecent(userId, itemsPerPage, lastDate, lastId) {
 		.collection('objects')
 		.find({
 			$and: [
-				{user_id: userId},
-				{filetype: { $regex: regex }},
-				{$or: [
-					{accessed_at: { $lt: items.at(-1).accessed_at }},      
-					{ accessed_at: items.at(-1).accessed_at, _id: { $lt: items.at(-1)._id.$oid } }
-				]}
+				{ user_id: userId },
+				{ filetype: { $regex: regex } },
+				{
+					$or: [
+						{ accessed_at: { $lt: items.at(-1).accessed_at } },
+						{ accessed_at: items.at(-1).accessed_at, _id: { $lt: items.at(-1)._id.$oid } }
+					]
+				}
 			]
 		})
 		.sort({ accessed_at: -1, _id: -1 })
@@ -263,14 +263,13 @@ export async function getNextRecent(userId, itemsPerPage, lastDate, lastId) {
 
 	let hasNext = true;
 
-	if (!next){
+	if (!next) {
 		error(404, 'Not Found');
-	}
-	else {
-		if (next.length < 1){
+	} else {
+		if (next.length < 1) {
 			hasNext = false;
 		}
-		return {items: items, hasNext: hasNext}
+		return { items: items, hasNext: hasNext };
 	}
 }
 
@@ -281,24 +280,25 @@ export async function getPreviousRecent(userId, itemsPerPage, firstDate, firstId
 		.collection('objects')
 		.find({
 			$and: [
-				{user_id: userId},
-				{filetype: { $regex: regex }},
-				{$or: [
-					{accessed_at: { $gt: firstDate }},      
-					{ accessed_at: firstDate, _id: { $gt: firstId } }
-				]}
+				{ user_id: userId },
+				{ filetype: { $regex: regex } },
+				{
+					$or: [
+						{ accessed_at: { $gt: firstDate } },
+						{ accessed_at: firstDate, _id: { $gt: firstId } }
+					]
+				}
 			]
 		})
 		.sort({ accessed_at: 1, _id: 1 })
 		.limit(itemsPerPage)
 		.toArray();
 
-	let items
-	if (!recent){
+	let items;
+	if (!recent) {
 		error(404, 'Not Found');
-	}
-	else {
-		items = recent.map((item) => EJSON.serialize(item))
+	} else {
+		items = recent.map((item) => EJSON.serialize(item));
 	}
 
 	items = items.toReversed();
@@ -308,12 +308,14 @@ export async function getPreviousRecent(userId, itemsPerPage, firstDate, firstId
 		.collection('objects')
 		.find({
 			$and: [
-				{user_id: userId},
-				{filetype: { $regex: regex }},
-				{$or: [
-					{accessed_at: { $gt: items.at(0).accessed_at }},      
-					{ accessed_at: items.at(0).accessed_at, _id: { $gt: items.at(0)._id.$oid } }
-				]}
+				{ user_id: userId },
+				{ filetype: { $regex: regex } },
+				{
+					$or: [
+						{ accessed_at: { $gt: items.at(0).accessed_at } },
+						{ accessed_at: items.at(0).accessed_at, _id: { $gt: items.at(0)._id.$oid } }
+					]
+				}
 			]
 		})
 		.sort({ accessed_at: -1, _id: -1 })
@@ -322,14 +324,13 @@ export async function getPreviousRecent(userId, itemsPerPage, firstDate, firstId
 
 	let hasPrev = true;
 
-	if (!prev){
+	if (!prev) {
 		error(404, 'Not Found');
-	}
-	else {
-		if (prev.length < 1){
+	} else {
+		if (prev.length < 1) {
 			hasPrev = false;
 		}
-		return {items: items, hasPrev: hasPrev}
+		return { items: items, hasPrev: hasPrev };
 	}
 }
 
@@ -508,17 +509,43 @@ export async function moveFolder(userId, folderId, oldPath, parentId) {
 	}
 }
 
-export async function moveOrder(userId, world, order){
-	
+export async function moveOrder(userId, newOrder) {
+	const writeAll = newOrder.map((thisOrd) => ({
+		updateOne: {
+			filter: {
+				_id: new ObjectId(thisOrd.id),
+				user_id: userId
+			},
+			update: {
+				$set: { order: thisOrd.order }
+			}
+		}
+	}));
 
+	const result = await db.collection('objects').bulkWrite(writeAll);
+	// console.log('mongodb upord' + result);
+	if (result) {
+		return EJSON.serialize(result);
+	} else {
+		error(500, 'Database update failure');
+	}
 }
 // --------------------- CREATE ---------------------
 
-export async function createFolder(userId, filename, folderType, parentId, description, fileId = null, contentType = null, storageKey = null) {
+export async function createFolder(
+	userId,
+	filename,
+	folderType,
+	parentId,
+	description,
+	fileId = null,
+	contentType = null,
+	storageKey = null
+) {
 	let filetype_folder = folderType.toLowerCase() + 's';
 	if (folderType == 'Story') filetype_folder = 'stories';
-	if (folderType == 'Media') filetype_folder = "media";
-	if (folderType == 'Custom') filetype_folder = "custom";
+	if (folderType == 'Media') filetype_folder = 'media';
+	if (folderType == 'Custom') filetype_folder = 'custom';
 	// note: fileId/contentType/storageKey is for media/file upload, since it's a little different
 
 	let parentpaths = ['/unfiled/'];
@@ -535,7 +562,6 @@ export async function createFolder(userId, filename, folderType, parentId, descr
 			parentpaths = [`/worlds/${parentId}/`];
 		} else if (parent.filetype == 'folder') {
 			parentpaths = parent.filepath.map((path) => `${path}${parent.filename}/`);
-			
 		} else {
 			parentpaths = parent.filepath.map((path) => {
 				return `${path}${parentId}/`;
@@ -585,7 +611,7 @@ export async function createFolder(userId, filename, folderType, parentId, descr
 		accessed_at: new Date().toISOString(),
 		description,
 		preview_img: null,
-		starred: false,
+		starred: false
 	};
 
 	// matching the file fields with the folder fields

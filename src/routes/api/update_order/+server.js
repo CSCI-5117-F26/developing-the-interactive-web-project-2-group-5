@@ -16,13 +16,17 @@ export async function PATCH({ request }) {
 		error(403, 'Forbidden');
 	}
 
-	const newOrder = await request.json();
-
-	const result = await moveOrder(userId, world, newOrder);
+	const order = await request.json();
+	const ord = order.req;
+	// console.log(order.req);
+	// if (order == null) {
+	// 	console.log('fucked');
+	// }
+	const result = await moveOrder(userId, ord);
 
 	if (result) {
 		return Response.json({ status: 200 });
 	} else {
-		error(500, 'Failed to update order in world');
+		error(500, 'Failed to update folder');
 	}
 }

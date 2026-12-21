@@ -10,17 +10,15 @@ export const load = async ({ request }) => {
 	let userId = session?.user.id;
 
 	if (!userId) {
-		redirect(302, "/account/login");
+		redirect(302, '/account/login');
 	}
 
 	if (session?.session.userId != userId) {
-		redirect(302, "/account/login");
+		redirect(302, '/account/login');
 	}
 
-	console.log(userId);
 	const worlds = await getWorlds(userId);
 	const unfiled = await getUnfile(userId);
-	console.log('home');
-	console.log(worlds);
+
 	return { worlds: worlds, unfiled: unfiled };
 };

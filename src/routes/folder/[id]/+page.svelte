@@ -28,12 +28,14 @@
 	// https://github.com/isaacHagoel/svelte-dnd-action
 	// holy just realized the libraby maker is the dev poster
 	const folder = $derived(data.folder);
-	// let subfolders = $derived(data.subfolders);
+
 	let subfolders = $derived(
-		data.subfolders.map((folder) => ({
-			...folder,
-			id: folder._id.$oid
-		}))
+		data.subfolders
+			.sort((a, b) => a.order - b.order)
+			.map((folder) => ({
+				...folder,
+				id: folder._id.$oid
+			}))
 	);
 	function handleSort(e) {
 		subfolders = e.detail.items;
@@ -44,6 +46,19 @@
 			...item,
 			order
 		}));
+		const req = subfolders.map(({ id, filename, order }) => ({ id, filename, order }));
+
+		const response = await fetch(`/api/update_order`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				req
+			})
+		});
+
+		if (!response.ok) {
+			error(500, 'Failed to update order');
+		}
 	}
 
 	let deleteModalActive = $state('');
@@ -105,26 +120,6 @@
 			await refreshAll(); // reloading folder so image shows
 		} catch (err) {
 			previewError = err.message;
-		}
-	}
-
-	async function changeOrder() {
-		const response = await fetch(`/api/update_order`, {
-			method: 'PATCH',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				world: folder._id.$oid,
-				newOrder: subfolders.map((item) => ({
-					id: item._id.$oid,
-					order: item.order
-				}))
-			})
-		});
-
-		if (!response.ok) {
-			error(500, 'Failed to update order');
-		} else {
-			await refreshAll();
 		}
 	}
 </script>
