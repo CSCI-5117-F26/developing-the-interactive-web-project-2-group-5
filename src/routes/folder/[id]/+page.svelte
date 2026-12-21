@@ -39,7 +39,7 @@
 		subfolders = e.detail.items;
 	}
 
-	function handleFinalize(e) {
+	async function handleFinalize(e) {
 		subfolders = e.detail.items.map((item, order) => ({
 			...item,
 			order
@@ -105,6 +105,26 @@
 			await refreshAll(); // reloading folder so image shows
 		} catch (err) {
 			previewError = err.message;
+		}
+	}
+
+	async function changeOrder() {
+		const response = await fetch(`/api/update_order`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				world: folder._id.$oid,
+				newOrder: subfolders.map((item) => ({
+					id: item._id.$oid,
+					order: item.order
+				}))
+			})
+		});
+
+		if (!response.ok) {
+			error(500, 'Failed to update order');
+		} else {
+			await refreshAll();
 		}
 	}
 </script>
