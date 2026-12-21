@@ -51,6 +51,7 @@
 		width: 4em;
 		height: 4em;
 		background-color: var(--text-color);
+		border: none;
 	}
 
 

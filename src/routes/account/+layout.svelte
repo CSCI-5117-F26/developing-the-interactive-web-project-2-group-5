@@ -1,7 +1,10 @@
 <script>
 	import heroImg from '#lib/assets/HeroImg.webp';
+	import { page } from '$app/state';
 	import { enhance } from '$app/forms';
 	let { children } = $props();
+
+	let splashImg = $derived(page.data.img);
 </script>
 
 <div class="columns">
@@ -12,8 +15,8 @@
 	</div>
 
 	<div
-		class="column is-hidden-mobile"
-		style="background-image: url({heroImg}); background-size:cover; background-repeat: no-repeat; background-position: top left"
+		class="column is-hidden-mobile m-4 img-col"
+		style="background-image: url({splashImg}); background-size:cover; background-repeat: no-repeat; background-position: top left"
 	></div>
 </div>
 
@@ -25,8 +28,15 @@
 	.columns {
 		height: 100%;
 		margin: 0;
+		background-color: var(--background-color);
 	}
-	.columns {
-		margin: 0%;
+	.img-col {
+		border-radius: 1em;
+	}
+
+	@media screen and (max-width: 600px) {
+		form {
+			padding: 1em !important;
+		}
 	}
 </style>

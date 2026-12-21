@@ -21,11 +21,7 @@
 	<h1 class="title">Your Worlds</h1>
 	{#each worlds as world (world._id['$oid'])}
 		<ContentCardFolder content={world} isTopLevel={true}>
-			<EllipsisMenu options={[
-                    { label: world.starred === true ? "Remove from starred" : "Add to starred", action: () => {toggleStarred()} },
-                    { label: "Delete", action: () => deleteModalActive = "is-active" }
-                ]}>
-			</EllipsisMenu>
+			<EllipsisMenu></EllipsisMenu>
 		</ContentCardFolder>
 	{/each}
 
@@ -33,14 +29,4 @@
 	<ContentGrid contents={unfiled}/>
 </div>
 <style>
-	.section {
-		border-radius: 1em 0 0 0;
-		overflow-y: auto;
-		height: 90%;
-	}
-	@media screen and (max-width: 768px) {
-		.section {
-			padding: 1.5em !important;
-		}
-	}
 </style>

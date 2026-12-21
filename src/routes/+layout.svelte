@@ -38,15 +38,15 @@
 	{/await}
 {:else if showFileUploadModal}
 	{#await data.folder_locations then folders}
-		<FileUploadModal folders={folders}></FileUploadModal>
+		<FileUploadModal {folders}></FileUploadModal>
 	{/await}
 {:else if showMoveFolderModal}
 	{#await data.folder_locations then folders}
-		<MoveFolderModal folders={folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
+		<MoveFolderModal {folders} sourcePathItems={data.source_path_items}></MoveFolderModal>
 	{/await}
 {:else if showCamera}
 	{#await data.folder_locations then folders}
-		<Camera folders={folders}></Camera>
+		<Camera {folders}></Camera>
 	{/await}
 {/if}
 
@@ -65,17 +65,17 @@
 				<div class="search-head is-flex is-justify-context-center is-align-items-center">
 					<Search></Search>
 					<a class="mr-3 is-hidden-mobile" href="/settings">
-						<img class="image is-32x32" style="object-fit: cover; border: 0.1em solid var(--secondary-color)" src={placeholderImg} alt="pfp" />
+						<img class="image is-32x32" style="object-fit: cover;" src={placeholderImg} alt="pfp" />
 					</a>
 				</div>
 			{/if}
-			
+
 			{@render children()}
 
 			{#if $session.data}
-			<div class="add">
-				<AddButton />
-			</div>
+				<div class="add">
+					<AddButton />
+				</div>
 			{/if}
 		</main>
 	{/if}
@@ -137,5 +137,4 @@
 			flex-direction: column-reverse;
 		}
 	}
-
 </style>
