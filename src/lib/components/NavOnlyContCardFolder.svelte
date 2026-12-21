@@ -1,0 +1,148 @@
+<!--
+@component
+This is the card folder thing that's used for "worlds" in homepage, and "stories" in content pages
+-->
+<script>
+	// @ts-nocheck
+
+	import NavOnlyContCardFolder from '#lib/components/NavOnlyContCardFolder.svelte';
+	import { error } from '@sveltejs/kit';
+	import { categoryIcons } from '#lib/categoryIcons.js';
+
+	let { content, parentId = null } = $props();
+	let isOpen = $state(false);
+	let contents = $state([]);
+	let isFolder = $derived(content.filetype.startsWith('folder'));
+	let isRichText = $derived(content.filetype === 'text/richtext');
+	let isCategoryFolder = $derived(content.filetype === 'folder');
+	let categoryIcon = $derived(content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null);
+
+	function getContentsPath(folder = content) {
+		if (folder.filetype == 'folder/world') return `/worlds/${folder._id['$oid']}/`;
+
+		const parentPath = folder.filepath[0] ?? '/';
+		if (folder.filetype == 'folder') return `${parentPath}${folder.filename}/`;
+		return `${parentPath}${folder._id.$oid}/`;
+	}
+
+	async function getFolderContents(folder) {
+		const response = await fetch(
+			`/api/folder_structure?filepath=${encodeURIComponent(getContentsPath(folder))}`
+		);
+		if (!response.ok) error(500, "Couldn't load folder");
+		return response.json();
+	}
+
+	async function getDisplayContents(items, parentId) {
+		// This funct gets rid of the "customs" category folder in the display so that custom folders look
+		// like direct children of the original folder (so it's the same level as characters, stories, etc)
+		// Returns the array of contents to be displayed
+		const displayContents = [];
+		for (const item of items) {
+			if (item.filetype == 'folder' && item.filename == 'customs') {
+				const customContents = await getDisplayContents( await getFolderContents(item), parentId);
+				for (const customContent of customContents) {
+					displayContents.push(customContent);
+				}
+			} else {
+				displayContents.push({ content: item, parentId });
+			}
+		}
+		return displayContents;
+	}
+
+	async function toggleFolder() {
+		if (isOpen == true) {
+			isOpen = !isOpen;
+			return;
+		}
+
+		contents = await getDisplayContents(await getFolderContents(content), content._id.$oid);
+		isOpen = !isOpen;
+	}
+</script>
+
+{#if isFolder}
+	<div class="folder-header is-flex is-align-items-center">
+		<button
+			class="folder-toggle"
+			type="button"
+			onclick={toggleFolder}
+			aria-expanded={isOpen}
+			aria-label={isOpen}
+		>
+			<span class="icon ">
+				{#if categoryIcon}
+					<i class="fa-solid {categoryIcon}"></i>
+				{:else}
+					<i class={isOpen ? 'fa-regular fa-folder-open' : 'fa-regular fa-folder'}></i>
+				{/if}
+			</span>
+		</button>
+		{#if isCategoryFolder}
+			{#if parentId}
+				<a data-sveltekit-preload-data href="/folder/{parentId}#category-{content._id.$oid}" 
+				class="folder-title has-text-weight-bold is-size-7">
+					{content.filename}
+				</a>
+			{:else}
+				<span class="folder-title has-text-weight-bold is-size-7">{content.filename}</span>
+			{/if}
+		{:else}
+			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-bold  is-size-7">
+				{content.filename}
+			</a>
+		{/if}
+	</div>
+	{#if isFolder && isOpen}
+		<div class="tree-line">
+			{#each contents as item (item.content._id.$oid)}
+				<NavOnlyContCardFolder content={item.content} parentId={item.parentId} />
+			{/each}
+		</div>
+	{/if}
+{:else}
+	<div class="folder-header is-flex is-align-items-center">
+		<button class="folder-toggle" type="button" disabled>
+			<span class="icon">
+				<i class="fa-regular fa-file-alt"></i>
+			</span>
+		</button>
+		{#if isRichText && parentId}
+			<a data-sveltekit-preload-data href="/folder/{parentId}#content-{content._id.$oid}"
+				class="folder-title  is-size-7">
+				{content.filename}
+			</a>
+		{:else}
+			<span class="folder-title is-size-7">{content.filename}</span>
+		{/if}
+	</div>
+{/if}
+
+<style>
+	.folder-header {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		text-align: left;
+	}
+
+	.folder-toggle {
+		width: 1.5rem;
+		height: 1.5rem;
+		padding: 0;
+	}
+
+	.tree-line {
+		margin-left: 0.3rem;
+		padding-left: 0.5rem;
+		border-left: 1px solid #b8b8b8;
+	}
+
+	.folder-title {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+</style>

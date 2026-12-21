@@ -23,13 +23,24 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.1.1",
+		"simple-svelte-autocomplete": "^2.5.2",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
+		"@aws-sdk/client-s3": "^3.1182.0",
+		"@aws-sdk/s3-request-presigner": "^3.1182.0",
+		"@better-auth/mongo-adapter": "^1.7.29",
+		"@tiptap/core": "^3.35.1",
+		"@tiptap/extension-text-align": "^3.35.1",
+		"@tiptap/extension-text-style": "^3.35.1",
+		"@tiptap/starter-kit": "^3.35.1",
 		"@vercel/functions": "^3.11.3",
+		"better-auth": "^1.7.30",
+		"image-capture": "^0.4.0",
+		"dotenv": "^18.0.10",
 		"mongodb": "^7.9.1"
 	}
 }

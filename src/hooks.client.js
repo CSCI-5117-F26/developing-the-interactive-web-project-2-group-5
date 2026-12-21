@@ -1,0 +1,1 @@
+import 'image-capture'//load the polyfill.
