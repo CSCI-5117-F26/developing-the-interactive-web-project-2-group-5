@@ -56,6 +56,22 @@
         }
     }
 
+    async function changePosition(e){
+        const position = e.currentTarget.value;
+        const response = await fetch(`/api/update_folder`, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: folder._id.$oid, data: {preview_position: position}})
+            })
+
+        if (!response.ok){
+            error(500, "Could not save position")
+        }
+        else{
+            await refreshAll(); 
+        }
+    }
+
     let previewError = $state('');
 
     async function changePreview(e) {
@@ -93,19 +109,29 @@
 </div>
 <DeleteButton folder={folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 
-<!-- TODO: image is editable here? -->
 <div class="container" style:width="25%">
 	<figure class="image is-square">
 		<img
 			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : placeholderImg}
 			alt={folder.filename}
-			style="object-fit: cover;"
+			style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
 		/>
 	</figure>
 	<label class="button is-small mt-2">
 		Change image
 		<input type="file" accept="image/*" onchange={changePreview} hidden />
 	</label>
+    <!-- the "image crop" (centered image is default) -->
+    <!-- https://bulma.io/documentation/form/select/ -->
+    {#if folder.preview_img}
+		<div class="select is-small mt-2">
+			<select value={folder.preview_position ?? 'center'} onchange={changePosition}>
+				<option value="top">Show top</option>
+				<option value="center">Show center</option>
+				<option value="bottom">Show bottom</option>
+			</select>
+		</div>
+	{/if}
 	{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
 </div>
 

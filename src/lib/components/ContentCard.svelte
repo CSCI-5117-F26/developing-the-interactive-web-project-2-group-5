@@ -53,7 +53,7 @@
 						<i class="fas {categoryIcon} fa-4x has-text-grey"></i>
 					</div>
 				{:else if previewUrl}
-					<img src={previewUrl} alt="{item.filename}" onerror = {fallbackPlaceholder} style="object-fit: cover"/>
+					<img src={previewUrl} alt="{item.filename}" onerror = {fallbackPlaceholder} style="object-fit: cover; object-position: {item.preview_position ?? 'center'};"/>
 				{:else}
 					<img src={placeholderImg} alt="no preview lol" style="object-fit: cover;"/>
 				{/if}
