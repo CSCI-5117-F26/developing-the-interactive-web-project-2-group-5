@@ -13,9 +13,12 @@
     let submitError = $state('');
 
     let { folders } = $props();
+	const folderId = page.params.id;
+	const currentFolder = folders.find((folder) => folder.id == folderId);
+
     let fileName = $state('');
-    let selectedFolder = $state(null);
-    let fileLocationText = $state('');
+    let selectedFolder = $state(currentFolder ?? null);
+    let fileLocationText = $state(currentFolder?.label ?? ''); // auto grab location of current url
     let description = $state('');
     let status = $state('');
 
