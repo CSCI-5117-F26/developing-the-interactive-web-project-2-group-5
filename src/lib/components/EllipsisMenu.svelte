@@ -13,8 +13,8 @@ Generic ... menu with any set of options, which can either take in input with an
 
 <div class="dropdown is-right" class:is-active={open}>
     <div class="dropdown-trigger">
-        <button class="button has-background-black" type="button" aria-label="options" aria-haspopup="true" aria-expanded={open} onclick={toggleMenu}>
-            <span class="icon has-text-white">
+        <button class="button" type="button" aria-label="options" aria-haspopup="true" aria-expanded={open} onclick={toggleMenu}>
+            <span class="icon">
                 <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
             </span>
         </button>

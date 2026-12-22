@@ -5,8 +5,9 @@ Text content component that goes inside a folder
 
 <script>
 	import Tiptap from './Tiptap.svelte';
+	import { dragHandle } from 'svelte-dnd-action';
 
-	let { content, onDelete = () => {} } = $props();
+	let { content, move = false, onDelete = () => {} } = $props();
 
 	let item = $derived(content);
 
@@ -17,7 +18,16 @@ Text content component that goes inside a folder
 
 <p class="title is-5 pt-4">{content.filename}</p>
 
-<div class="box p-5">
+{#if move}
+	<div>
+		<button class="button handle" type="button" use:dragHandle aria-label="drag-handle">
+			<span class="icon">
+				<i class=" fa-solid fa-arrows-up-down"></i>
+			</span>
+		</button>
+	</div>
+{/if}
+<div class="box p-3">
 	{#key item}
 		<Tiptap {item} onDelete={onDeleteContentText}></Tiptap>
 	{/key}

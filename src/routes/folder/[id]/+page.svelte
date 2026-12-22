@@ -8,20 +8,59 @@
 	import ContentCarousel from '#lib/components/ContentCarousel.svelte';
 	import { uploadPreview } from '#lib/upload.js';
 
+	import { refreshAll, goto, afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { error } from '@sveltejs/kit';
-	import { refreshAll, goto, afterNavigate } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import CreateTextContentModal from '#lib/components/create/CreateTextContentModal.svelte';
 	import DeleteButton from '#lib/components/DeleteButton.svelte';
 	import UpdateAccessedTime from '#lib/components/UpdateAccessedTime.svelte';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
+	import { dndzone } from 'svelte-dnd-action';
+	import { flip } from 'svelte/animate';
+	import { dragHandleZone, dragHandle } from 'svelte-dnd-action';
+
+	const flipDurationMs = 200;
 
 	let { data } = $props();
-
+	// https://dev.to/isaachagoel/drag-and-drop-with-svelte-using-svelte-dnd-action-4554
+	// https://github.com/isaacHagoel/svelte-dnd-action
+	// holy just realized the libraby maker is the dev poster
 	const folder = $derived(data.folder);
-	let subfolders = $derived(data.subfolders);
+
+	let subfolders = $derived(
+		data.subfolders
+			.sort((a, b) => a.order - b.order)
+			.map((folder) => ({
+				...folder,
+				id: folder._id.$oid
+			}))
+	);
+	function handleSort(e) {
+		subfolders = e.detail.items;
+	}
+
+	async function handleFinalize(e) {
+		subfolders = e.detail.items.map((item, order) => ({
+			...item,
+			order
+		}));
+		const req = subfolders.map(({ id, filename, order }) => ({ id, filename, order }));
+
+		const response = await fetch(`/api/update_order`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				req
+			})
+		});
+
+		if (!response.ok) {
+			error(500, 'Failed to update order');
+		}
+	}
+
 	let deleteModalActive = $state('');
 
 	let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
@@ -43,36 +82,34 @@
 		subfolders = subfolders.filter((folder) => folder._id != item._id);
 	}
 
-    async function toggleStarred(){
-        const response = await fetch(`/api/update_folder`, {
-                method: "PATCH",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({id: folder._id.$oid, data: {starred: !folder.starred}})
-            })
+	async function toggleStarred() {
+		const response = await fetch(`/api/update_folder`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ id: folder._id.$oid, data: { starred: !folder.starred } })
+		});
 
-        if (!response.ok){
-            error(500, "Failed to star/unstar item")
-        }
-        else{
-            await refreshAll(); 
-        }
-    }
+		if (!response.ok) {
+			error(500, 'Failed to star/unstar item');
+		} else {
+			await refreshAll();
+		}
+	}
 
-    async function changePosition(e){
-        const position = e.currentTarget.value;
-        const response = await fetch(`/api/update_folder`, {
-                method: "PATCH",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({id: folder._id.$oid, data: {preview_position: position}})
-            })
+	async function changePosition(e) {
+		const position = e.currentTarget.value;
+		const response = await fetch(`/api/update_folder`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ id: folder._id.$oid, data: { preview_position: position } })
+		});
 
-        if (!response.ok){
-            error(500, "Could not save position")
-        }
-        else{
-            await refreshAll(); 
-        }
-    }
+		if (!response.ok) {
+			error(500, 'Could not save position');
+		} else {
+			await refreshAll();
+		}
+	}
 
 	let previewError = $state('');
 
@@ -122,31 +159,31 @@
 	</div>
 	<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 
-<div class="container" style:width="25%">
-	<figure class="image is-square">
-		<img
-			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : placeholderImg}
-			alt={folder.filename}
-			style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
-		/>
-	</figure>
-	<label class="button is-small mt-2">
-		Change image
-		<input type="file" accept="image/*" onchange={changePreview} hidden />
-	</label>
-    <!-- the "image crop" (centered image is default) -->
-    <!-- https://bulma.io/documentation/form/select/ -->
-    {#if folder.preview_img}
-		<div class="select is-small mt-2">
-			<select value={folder.preview_position ?? 'center'} onchange={changePosition}>
-				<option value="top">Show top</option>
-				<option value="center">Show center</option>
-				<option value="bottom">Show bottom</option>
-			</select>
-		</div>
-	{/if}
-	{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
-</div>
+	<div class="container" style:width="25%">
+		<figure class="image is-square">
+			<img
+				src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : placeholderImg}
+				alt={folder.filename}
+				style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
+			/>
+		</figure>
+		<label class="button is-small mt-2">
+			Change image
+			<input type="file" accept="image/*" onchange={changePreview} hidden />
+		</label>
+		<!-- the "image crop" (centered image is default) -->
+		<!-- https://bulma.io/documentation/form/select/ -->
+		{#if folder.preview_img}
+			<div class="select is-small mt-2">
+				<select value={folder.preview_position ?? 'center'} onchange={changePosition}>
+					<option value="top">Show top</option>
+					<option value="center">Show center</option>
+					<option value="bottom">Show bottom</option>
+				</select>
+			</div>
+		{/if}
+		{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
+	</div>
 
 	<div id="foldername" class="container has-text-centered">
 		<h1 class="title">
@@ -161,30 +198,38 @@
 			></EditableFolderText>
 		</p>
 	</div>
-
-	{#each subfolders as subfolder}
-		<!-- allow navigation to each elemnt on page with unique id -->
-		{#if subfolder.filetype == 'text/richtext'}
-			<div id="content-{subfolder._id.$oid}" class="pt-4">
-				<ContentText content={subfolder} {onDelete}></ContentText>
-			</div>
-		{:else if ['items', 'characters', 'locations', 'relationships', 'media', 'stories'].includes(subfolder.filename)}
-			{#key subfolders}
-				<div id="category-{subfolder._id.$oid}" class="pt-4">
-					<ContentCarousel content={subfolder}></ContentCarousel>
+	<section
+		use:dragHandleZone={{ items: subfolders, flipDurationMs }}
+		onconsider={handleSort}
+		onfinalize={handleFinalize}
+	>
+		{#each subfolders as subfolder, order (subfolder.id)}
+			<!-- allow navigation to each elemnt on page with unique id -->
+			{#if subfolder.filetype == 'text/richtext'}
+				<div id="content-{subfolder._id.$oid}">
+					<ContentText content={subfolder} move={true} {onDelete}></ContentText>
 				</div>
-			{/key}
-		{:else}
-			<div id="category-{subfolder._id.$oid}" class="pt-4">
-				<ContentCardFolder content={subfolder} isTopLevel={true} parentId={folder._id.$oid}
-				></ContentCardFolder>
-			</div>
-		{/if}
-	{/each}
-
+			{:else if ['items', 'characters', 'locations', 'relationships', 'media'].includes(subfolder.filename)}
+				{#key subfolders}
+					<div id="category-{subfolder._id.$oid}">
+						<ContentCarousel content={subfolder} move={true}></ContentCarousel>
+					</div>
+				{/key}
+			{:else}
+				<div id="category-{subfolder._id.$oid}">
+					<ContentCardFolder
+						content={subfolder}
+						isTopLevel={true}
+						move={true}
+						parentId={folder._id.$oid}
+					></ContentCardFolder>
+				</div>
+			{/if}
+		{/each}
+	</section>
 	{#if folder.filetype === 'folder' || folder.filetype.startsWith('folder/')}
 		<a
-			class="box has-text-weight-bold is-flex is-align-items-center mt-5"
+			class="box has-text-weight-bold is-flex is-align-items-center"
 			href="?modal=create-textContent"
 		>
 			<span class="icon mr-1"><i class="fas fa-solid fa-plus"></i></span>
@@ -196,3 +241,11 @@
 		<CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>
 	{/if}
 </div>
+
+<!-- <style>
+	.section {
+		border-radius: 1em 0 0 0;
+		overflow-y: auto;
+		height: 90%;
+	}
+</style> -->
