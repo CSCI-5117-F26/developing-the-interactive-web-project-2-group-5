@@ -10,10 +10,12 @@ export const load = async ({ request }) => {
 	let userId = session?.user.id;
 
 	if (userId && session?.session.userId == userId) {
-		const worlds = await getWorlds(userId);
-		const unfiled = await getUnfile(userId);
+		redirect(302, '/home');
 
-		return { unfiled, worlds };
+		// const worlds = await getWorlds(userId);
+		// const unfiled = await getUnfile(userId);
+
+		// return { unfiled, worlds };
 	}
 };
 

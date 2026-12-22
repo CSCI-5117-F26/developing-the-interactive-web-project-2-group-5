@@ -5,7 +5,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
 <script>
 	import { goto, refreshAll } from "$app/navigation";
 
-    let { folder, onDelete=()=>{}, active=$bindable(""), showTrigger=true } = $props()
+    let { folder, onDelete=()=>{}, active=$bindable(""), showTrigger=true, redirect=true } = $props()
     let objectId = $derived(folder._id.$oid)
     let objectType = $derived(folder.filetype)
     let otherRelationshipId = $derived(folder.other_relationship_id ?? null)
@@ -23,7 +23,9 @@ Delete button that deletes a folder with the id given in $props() and all folder
 
         if (response.ok) {
             if (objectType !== 'text/richtext' && objectType !== "relationship"){
-                await goto('/home');
+                if (redirect != false) {
+                    await goto('/home');
+                }
                 await refreshAll();
             }
             else {
