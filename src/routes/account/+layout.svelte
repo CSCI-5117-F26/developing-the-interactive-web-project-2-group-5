@@ -42,11 +42,5 @@
 			padding: 1em !important;
 		}
 
-		.main-column {
-			background-image: url(var(--splashImg));
-			background-size: cover;
-			background-repeat: no-repeat;
-			background-position: top left;
-		}
 	}
 </style>
