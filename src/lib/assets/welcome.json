@@ -327,6 +327,27 @@
         "type": "paragraph",
         "attrs": {
           "textAlign": null
+        },
+        "content": [
+          {
+            "type": "text",
+            "marks": [
+              {
+                "type": "bold"
+              }
+            ],
+            "text": "Reorder:"
+          },
+          {
+            "type": "text",
+            "text": " customize your pages by moving around different sections in the reorder option!"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "attrs": {
+          "textAlign": null
         }
       }
     ]
