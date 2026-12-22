@@ -40,6 +40,11 @@ For the title and description in a folder view, text with edit button that bring
 	>
 		<div class="">
 			{#if type === 'filename'}
+	<div
+		class="full-container is-flex is-justify-content-center is-flex-direction-column has-text-centered"
+	>
+		<div class="">
+			{#if type === 'filename'}
 				<input
 					class="editable-title has-text-centered p-1 mb-3"
 					type="text"
