@@ -1,6 +1,7 @@
 <script>
 	import { authClient } from '#lib/auth.client.js';
 	import { goto } from '$app/navigation';
+	import LoginImg from '#lib/assets/SignupSplash.webp'
 	import Input from '#lib/components/Input.svelte';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 

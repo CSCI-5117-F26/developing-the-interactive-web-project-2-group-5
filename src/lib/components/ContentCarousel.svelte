@@ -34,16 +34,17 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 
 <style>
 	.carousel-item {
-		scroll-snap-align: center;
+		scroll-snap-align: start;
 	}
 
 	.carousel {
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 	}
+
 </style>
 
-<div class="level my-3 is-mobile">
+<div class="level my-4 is-mobile">
 	<div class="level-left">
 		<p class="title is-5">{filename}</p>
 	</div>
@@ -56,8 +57,8 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	</div>
 </div>
 
-
-<div class="carousel columns is-mobile m-0 pb-5">
+{#if subfolders.length > 0}
+<div class="carousel columns is-mobile m-0">
 	{#each subfolders as folder}
 	<div class="carousel-item column is-half-mobile is-one-quarter-tablet mr-3 p-0">
 		{#if filename == "relationships" && filetype == "folder"}
@@ -69,5 +70,8 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	{/each}
 
 </div>
+{:else}
+<div class="m-2"><p>No entries in this folder!</p></div>
+{/if}
 
 <PopUpContentGrid bind:active={active} title={filename} folders={subfolders}></PopUpContentGrid>

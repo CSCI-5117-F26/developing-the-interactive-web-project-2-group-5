@@ -39,8 +39,9 @@
 		"@tiptap/starter-kit": "^3.35.1",
 		"@vercel/functions": "^3.11.3",
 		"better-auth": "^1.7.30",
-		"image-capture": "^0.4.0",
 		"dotenv": "^18.0.10",
-		"mongodb": "^7.9.1"
+		"image-capture": "^0.4.0",
+		"mongodb": "^7.9.1",
+		"svelte-dnd-action": "^0.9.82"
 	}
 }

@@ -1,13 +1,34 @@
 :root {
     --primary-color: #F8F7F3;
     --secondary-color: #ecebeb;
-    --tertiary-color: #C6A47F;
     --background-color: #ffffff;
     --background-color2: #fafafa;
+    --background-color3: #cfcfcf;
     --hover-color: #eceeef;
     --text-color: #171717;
     --text-color2: #6f6f78;
     --text-color3: #888787;
+
+
+    --yellow: #FFE59A;
+    --yellow-light: #fff2ca;
+    --yellow-outline: #b7864e;
+
+    --blue: #B2D9FD;
+    --blue-light: #cfe8ff;
+    --blue-outline: #3f62a4;
+
+    --green: #BCE4D4;
+    --green-light: #d6f1e6;
+    --green-outline: #518784;
+
+    --red: #FFB3BD;
+    --red-light: #ffdadf;
+    --red-outline: #ad646e;
+    
+    --purple: #D5C1EA;
+    --purple-light: #ebe2f4;
+    --purple-outline: #71509a;
 }
 
 * {
@@ -16,9 +37,106 @@
 
 .box {
     box-shadow: none !important;
-    border: 0.01em solid var(--secondary-color);
+    border: 0.02em solid var(--secondary-color);
 }
 
 a {
     color: var(--text-color);
+}
+
+.button {
+    box-shadow: none;
+    border: 0.02em solid var(--secondary-color);
+}
+
+.starred-item {
+    color: var(--yellow);
+}
+
+.cell {
+    width: 100%;
+    overflow: hidden;
+}
+
+.card {
+    border: 0.01em solid var(--secondary-color);
+    background-color: var(--background-color);
+    box-shadow: none;
+    width: 100%;
+    overflow: visible;
+}
+
+.card-content {
+    width: 100%;
+    overflow: visible;
+}
+
+.truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+.text-content {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.section {
+    border-radius: 1em 0 0 0;
+    overflow-y: auto;
+    height: 90%;
+}
+
+@media screen and (max-width: 768px) {
+    .section {
+        padding: 1.5em !important;
+    }
+}
+
+.image>img {
+    border-radius: 0.5em;
+}
+
+h1,
+.title {
+    color: var(--text-color);
+}
+
+.button.is-primary {
+    background-color: var(--text-color);
+    color: var(--background-color);
+    border: none;
+}
+
+.button.is-primary:hover {
+    background-color: var(--text-color2);
+    color: var(--background-color);
+}
+
+.button.is-primary:hover {
+    background-color: var(--text-color2);
+    color: var(--background-color);
+}
+
+.button:disabled {
+    pointer-events: none;
+    background-color: var(--background-color3) !important;
+}
+
+.input {
+    box-shadow: none;
+}
+
+.back {
+    position: fixed;
+    background-color: aliceblue;
+    z-index: 100;
+}
+
+.ProseMirror,
+.ProseMirror-focused {
+    border: none;
+    outline: none;
 }

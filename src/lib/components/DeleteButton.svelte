@@ -5,7 +5,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
 <script>
 	import { goto, refreshAll } from "$app/navigation";
 
-    let { folder, onDelete=()=>{}, active=$bindable(""), showTrigger=true } = $props()
+    let { folder, onDelete=()=>{}, active=$bindable(""), showTrigger=true, redirect=true } = $props()
     let objectId = $derived(folder._id.$oid)
     let objectType = $derived(folder.filetype)
     let otherRelationshipId = $derived(folder.other_relationship_id ?? null)
@@ -23,7 +23,9 @@ Delete button that deletes a folder with the id given in $props() and all folder
 
         if (response.ok) {
             if (objectType !== 'text/richtext' && objectType !== "relationship"){
-                await goto('/home');
+                if (redirect != false) {
+                    await goto('/home');
+                }
                 await refreshAll();
             }
             else {
@@ -71,6 +73,8 @@ Delete button that deletes a folder with the id given in $props() and all folder
         <p>Deleting a folder will also delete <strong>all</strong> content contained within it.</p>
         {:else if objectType === 'relationship'}
         <p>Deleting a relationship will delete both sides of the relationship.</p>
+        {:else}
+        <p>You cannot recover items after they've been deleted.</p>
         {/if}
     </section>
     <footer class="modal-card-foot">
@@ -92,7 +96,7 @@ Delete button that deletes a folder with the id given in $props() and all folder
   .modal.not-modal-on-mobile .modal-card-foot,
   .modal.not-modal-on-mobile .modal-card-body {
     width: 85%;
-    max-height: 50%;
+    /* max-height: 50%; */
     margin: 0 auto;
     display: block;
 
