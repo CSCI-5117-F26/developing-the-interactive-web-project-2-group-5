@@ -6,7 +6,7 @@
 	import { categoryIcons } from '#lib/categoryIcons.js';
 	import { typeColor } from '#lib/typeColors.js';
 
-	let { item, options } = $props();
+	let { item } = $props();
 	let type = $derived(item.filetype ?? '');
 
 	let href = $derived(item.storage_key ? `/file/${item._id.$oid}` : `/folder/${item._id.$oid}`);
@@ -35,7 +35,7 @@
 			}
 		},
 		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
-	])
+	]);
 
 	async function toggleStarred(){
         const response = await fetch(`/api/update_folder`, {
