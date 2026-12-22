@@ -68,7 +68,7 @@ Since it was really hard to seperate it into seperate screenshots, page descript
 
 **Is there anything special we need to know in order to effectively test your app? (optional):**
 
-* ...
+* Test locally on port 5173
 
 
 
