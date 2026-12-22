@@ -5,8 +5,8 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 ## App Info:
 
 * Team Name: Monkey the Five Leaf Clover
-* App Name: TODO
-* App Link: <https://TODO.com/>
+* App Name: Curio
+* App Link: [Here!](https://project-2-group-5.vercel.app/)
 
 ### Students
 
