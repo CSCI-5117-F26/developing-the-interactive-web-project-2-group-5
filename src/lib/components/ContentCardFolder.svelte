@@ -262,7 +262,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						{content.filename}
 					</a>
 				{:else}
-					<a href="/folder/{content._id.$oid}" class="has-text-weight-bold has-text-black">
+					<a href="/folder/{content._id.$oid}" style="white-space: nowrap; width: 100%" class="has-text-weight-bold has-text-black ml-1">
 						{content.filename}
 					</a>
 				{/if}
@@ -275,7 +275,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 				<!-- img icon -->
 				{#if thumbSrc}
-					<figure class="image is-32x32 mr-1">
+					<figure class="image is-32x32" style="flex-shrink:0;">
 						<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
 					</figure>
 				{:else}
@@ -289,14 +289,14 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					<a
 						data-sveltekit-preload-data
 						href="/folder/{parentId}#content-{content._id.$oid}"
-						class="ml-1"
+						class="pl-1"
 					>
 						{content.filename}
 					</a>
 				{:else if content.storage_key}
-					<a {href} class="has-text-link ml-1">{content.filename}</a>
+					<a {href} class="has-text-link pl-1">{content.filename}</a>
 				{:else}
-					<span class="ml-1">{content.filename}</span>
+					<span class="pl-1">{content.filename}</span>
 				{/if}
 			</div>
 		{/if}
@@ -312,6 +312,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 {/if}
 
 <style>
+	.card {
+		overflow: auto;
+	}
+
 	.folder-header {
 		width: 100%;
 	}
@@ -339,6 +343,9 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		}
 		.text-content {
 			width: 60%;
+		}
+		.tree-line {
+			margin: 0em 1.1em;
 		}
 		.truncate {
 			padding-left: 0em !important;

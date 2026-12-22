@@ -10,33 +10,14 @@
         <div class="modal-card">
             <header class="modal-card-head">
             <p class="modal-card-title is-capitalized">{title}</p>
-            <button class="delete" aria-label="close" onclick={() => {active = ""}}></button>
             </header>
             <section class="modal-card-body">
             <ContentGrid contents={folders}></ContentGrid>
             </section>
+            <footer class="modal-card-foot is-flex is-justify-content-flex-end"><button class="button is-primary" aria-label="close" onclick={() => {active = ""}}>Close</button></footer>
         </div>
 </div>
 
 <style>
-  .modal{
-    z-index: 101;
-  }
-
-@media screen and (max-width: 768px) {
-  .modal.not-modal-on-mobile .modal-card{
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
-    max-height: 100%;
-    margin: 0;
-    border-radius: 0;
-  }
-
-  .modal.not-modal-on-mobile .modal-card-head,
-  .modal.not-modal-on-mobile .modal-card-foot {
-    border-radius: 0;
-    max-width: 100%;
-  }
-}
+ 
 </style>

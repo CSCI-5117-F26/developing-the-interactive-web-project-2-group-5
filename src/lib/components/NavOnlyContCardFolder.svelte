@@ -88,15 +88,15 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				<a
 					data-sveltekit-preload-data
 					href="/folder/{parentId}#category-{content._id.$oid}"
-					class="folder-title has-text-weight-medium is-size-7"
+					class="folder-title has-text-weight-medium is-size-7" style="white-space: nowrap; text-overflow: unset; overflow:unset; width: 100%"
 				>
 					{content.filename}
 				</a>
 			{:else}
-				<span class="folder-title has-text-weight-medium is-size-7">{content.filename}</span>
+				<span class="folder-title has-text-weight-medium is-size-7" style="white-space: nowrap; text-overflow: unset; overflow:unset; width: 100%">{content.filename}</span>
 			{/if}
 		{:else}
-			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-medium is-size-7">
+			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-medium is-size-7" style="white-space: nowrap; text-overflow: unset; overflow:unset; width: 100%">
 				{content.filename}
 			</a>
 		{/if}

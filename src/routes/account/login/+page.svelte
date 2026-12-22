@@ -66,18 +66,6 @@
 	placeholder="Enter your password"
 ></Input>
 
-<div class="is-flex">
-	<div class="is-flex-grow-1">
-		<label>
-			<input type="checkbox" name="rememberMe" bind:checked={rememberMe} />
-			Remember me
-		</label>
-	</div>
-	<div>
-		<a>Forgot password?</a>
-	</div>
-</div>
-
 <div class="field py-3">
 	<button disabled={!isFormValid} class="is-fullwidth button is-primary" onclick={login}>
 		Login

@@ -1,1 +1,0 @@
-<p>Damn your memory must suck. Guess you're losing your account forever!</p>

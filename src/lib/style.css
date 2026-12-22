@@ -1,6 +1,6 @@
 :root {
     --primary-color: #F8F7F3;
-    --secondary-color: #ecebeb;
+    --secondary-color: #e6e6e6;
     --background-color: #ffffff;
     --background-color2: #fafafa;
     --background-color3: #cfcfcf;
@@ -8,7 +8,6 @@
     --text-color: #171717;
     --text-color2: #6f6f78;
     --text-color3: #888787;
-
 
     --yellow: #FFE59A;
     --yellow-light: #fff2ca;
@@ -29,7 +28,7 @@
     --aqua: #d6fcff;
     --aqua-light: #e2f7f9;
     --aqua-outline: #6284ac;
-    
+
     --purple: #D5C1EA;
     --purple-light: #ebe2f4;
     --purple-outline: #71509a;
@@ -129,7 +128,7 @@ h1,
     background-color: var(--background-color3) !important;
 }
 
-.input {
+.input, .textarea {
     box-shadow: none;
 }
 
@@ -144,4 +143,39 @@ h1,
     padding-top: 1em;
     border: none;
     outline: none;
+}
+
+.dropdown-content {
+    box-shadow: none;
+    border: 0.01em solid var(--secondary-color);
+}
+
+.modal {
+    z-index: 101;
+}
+
+.modal-card-head {
+    box-shadow: none;
+    border-bottom: 0.01em solid var(--secondary-color);
+}
+
+.modal-card-foot {
+    border-top: 0.01em solid var(--secondary-color);
+    background-color: var(--background-color);
+}
+
+@media screen and (max-width: 768px) {
+    .modal.not-modal-on-mobile .modal-card {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .modal.not-modal-on-mobile .modal-card-head,
+    .modal.not-modal-on-mobile .modal-card-foot {
+        border-radius: 0;
+        display: block;
+    }
 }
