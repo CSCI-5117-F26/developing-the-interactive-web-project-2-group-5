@@ -185,7 +185,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</div>
 			</div>
 
-			<div><EllipsisMenu {options} isCard="is-card"></EllipsisMenu></div>
+			<div class="is-hidden-mobile"><EllipsisMenu {options} isCard="is-card" ></EllipsisMenu></div>
 			<DeleteButton folder={content} bind:active={deleteModalActive} showTrigger={false} redirect={false}></DeleteButton>
 			<div>
 				<button

@@ -134,7 +134,7 @@
 						</a>
 					</div>
 				</div>
-				<div><EllipsisMenu {options} isCard="is-card"></EllipsisMenu></div>
+				<div class="is-hidden-mobile"><EllipsisMenu {options} isCard="is-card"></EllipsisMenu></div>
 				<DeleteButton folder={item} bind:active={deleteModalActive} showTrigger={false} redirect={false}></DeleteButton>
 			</div>
 
