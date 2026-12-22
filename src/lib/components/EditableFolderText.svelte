@@ -36,15 +36,15 @@ For the title and description in a folder view, text with edit button that bring
 
 {#if isEditing}
 	<div
-		class="full-container is-flex is-justify-content-center is-flex-direction-column has-text-centered"
+		class="full-container is-flex is-flex-direction-column "
 	></div>
 	<div
-		class="full-container is-flex is-justify-content-center is-flex-direction-column has-text-centered"
+		class="full-container is-flex is-flex-direction-column"
 	>
 		<div class="">
 			{#if type === 'filename'}
 				<input
-					class="editable-title has-text-centered p-1 mb-3"
+					class="editable-title  p-1 mb-3"
 					type="text"
 					maxlength="40"
 					bind:value={text}
@@ -54,7 +54,7 @@ For the title and description in a folder view, text with edit button that bring
 				></textarea>
 			{/if}
 		</div>
-		<div class="buttons is-flex is-justify-content-center m-0 p-0 is-flex" style="align-items: stretch;">
+		<div class="buttons is-flex is-justify-content-flex-end m-0 p-0 is-flex" style="align-items: stretch;">
 			<button onclick={cancelEditing} class="button"> Cancel </button>
 			<button onclick={update_text} class="button is-primary">Save</button>
 		</div>
@@ -80,7 +80,6 @@ For the title and description in a folder view, text with edit button that bring
 		border-bottom: 0.01em solid var(--text-color3) !important;
 		background-color: transparent;
 		font: inherit;
-		text-align: center;
 		border: none;
 	}
 
@@ -91,6 +90,5 @@ For the title and description in a folder view, text with edit button that bring
 		background-color: transparent;
 		border-radius: 0.2em;
 		font: inherit;
-		text-align: center;
 	}
 </style>
