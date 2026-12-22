@@ -22,7 +22,10 @@ CSCI 5117, Fall 2026, [assignment description](https://canvas.umn.edu/courses/57
 **Describe the most challenging features you implemented
 (one sentence per bullet, maximum 4 bullets):**
 
-* ...
+* Rich text editing option.
+* Full text search, taking in account item/file titles and descriptions.
+* Drag-and-drop reorderable page display.
+* Camera integration and file upload.
 
 Which (if any) device integration(s) does your app support?
 
