@@ -26,7 +26,7 @@
 	{/each}
 
 	<h1 class="title">Unfiled</h1>
-	<ContentGrid contents={unfiled}/>
+	<ContentGrid contents={unfiled} isHomePg={true} />
 </div>
 <style>
 </style>

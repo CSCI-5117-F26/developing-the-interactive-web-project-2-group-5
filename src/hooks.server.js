@@ -24,6 +24,9 @@ export async function handle({ event, resolve }) {
   if (!session && !PUBLIC_ROUTES.has(event.route.id ?? '') && !event.url.pathname.startsWith('/api/auth')) {
     redirect(303, '/account/login');
   }
+  else if (session && event.url.pathname === '/'){
+    redirect(303, '/home');
+  }
 
   return svelteKitHandler({ event, resolve, auth, building });
 }

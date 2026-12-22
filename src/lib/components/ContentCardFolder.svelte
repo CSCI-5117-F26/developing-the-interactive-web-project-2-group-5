@@ -7,12 +7,14 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
+	import DeleteButton from './DeleteButton.svelte';
+	import { refreshAll } from '$app/navigation';
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import { error } from '@sveltejs/kit';
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import { categoryIcons } from '#lib/categoryIcons.js';
 
-	let { content, isTopLevel = false, parentId = null, children, options } = $props();
+	let { content, isTopLevel = false, parentId = null, children } = $props();
 	let isOpen = $state(false);
 	let contents = $state([]);
 	let isFolder = $derived(content.filetype.startsWith('folder'));
@@ -24,6 +26,38 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let categoryIcon = $derived(
 		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
 	);
+
+	let deleteModalActive = $state('');
+
+	let options = $derived([
+		{
+			label: content.starred === true ? 'Remove from starred' : 'Add to starred',
+			action: () => {
+				toggleStarred();
+			}
+		},
+		// {
+		// 	label: 'Move',
+		// 	href: '?modal=move-folder',
+		// 	disabled: ['folder', 'folder/world'].includes(content.filetype)
+		// },
+		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+	])
+
+	async function toggleStarred(){
+        const response = await fetch(`/api/update_folder`, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: content._id.$oid, data: {starred: !content.starred}})
+            })
+
+        if (!response.ok){
+            error(500, "Failed to star/unstar item")
+        }
+        else{
+            await refreshAll(); 
+        }
+    }
 
 	// https://svelte.dev/docs/svelte/$derived needed to review this for a hot sec hehe
 	let thumbSrc = $derived.by(() => {
@@ -151,7 +185,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				</div>
 			</div>
 
-			<div><EllipsisMenu {options}></EllipsisMenu></div>
+			<div class="is-hidden-mobile"><EllipsisMenu {options} isCard="is-card" ></EllipsisMenu></div>
+			<DeleteButton folder={content} bind:active={deleteModalActive} showTrigger={false} redirect={false}></DeleteButton>
 			<div>
 				<button
 					class="button is-white"

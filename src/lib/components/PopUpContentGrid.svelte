@@ -7,7 +7,6 @@
 <div class="modal {active} not-modal-on-mobile">
   <div class="modal-background"></div>
 
-  <!-- <div class="column is-two-thirds modal-wide"> -->
         <div class="modal-card">
             <header class="modal-card-head">
             <p class="modal-card-title is-capitalized">{title}</p>
@@ -17,7 +16,6 @@
             <ContentGrid contents={folders}></ContentGrid>
             </section>
         </div>
-    <!-- </div> -->
 </div>
 
 <style>

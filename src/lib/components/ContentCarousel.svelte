@@ -57,7 +57,7 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	</div>
 </div>
 
-
+{#if subfolders.length > 0}
 <div class="carousel columns is-mobile m-0">
 	{#each subfolders as folder}
 	<div class="carousel-item column is-full-mobile is-one-quarter-tablet mr-3 p-0">
@@ -70,5 +70,8 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 	{/each}
 
 </div>
+{:else}
+<div class="m-2"><p>No entries in this folder!</p></div>
+{/if}
 
 <PopUpContentGrid bind:active={active} title={filename} folders={subfolders}></PopUpContentGrid>
