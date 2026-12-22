@@ -123,7 +123,7 @@
 		<!-- make view all for carcoul this make img less prominet and have a folder file thing -->
 
 		<div class="card-content p-4">
-			<div class="is-flex is-align-items-center is-justify-content-space-between truncate">
+			<div class="is-flex is-align-items-center is-justify-content-space-between">
 				<div class="is-flex is-align-items-center truncate title is-flex-grow-1 is-5 m-0">
 					<div class="truncate" style="max-width:90%">
 						<a {href}>
@@ -134,7 +134,7 @@
 						</a>
 					</div>
 				</div>
-				<div class="is-hidden-mobile"><EllipsisMenu {options} isCard="is-card"></EllipsisMenu></div>
+				<div class="is-hidden-mobile"><EllipsisMenu {options} isDropup="is-up"></EllipsisMenu></div>
 				<DeleteButton folder={item} bind:active={deleteModalActive} showTrigger={false} redirect={false}></DeleteButton>
 			</div>
 

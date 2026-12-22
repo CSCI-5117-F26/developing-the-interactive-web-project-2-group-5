@@ -6,6 +6,7 @@
 	import Button from '#lib/components/Button.svelte';
 	import { error } from '@sveltejs/kit';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
+	import ContentCard from '#lib/components/ContentCard.svelte';
 	let { data } = $props();
 
 	let worlds = $derived(data.worlds);
