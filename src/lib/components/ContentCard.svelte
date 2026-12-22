@@ -5,7 +5,11 @@
 	import pdfIcon from '#lib/assets/pdf_icon.png';
 	import { categoryIcons } from '#lib/categoryIcons.js';
 
-	let { item, options } = $props();
+	import { refreshAll } from '$app/navigation';
+	import { error } from '@sveltejs/kit';
+	import DeleteButton from './DeleteButton.svelte';
+
+	let { item } = $props();
 	let type = $derived(item.filetype ?? '');
 
 	let href = $derived(item.storage_key ? `/file/${item._id.$oid}` : `/folder/${item._id.$oid}`);
@@ -24,6 +28,32 @@
 
 	let fileTypeColor = $derived(typeColor[item.filetype.split('/')[1]] ?? {fill: 'var(--purple-light)', outline: 'var(--purple-outline)'});
 	
+	let deleteModalActive = $state('');
+
+	let options = $derived([
+		{
+			label: item.starred === true ? 'Remove from starred' : 'Add to starred',
+			action: () => {
+				toggleStarred();
+			}
+		},
+		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+	])
+
+	async function toggleStarred(){
+        const response = await fetch(`/api/update_folder`, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: item._id.$oid, data: {starred: !item.starred}})
+            })
+
+        if (!response.ok){
+            error(500, "Failed to star/unstar item")
+        }
+        else{
+            await refreshAll(); 
+        }
+    }
 
 	// imgs show themselves, folders/worlds show their preview imgs
 	let imageKey = $derived(
@@ -104,7 +134,8 @@
 						</a>
 					</div>
 				</div>
-				<div><EllipsisMenu {options}></EllipsisMenu></div>
+				<div class="is-hidden-mobile"><EllipsisMenu {options} isCard="is-card"></EllipsisMenu></div>
+				<DeleteButton folder={item} bind:active={deleteModalActive} showTrigger={false} redirect={false}></DeleteButton>
 			</div>
 
 			<a {href}>
