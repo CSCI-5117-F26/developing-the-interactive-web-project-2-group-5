@@ -1,12 +1,13 @@
 <script>
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
+	import DeleteButton from '#lib/components/DeleteButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import pdfIcon from '#lib/assets/pdf_icon.png';
 	import { categoryIcons } from '#lib/categoryIcons.js';
 	import { typeColor } from '#lib/typeColors.js';
 
-	let { item } = $props();
+	let { item, options} = $props();
 	let type = $derived(item.filetype ?? '');
 
 	let href = $derived(item.storage_key ? `/file/${item._id.$oid}` : `/folder/${item._id.$oid}`);
@@ -27,15 +28,15 @@
 
 	let deleteModalActive = $state('');
 
-	let options = $derived([
-		{
-			label: item.starred === true ? 'Remove from starred' : 'Add to starred',
-			action: () => {
-				toggleStarred();
-			}
-		},
-		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
-	]);
+	// let options = $derived([
+	// 	{
+	// 		label: item.starred === true ? 'Remove from starred' : 'Add to starred',
+	// 		action: () => {
+	// 			toggleStarred();
+	// 		}
+	// 	},
+	// 	{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+	// ])
 
 	async function toggleStarred(){
         const response = await fetch(`/api/update_folder`, {
