@@ -3,7 +3,7 @@
 Generic ... menu with any set of options, which can either take in input with an action, or a link with href
 -->
 <script>
-    let { options = [], isCard="" } = $props();
+    let { options = [], isDropup=""} = $props();
     let open = $state(false);
 
     function toggleMenu() {
@@ -11,8 +11,8 @@ Generic ... menu with any set of options, which can either take in input with an
     }
 </script>
 
-<div class="dropdown is-right" class:is-active={open}>
-    <div class="dropdown-menu {isCard}" role="menu">
+<div class="dropdown {isDropup} is-right" class:is-active={open}>
+    <div class="dropdown-menu" role="menu">
         <div class="dropdown-content">
             {#each options as option}
             {#if option.disabled}
@@ -45,10 +45,5 @@ Generic ... menu with any set of options, which can either take in input with an
         border: none;
         box-shadow: none;
     }
-
-    /* Jank solution for now */
-    .is-card {
-        position: relative;
-    }
-
+    
 </style>
