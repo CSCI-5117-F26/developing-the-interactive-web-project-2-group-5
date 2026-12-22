@@ -37,9 +37,7 @@ For the title and description in a folder view, text with edit button that bring
 {#if isEditing}
 	<div
 		class="full-container is-flex is-justify-content-center is-flex-direction-column has-text-centered"
-	>
-		<div class="">
-			{#if type === 'filename'}
+	></div>
 	<div
 		class="full-container is-flex is-justify-content-center is-flex-direction-column has-text-centered"
 	>
