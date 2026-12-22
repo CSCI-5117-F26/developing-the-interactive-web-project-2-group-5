@@ -154,17 +154,18 @@
 		<!-- the "image crop" (centered image is default) -->
 		<!-- https://bulma.io/documentation/form/select/ -->
 
-		<div class="pb-4 is-flex is-justify-content-center">
-			<label class="button is-small mt-2">
+		<div class="pb-5 is-flex is-justify-content-center">
+			<label class="button mt-2" style="color: var(--text-color2)">
 				Change image
 				<input type="file" accept="image/*" onchange={changePreview} hidden />
 			</label>
 			{#if folder.preview_img}
-				<div class="select is-small mt-2">
+				<div class="select mt-2">
 					<select
-						style="border-radius:0.325em; border: 0.01em solid var(--secondary-color)"
+						style="border-radius:0.325em; border: 0.01em solid var(--secondary-color); color: var(--text-color2)"
 						value={folder.preview_position ?? 'center'}
 						onchange={changePosition}
+						class="has-text-weight-medium"
 					>
 						<option value="top">Show top</option>
 						<option value="center">Show center</option>
@@ -174,14 +175,7 @@
 			{/if}
 		</div>
 
-		{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
-		<div id="foldername" class="container has-text-centered">
-			<h1 class="title">
-				<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
-				></EditableFolderText>
-			</h1>
-		</div>
-		<div class="is-flex is-justify-content-center py-2">
+		<div class="is-flex is-justify-content-center py-2 my-1">
 			{#if folder.filetype.split('/')[1]}
 				<div
 					class="filetype-note"
@@ -194,7 +188,15 @@
 			{/if}
 		</div>
 
-		<div id="description" class="is-flex is-justify-content-center container has-text-centered">
+		{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
+		<div id="foldername" class="container has-text-centered pb-2">
+			<h1 class="title">
+				<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
+				></EditableFolderText>
+			</h1>
+		</div>
+
+		<div id="description" class="container has-text-centered">
 			<p>
 				<EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}
 				></EditableFolderText>
@@ -239,7 +241,7 @@
 
 <style>
 	figure {
-		width: 40%;
+		width: 30%;
 	}
 
 	#description,
@@ -247,11 +249,12 @@
 		text-wrap: wrap;
 		overflow-wrap: anywhere;
 		white-space: wrap;
-		width: 50%;
+		width: 40%;
 	}
 
 	.img-container {
 		overflow: hidden;
+		width: 100%;
 	}
 
 	@media screen and (max-width: 768px) {

@@ -35,67 +35,59 @@ For the title and description in a folder view, text with edit button that bring
 </script>
 
 {#if isEditing}
-	<div class="is-flex is-justify-content-center is-flex-wrap-wrap has-text-centered">
-		<div class="mr-1">
-			{#if type === "filename"}
+	<div
+		class="full-container is-flex is-justify-content-center is-flex-direction-column has-text-centered"
+	>
+		<div class="">
+			{#if type === 'filename'}
 				<input
-					class="editable-title p-1"
+					class="editable-title has-text-centered p-1 mb-3"
 					type="text"
 					maxlength="40"
 					bind:value={text}
 				/>
 			{:else}
-				<textarea
-					class="editable-description p-1 m-1"
-					rows="3"
-					maxlength="200"
-					bind:value={text}
+				<textarea class="editable-description p-1" rows="3" maxlength="200" bind:value={text}
 				></textarea>
 			{/if}
 		</div>
-		<div class="buttons mb-0">
-			<button onclick={update_text} class="button is-small is-ghost">Save</button>
-			<button onclick={cancelEditing} class="button is-small is-ghost">
-				Cancel
-			</button>
+		<div class="buttons is-flex is-justify-content-center m-0 p-0 is-flex" style="align-items: stretch;">
+			<button onclick={cancelEditing} class="button"> Cancel </button>
+			<button onclick={update_text} class="button is-primary">Save</button>
 		</div>
 	</div>
 {:else}
-	<div class="is-flex is-align-items-center is-justify-content-center"> 
-		<span>{text}</span><button
-			onclick={() => {
-				isEditing = true;
-			}}
-			class="button is-ghost px-2 py-0"
-			aria-label="edit"
-		>
-			<span class="icon"><i class="fas fa-solid fa-pencil"></i></span>
-		</button>
-	</div>
+	<span>{text}</span><button
+		onclick={startEditing}
+		class="button is-ghost is-small"
+		aria-label="edit"
+	>
+		<span class="icon is-small"><i class="fas fa-solid fa-pencil"></i></span>
+	</button>
 {/if}
 
 <style>
+	.full-container {
+		overflow: hidden;
+		width: 100%;
+	}
 	.editable-title {
-		max-width: 80vw;
 		outline: 0;
-		background: transparent;
+		width: 100%;
+		border-bottom: 0.01em solid var(--text-color3) !important;
+		background-color: transparent;
 		font: inherit;
 		text-align: center;
 		border: none;
 	}
 
 	.editable-description {
-		width: 70vw;
-		border: 3px dotted #adadad;
-		border-radius: 12px;
 		outline: 0;
+		width: 100%;
+		border: 0.01em solid var(--secondary-color);
+		background-color: transparent;
+		border-radius: 0.2em;
 		font: inherit;
 		text-align: center;
 	}
-
-@media screen and (max-width: 768px) {
-    .editable-description { 
-        width: 80vw;
-    }
-}
 </style>
