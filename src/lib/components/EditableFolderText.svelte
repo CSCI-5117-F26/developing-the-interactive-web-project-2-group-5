@@ -39,7 +39,7 @@ For the title and description in a folder view, text with edit button that bring
 		Cancel
 	</button>
 {:else}
-	<div class="is-flex is-align-items-center"> 
+	<div class="is-flex is-align-items-center is-justify-content-center"> 
 		<span>{text}</span><button
 			onclick={() => {
 				isEditing = true;

@@ -1,12 +1,12 @@
 <script>
 	// @ts-nocheck
 	import ContentCardFolder from '#lib/components/ContentCardFolder.svelte';
-	import BackButton from '#lib/components/BackButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import EditableFolderText from '#lib/components/EditableFolderText.svelte';
 	import ContentText from '#lib/components/ContentText.svelte';
 	import ContentCarousel from '#lib/components/ContentCarousel.svelte';
 	import { uploadPreview } from '#lib/upload.js';
+	import { typeColor } from '#lib/typeColors.js';
 
 	import { page } from '$app/state';
 	import { error } from '@sveltejs/kit';
@@ -25,6 +25,13 @@
 	let deleteModalActive = $state('');
 
 	let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
+
+	let fileTypeColor = $derived(
+		typeColor[folder.filetype.split('/')[1]] ?? {
+			fill: 'var(--purple-light)',
+			outline: 'var(--purple-outline)'
+		}
+	);
 
 	// It seems that the components on the page don't load fast enough for when you click on the link to the
 	// category/content #s. Current measure is to wait and manually send user to the url. Other idea: maybe
@@ -92,104 +99,108 @@
 {/key}
 
 <!-- <BackButton></BackButton> -->
-<div class="section pt-2 py-6 px-6">
-	<div class="columns m-0 p-0">
-		<div class="column p-0">
-			<div class="img-container m-0">
-				<div class="pb-4">
-					<figure class="image is-square">
-						{#if folder.preview_img}
-							<img
-								src={`${R2_PUBLIC_URL}/${folder.preview_img}`}
-								alt={folder.filename}
-								style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
-							/>
-						{:else}
-							<div
-								class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center has-background-light p-4"
-								style="position: absolute; inset: 0; border-radius: 0.5em; border: 0.01em solid var(--secondary-color); color: var(--text-color3)"
-							>
-								<input
-									style="width: 100%; height: 100%;"
-									type="file"
-									accept="image/*"
-									onchange={changePreview}
-									hidden
-								/>
-								<i class="fas fa-plus fa-4x has-text-grey p-4 is-size-3"></i> Add Image
-							</div>
-						{/if}
-					</figure>
-				</div>
-				<!-- the "image crop" (centered image is default) -->
-				<!-- https://bulma.io/documentation/form/select/ -->
-
-				<div class="pb-5">
-					<label class="button is-small">
-						Change image
-						<input type="file" accept="image/*" onchange={changePreview} hidden />
-					</label>
-					{#if folder.preview_img}
-						<div class="select is-small">
-							<select
-								style="border-radius:0.325em; border: 0.01em solid var(--secondary-color)"
-								value={folder.preview_position ?? 'center'}
-								onchange={changePosition}
-							>
-								<option value="top">Show top</option>
-								<option value="center">Show center</option>
-								<option value="bottom">Show bottom</option>
-							</select>
-						</div>
-					{/if}
-				</div>
-
-				{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
-				<div id="foldername" class="container has-text-align-left">
-					<h1 class="title">
-						<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
-						></EditableFolderText>
-					</h1>
-				</div>
-
-				<div id="description" class="container has-text-align-left">
-					<p>
-						<EditableFolderText
-							folderId={folder._id.$oid}
-							type="description"
-							text={folder.description}
-						></EditableFolderText>
-					</p>
+<div class="section pt-0 pb-6 px-6">
+	<div class="column is-full px-0 pb-4">
+		<div class="level is-mobile">
+			<div class="level-left"></div>
+			<div class="level-right">
+				<div class="level-item">
+					<EllipsisMenu
+						options={[
+							{
+								label: folder.starred === true ? 'Remove from starred' : 'Add to starred',
+								action: () => {
+									toggleStarred();
+								}
+							},
+							{
+								label: 'Move',
+								href: '?modal=move-folder',
+								disabled: ['folder', 'folder/world'].includes(folder.filetype)
+							},
+							{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+						]}
+					/>
 				</div>
 			</div>
 		</div>
-		<div class="column p-0">
-			<div class="column is-full p-0">
-				<div class="level is-mobile">
-					<div class="level-left"></div>
-					<div class="level-right">
-						<div class="level-item">
-							<EllipsisMenu
-								options={[
-									{
-										label: folder.starred === true ? 'Remove from starred' : 'Add to starred',
-										action: () => {
-											toggleStarred();
-										}
-									},
-									{
-										label: 'Move',
-										href: '?modal=move-folder',
-										disabled: ['folder', 'folder/world'].includes(folder.filetype)
-									},
-									{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
-								]}
-							/>
-						</div>
+	</div>
+	<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
+
+	<div class="img-container p-4 m-0">
+		<div class="pb-4 is-flex is-justify-content-center">
+			<figure class="image is-square">
+				{#if folder.preview_img}
+					<img
+						src={`${R2_PUBLIC_URL}/${folder.preview_img}`}
+						alt={folder.filename}
+						style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
+					/>
+				{:else}
+					<div
+						class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center has-background-light p-4"
+						style="position: absolute; inset: 0; border-radius: 0.5em; border: 0.01em solid var(--secondary-color); color: var(--text-color3)"
+					>
+						<input
+							style="width: 100%; height: 100%;"
+							type="file"
+							accept="image/*"
+							onchange={changePreview}
+							hidden
+						/>
+						<i class="fas fa-plus fa-4x has-text-grey p-4 is-size-3"></i> Add Image
 					</div>
+				{/if}
+			</figure>
+		</div>
+		<!-- the "image crop" (centered image is default) -->
+		<!-- https://bulma.io/documentation/form/select/ -->
+
+		<div class="pb-4 is-flex is-justify-content-center">
+			<label class="button is-small mt-2">
+				Change image
+				<input type="file" accept="image/*" onchange={changePreview} hidden />
+			</label>
+			{#if folder.preview_img}
+				<div class="select is-small mt-2">
+					<select
+						style="border-radius:0.325em; border: 0.01em solid var(--secondary-color)"
+						value={folder.preview_position ?? 'center'}
+						onchange={changePosition}
+					>
+						<option value="top">Show top</option>
+						<option value="center">Show center</option>
+						<option value="bottom">Show bottom</option>
+					</select>
 				</div>
-			</div>
-			<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
+			{/if}
+		</div>
+
+		{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
+		<div id="foldername" class="container has-text-centered">
+			<h1 class="title">
+				<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
+				></EditableFolderText>
+			</h1>
+		</div>
+		<div class="is-flex is-justify-content-center py-2">
+			{#if folder.filetype.split('/')[1]}
+				<div
+					class="filetype-note"
+					style="background-color: {fileTypeColor.fill}; border: 0.01em solid {fileTypeColor.outline};"
+				>
+					<p class="truncate subtitle is-6 m-0" style="color: {fileTypeColor.outline}">
+						{folder.filetype.split('/')[1]}
+					</p>
+				</div>
+			{/if}
+		</div>
+
+		<div id="description" class="is-flex is-justify-content-center container has-text-centered">
+			<p>
+				<EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}
+				></EditableFolderText>
+			</p>
 		</div>
 	</div>
 
@@ -230,11 +241,7 @@
 
 <style>
 	figure {
-		width: 80%;
-	}
-
-	input:hover {
-		cursor: pointer;
+		width: 40%;
 	}
 
 	#description,
@@ -242,7 +249,7 @@
 		text-wrap: wrap;
 		overflow-wrap: anywhere;
 		white-space: wrap;
-		margin: 0;
+		width: 50%;
 	}
 
 	.img-container {

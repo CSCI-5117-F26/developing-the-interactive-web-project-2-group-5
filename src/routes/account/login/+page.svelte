@@ -50,6 +50,10 @@
 	<AccountWarning><button class="delete" onclick={clearMsg}></button>{errorMsg}</AccountWarning>
 {/if}
 
+<a class="is-flex is-align-items-center pb-6" aria-label="back-to-splash" href="/">
+	<i class="fa-solid fa-chevron-left"></i> Back
+</a>
+
 <h1 class="is-size-3 has-text-centered has-text-weight-bold" style="display:block">
 	Welcome back!
 </h1>

@@ -8,7 +8,9 @@
 </script>
 
 <div class="columns">
-	<div class="column is-flex is-justify-content-center is-align-items-center container p-4">
+	<div
+		class="column main-column is-flex is-justify-content-center is-align-items-center container p-4"
+	>
 		<div>
 			<form method="POST" use:enhance class="px-6">{@render children()}</form>
 		</div>
@@ -36,7 +38,15 @@
 
 	@media screen and (max-width: 600px) {
 		form {
+			background-color: transparent;
 			padding: 1em !important;
+		}
+
+		.main-column {
+			background-image: url(var(--splashImg));
+			background-size: cover;
+			background-repeat: no-repeat;
+			background-position: top left;
 		}
 	}
 </style>

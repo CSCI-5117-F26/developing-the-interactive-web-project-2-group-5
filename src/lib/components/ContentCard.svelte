@@ -4,6 +4,7 @@
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import pdfIcon from '#lib/assets/pdf_icon.png';
 	import { categoryIcons } from '#lib/categoryIcons.js';
+	import { typeColor } from '#lib/typeColors.js';
 
 	let { item, options } = $props();
 	let type = $derived(item.filetype ?? '');
@@ -16,11 +17,6 @@
 		item.filetype === 'folder' ? (categoryIcons[item.filename] ?? 'fa-folder') : null
 	);
 
-	let typeColor = {
-		character: { fill: 'var(--blue-light)', outline: 'var(--blue-outline)' },
-		item: { fill: 'var(--green-light)', outline: 'var(--green-outline)' },
-		location: { fill: 'var(--yellow-light)', outline: 'var(--yellow-outline)' }
-	};
 
 	let fileTypeColor = $derived(
 		typeColor[item.filetype.split('/')[1]] ?? {
@@ -70,7 +66,12 @@
 							style="object-fit: cover; width: 100%; height: 100%;"
 						></video>
 					{:else if type === 'application/pdf'}
-						<img src={pdfIcon} alt="PDF" style="object-fit: contain;" />
+						<div
+							class="is-flex is-align-items-center is-justify-content-center has-background-light"
+							style="position: absolute; inset: 0; border-radius: var(--bulma-card-radius) var(--bulma-card-radius) 0 0;"
+						>
+							<i class="fa-solid fa-file-pdf fa-4x has-text-grey"></i>
+						</div>
 					{:else if categoryIcon}
 						<!-- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset -->
 						<!-- https://bulma.io/documentation/components/card/ -->
@@ -92,9 +93,7 @@
 						<div
 							class="is-flex is-align-items-center is-justify-content-center has-background-light"
 							style="position: absolute; inset: 0; border-radius: var(--bulma-card-radius) var(--bulma-card-radius) 0 0;"
-						>
-							<i class="fas fa-border-none fa-4x has-text-grey"></i>
-						</div>
+						></div>
 					{/if}
 				</figure>
 			</div>
@@ -136,11 +135,5 @@
 <style>
 	.image > img {
 		border-radius: 0;
-	}
-
-	.filetype-note {
-		padding: 0.1em 0.5em;
-		width: fit-content;
-		border-radius: 1em;
 	}
 </style>

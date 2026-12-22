@@ -25,9 +25,9 @@
     --red-light: #ffdadf;
     --red-outline: #ad646e;
 
-    --aqua: #d6fcff;
+    --aqua: #e0fffe;
     --aqua-light: #e2f7f9;
-    --aqua-outline: #6284ac;
+    --aqua-outline: #6288ac;
 
     --purple: #D5C1EA;
     --purple-light: #ebe2f4;
@@ -181,3 +181,9 @@ h1,
         display: block;
     }
 }
+
+.filetype-note {
+		padding: 0.1em 0.5em;
+		width: fit-content;
+		border-radius: 1em;
+	}

@@ -1,6 +1,7 @@
 <script>
 	// @ts-nocheck
 	import '#lib/style.css';
+	import favicon from '#lib/assets/real_chungus.png'
 	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
@@ -53,7 +54,9 @@
 		rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
 	/>
+	<link rel="icon" href={favicon} />
 </svelte:head>
+
 {#if showCreateFolderModal}
 	{#await data.folder_locations then folders}
 		<CreateFolderModal {folders}></CreateFolderModal>
@@ -89,7 +92,11 @@
 					<div class="dropdown is-right mr-3" style="z-index: 105" class:is-active={open}>
 						<div class="dropdown-menu" role="menu">
 							<div class="dropdown-content">
-								<button class="dropdown-item has-text-danger has-text-weight-medium" type="button" onclick={logout}>
+								<button
+									class="dropdown-item has-text-danger has-text-weight-medium"
+									type="button"
+									onclick={logout}
+								>
 									<i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>Logout
 								</button>
 							</div>
