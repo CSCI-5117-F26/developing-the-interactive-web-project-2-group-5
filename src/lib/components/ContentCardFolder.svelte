@@ -276,7 +276,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						{displayTitle}
 					</a>
 				{:else}
-					<a href="/folder/{content._id.$oid}" class="has-text-weight-bold has-text-black">
+					<a href="/folder/{content._id.$oid}" style="white-space: nowrap; width: 100%" class="has-text-weight-bold has-text-black">
 						{displayTitle}
 					</a>
 				{/if}
@@ -303,7 +303,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 				{/if}
 
 				{#if isRelationship}
-					<a {href} class="ml-1">{displayTitle}</a>
+					<a {href} class="ml-1 has-text-weight-bold has-text-black" style="white-space: nowrap; width: 100%" >{displayTitle}</a>
 				{:else if isRichText && parentId}
 					<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
 					<a

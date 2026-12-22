@@ -124,25 +124,3 @@ Modal that moves the given object (folder, img, whatever)
     </footer>
   </div>
 </div>
-
-<style>
-  .modal{
-    z-index: 101;
-  }
-
-@media screen and (max-width: 768px) {
-  .modal.not-modal-on-mobile .modal-card {
-    width: 100%;
-    height: 100%;
-    max-height: 100%;
-    margin: 0;
-    border-radius: 0;
-  }
-
-  .modal.not-modal-on-mobile .modal-card-head,
-  .modal.not-modal-on-mobile .modal-card-foot {
-    border-radius: 0;
-    display: block;
-  }
-}
-</style>
