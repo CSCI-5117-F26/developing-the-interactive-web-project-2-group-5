@@ -15,9 +15,26 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
+	let isRelationship = $derived(content.filetype === 'relationship');
+	let displayTitle = $derived(getTitle());
+	let href = $derived((isCategoryFolder && parentId) ? `/folder/${parentId}#category-${content._id.$oid}`
+			: isRelationship ? `/folder/${content.other_subject_id}`
+			: content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
+	);
 	let categoryIcon = $derived(
 		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
 	);
+
+	function getTitle(){
+		let title = content.filename;
+		if (isRelationship){
+			title = content.subject_name + ' & ' + content.other_subject_name;
+		}
+		else if (content.filename === 'customs'){
+			title = 'folders';
+		}
+		return title;
+	}
 
 	function getContentsPath(folder = content) {
 		if (folder.filetype == 'folder/world') return `/worlds/${folder._id['$oid']}/`;
@@ -90,14 +107,14 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					href="/folder/{parentId}#category-{content._id.$oid}"
 					class="folder-title has-text-weight-medium is-size-7" style="white-space: nowrap; text-overflow: unset; overflow:unset; width: 100%"
 				>
-					{content.filename}
+					{displayTitle}
 				</a>
 			{:else}
-				<span class="folder-title has-text-weight-medium is-size-7" style="white-space: nowrap; text-overflow: unset; overflow:unset; width: 100%">{content.filename}</span>
+				<span class="folder-title has-text-weight-medium is-size-7">{displayTitle}</span>
 			{/if}
 		{:else}
-			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-medium is-size-7" style="white-space: nowrap; text-overflow: unset; overflow:unset; width: 100%">
-				{content.filename}
+			<a href="/folder/{content._id.$oid}" class="folder-title has-text-weight-medium is-size-7">
+				{displayTitle}
 			</a>
 		{/if}
 	</div>
@@ -110,20 +127,30 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	{/if}
 {:else}
 	<div class="folder-header is-flex is-align-items-center my-1">
-		<span class="icon is-small" style="height: 24px; width: 24px;">
-			<i class="fa-regular fa-file-alt"></i>
-		</span>
+		{#if isRelationship}
+			<span class="icon is-small" style="height: 24px; width: 24px;">
+				<i class="fa-regular fa-note-sticky"></i>
+			</span>
+		{:else}
+			<span class="icon is-small" style="height: 24px; width: 24px;">
+				<i class="fa-regular fa-file-alt"></i>
+			</span>
+		{/if}
 
-		{#if isRichText && parentId}
+		{#if isRelationship}
+			<a {href} class="folder-title is-size-7"> {displayTitle}</a>
+		{:else if isRichText && parentId}
 			<a
 				data-sveltekit-preload-data
 				href="/folder/{parentId}#content-{content._id.$oid}"
 				class="folder-title is-size-7"
 			>
-				{content.filename}
+				{displayTitle}
 			</a>
+		{:else if content.storage_key}
+			<a {href} class="folder-title is-size-7"> {displayTitle} </a>
 		{:else}
-			<span class="folder-title is-size-7">{content.filename}</span>
+			<span class="folder-title is-size-7">{displayTitle}</span>
 		{/if}
 	</div>
 {/if}
