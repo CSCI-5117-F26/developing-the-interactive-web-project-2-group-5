@@ -6,7 +6,7 @@
 	let starred = $derived(data.starred);
 </script>
 
-<div class="section">
+<div class="section section pt-2 py-6 px-6">
     <h1 class="title">Starred</h1>
 	<ContentGrid contents={starred} />
 </div>

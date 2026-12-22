@@ -3,11 +3,11 @@
     --secondary-color: #e6e6e6;
     --background-color: #ffffff;
     --background-color2: #fafafa;
-    --background-color3: #cfcfcf;
+    --background-color3: #c5c7ce;
     --hover-color: #eceeef;
     --text-color: #171717;
-    --text-color2: #6f6f78;
-    --text-color3: #888787;
+    --text-color2: #42424e;
+    --text-color3: #91919e;
 
     --yellow: #FFE59A;
     --yellow-light: #fff2ca;
@@ -32,6 +32,8 @@
     --purple: #D5C1EA;
     --purple-light: #ebe2f4;
     --purple-outline: #71509a;
+
+    --bulma-body-color:var(--text-color2) !important;
 }
 
 * {
@@ -128,7 +130,7 @@ h1,
     background-color: var(--background-color3) !important;
 }
 
-.input, .textarea {
+.input, .textarea, .select {
     box-shadow: none;
 }
 

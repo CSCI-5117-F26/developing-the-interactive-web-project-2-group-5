@@ -31,7 +31,7 @@
 	// use bind on the components to check for their existence as a trigger to goto
 	let milliseconds = $state(300);
 	$effect(() => {
-		if (page.url.hash){
+		if (page.url.hash) {
 			window.scrollTo(0, 0);
 			setTimeout(() => {
 				goto(page.url.href);
@@ -43,36 +43,34 @@
 		subfolders = subfolders.filter((folder) => folder._id != item._id);
 	}
 
-    async function toggleStarred(){
-        const response = await fetch(`/api/update_folder`, {
-                method: "PATCH",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({id: folder._id.$oid, data: {starred: !folder.starred}})
-            })
+	async function toggleStarred() {
+		const response = await fetch(`/api/update_folder`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ id: folder._id.$oid, data: { starred: !folder.starred } })
+		});
 
-        if (!response.ok){
-            error(500, "Failed to star/unstar item")
-        }
-        else{
-            await refreshAll(); 
-        }
-    }
+		if (!response.ok) {
+			error(500, 'Failed to star/unstar item');
+		} else {
+			await refreshAll();
+		}
+	}
 
-    async function changePosition(e){
-        const position = e.currentTarget.value;
-        const response = await fetch(`/api/update_folder`, {
-                method: "PATCH",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({id: folder._id.$oid, data: {preview_position: position}})
-            })
+	async function changePosition(e) {
+		const position = e.currentTarget.value;
+		const response = await fetch(`/api/update_folder`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ id: folder._id.$oid, data: { preview_position: position } })
+		});
 
-        if (!response.ok){
-            error(500, "Could not save position")
-        }
-        else{
-            await refreshAll(); 
-        }
-    }
+		if (!response.ok) {
+			error(500, 'Could not save position');
+		} else {
+			await refreshAll();
+		}
+	}
 
 	let previewError = $state('');
 
@@ -94,72 +92,105 @@
 {/key}
 
 <!-- <BackButton></BackButton> -->
-<div class="section pt-0 pb-6 px-6">
-	<div class="column is-full">
-		<div class="level is-mobile">
-			<div class="level-left"></div>
-			<div class="level-right">
-				<div class="level-item">
-					<EllipsisMenu
-						options={[
-							{
-								label: folder.starred === true ? 'Remove from starred' : 'Add to starred',
-								action: () => {
-									toggleStarred();
-								}
-							},
-							{
-								label: 'Move',
-								href: '?modal=move-folder',
-								disabled: ['folder', 'folder/world'].includes(folder.filetype)
-							},
-							{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
-						]}
-					/>
+<div class="section pt-2 py-6 px-6">
+	<div class="columns m-0 p-0">
+		<div class="column p-0">
+			<div class="img-container m-0">
+				<div class="pb-4">
+					<figure class="image is-square">
+						{#if folder.preview_img}
+							<img
+								src={`${R2_PUBLIC_URL}/${folder.preview_img}`}
+								alt={folder.filename}
+								style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
+							/>
+						{:else}
+							<div
+								class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center has-background-light p-4"
+								style="position: absolute; inset: 0; border-radius: 0.5em; border: 0.01em solid var(--secondary-color); color: var(--text-color3)"
+							>
+								<input
+									style="width: 100%; height: 100%;"
+									type="file"
+									accept="image/*"
+									onchange={changePreview}
+									hidden
+								/>
+								<i class="fas fa-plus fa-4x has-text-grey p-4 is-size-3"></i> Add Image
+							</div>
+						{/if}
+					</figure>
+				</div>
+				<!-- the "image crop" (centered image is default) -->
+				<!-- https://bulma.io/documentation/form/select/ -->
+
+				<div class="pb-5">
+					<label class="button is-small">
+						Change image
+						<input type="file" accept="image/*" onchange={changePreview} hidden />
+					</label>
+					{#if folder.preview_img}
+						<div class="select is-small">
+							<select
+								style="border-radius:0.325em; border: 0.01em solid var(--secondary-color)"
+								value={folder.preview_position ?? 'center'}
+								onchange={changePosition}
+							>
+								<option value="top">Show top</option>
+								<option value="center">Show center</option>
+								<option value="bottom">Show bottom</option>
+							</select>
+						</div>
+					{/if}
+				</div>
+
+				{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
+				<div id="foldername" class="container has-text-align-left">
+					<h1 class="title">
+						<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
+						></EditableFolderText>
+					</h1>
+				</div>
+
+				<div id="description" class="container has-text-align-left">
+					<p>
+						<EditableFolderText
+							folderId={folder._id.$oid}
+							type="description"
+							text={folder.description}
+						></EditableFolderText>
+					</p>
 				</div>
 			</div>
 		</div>
-	</div>
-	<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
-
-<div class="container" style:width="25%">
-	<figure class="image is-square">
-		<img
-			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : placeholderImg}
-			alt={folder.filename}
-			style="object-fit: cover; object-position: {folder.preview_position ?? 'center'};"
-		/>
-	</figure>
-	<label class="button is-small mt-2">
-		Change image
-		<input type="file" accept="image/*" onchange={changePreview} hidden />
-	</label>
-    <!-- the "image crop" (centered image is default) -->
-    <!-- https://bulma.io/documentation/form/select/ -->
-    {#if folder.preview_img}
-		<div class="select is-small mt-2">
-			<select value={folder.preview_position ?? 'center'} onchange={changePosition}>
-				<option value="top">Show top</option>
-				<option value="center">Show center</option>
-				<option value="bottom">Show bottom</option>
-			</select>
+		<div class="column p-0">
+			<div class="column is-full p-0">
+				<div class="level is-mobile">
+					<div class="level-left"></div>
+					<div class="level-right">
+						<div class="level-item">
+							<EllipsisMenu
+								options={[
+									{
+										label: folder.starred === true ? 'Remove from starred' : 'Add to starred',
+										action: () => {
+											toggleStarred();
+										}
+									},
+									{
+										label: 'Move',
+										href: '?modal=move-folder',
+										disabled: ['folder', 'folder/world'].includes(folder.filetype)
+									},
+									{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+								]}
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+			<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 		</div>
-	{/if}
-	{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
-</div>
-
-	<div id="foldername" class="container has-text-centered">
-		<h1 class="title">
-			<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
-			></EditableFolderText>
-		</h1>
-	</div>
-
-	<div id="description" class="container has-text-centered">
-		<p>
-			<EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}
-			></EditableFolderText>
-		</p>
 	</div>
 
 	{#each subfolders as subfolder}
@@ -196,3 +227,40 @@
 		<CreateTextContentModal parentId={folder._id.$oid}></CreateTextContentModal>
 	{/if}
 </div>
+
+<style>
+	figure {
+		width: 80%;
+	}
+
+	input:hover {
+		cursor: pointer;
+	}
+
+	#description,
+	#foldername {
+		text-wrap: wrap;
+		overflow-wrap: anywhere;
+		white-space: wrap;
+		margin: 0;
+	}
+
+	.img-container {
+		overflow: hidden;
+	}
+
+	@media screen and (max-width: 768px) {
+		figure {
+			width: 100% !important;
+		}
+
+		.img-container {
+			padding: 0em 0em 2em 0em !important;
+		}
+
+		#description,
+		#foldername {
+			width: 100%;
+		}
+	}
+</style>

@@ -8,26 +8,26 @@ For the title and description in a folder view, text with edit button that bring
 
 	let isEditing = $state(false);
 
-    async function update_text() {
-        const response = await fetch(`/api/update_folder`, {
-            method: "PATCH",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({id: folderId, data: {[type]: text}})
-        })
+	async function update_text() {
+		const response = await fetch(`/api/update_folder`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ id: folderId, data: { [type]: text } })
+		});
 
-        if (!response.ok){
-            error(500, "Failed to update text")
-        }
+		if (!response.ok) {
+			error(500, 'Failed to update text');
+		}
 
 		isEditing = false;
 	}
 </script>
 
 {#if isEditing}
-	{#if type === "filename"}
-	<input style:font="inherit" maxlength="40" bind:value={text} />
+	{#if type === 'filename'}
+		<input style:font="inherit" maxlength="40" bind:value={text} />
 	{:else}
-	<textarea style:font="inherit" maxlength="200" bind:value={text} class="textarea"></textarea>
+		<textarea style:font="inherit" maxlength="200" bind:value={text} class="textarea"></textarea>
 	{/if}
 	<button onclick={update_text} class="button">Save</button>
 	<button
@@ -39,13 +39,21 @@ For the title and description in a folder view, text with edit button that bring
 		Cancel
 	</button>
 {:else}
-	<span>{text}</span><button
-		onclick={() => {
-			isEditing = true;
-		}}
-		class="button is-ghost"
-		aria-label="edit"
-	>
-		<span class="icon"><i class="fas fa-solid fa-pencil"></i></span>
-	</button>
+	<div class="is-flex is-align-items-center"> 
+		<span>{text}</span><button
+			onclick={() => {
+				isEditing = true;
+			}}
+			class="button is-ghost px-2 py-0"
+			aria-label="edit"
+		>
+			<span class="icon"><i class="fas fa-solid fa-pencil"></i></span>
+		</button>
+	</div>
 {/if}
+
+<style>
+	.is-ghost {
+		color: var(--text-color3);
+	}
+</style>

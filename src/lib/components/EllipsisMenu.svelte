@@ -15,7 +15,7 @@ Generic ... menu with any set of options, which can either take in input with an
 
 <div class="dropdown is-right" class:is-active={open}>
     <div class="dropdown-menu {isCard}" role="menu">
-        <div id="popover" popover class="dropdown-content">
+        <div class="dropdown-content">
             {#each options as option}
             {#if option.disabled}
             <button class="dropdown-item has-text-grey-light" type="button" disabled>
@@ -50,7 +50,7 @@ Generic ... menu with any set of options, which can either take in input with an
 
     /* Jank solution for now */
     .is-card {
-        position: fixed;
+        position: relative;
     }
 
     /* .popover {

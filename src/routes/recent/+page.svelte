@@ -62,7 +62,7 @@
 	}
 </script>
 
-<div class="section">
+<div class="section pt-2 py-6 px-6">
 	<h1 class="title">Recent</h1>
 	<ContentGrid contents={recent} />
 	<div class="page-buttons is-flex is-justify-content-center">
