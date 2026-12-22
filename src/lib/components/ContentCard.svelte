@@ -20,6 +20,8 @@
 		character: { fill: 'var(--blue-light)', outline: 'var(--blue-outline)' },
 		item: { fill: 'var(--green-light)', outline: 'var(--green-outline)' },
 		location: { fill: 'var(--yellow-light)', outline: 'var(--yellow-outline)' },
+		stories: { fill: 'var(--red-light)', outline: 'var(--red-outline)' },
+		world: { fill: 'var(--aqua-light)', outline: 'var(--aqua-outline)' }
 	};
 
 	let fileTypeColor = $derived(typeColor[item.filetype.split('/')[1]] ?? {fill: 'var(--purple-light)', outline: 'var(--purple-outline)'});
@@ -85,7 +87,12 @@
 							style="object-fit: cover"
 						/>
 					{:else}
-						<img src={placeholderImg} alt="no preview lol" style="object-fit: cover;" />
+						<div
+							class="is-flex is-align-items-center is-justify-content-center has-background-light"
+							style="position: absolute; inset: 0; border-radius: var(--bulma-card-radius) var(--bulma-card-radius) 0 0;"
+						>
+							<i class="fas fa-border-none fa-4x has-text-grey"></i>
+						</div>
 					{/if}
 				</figure>
 			</div>
