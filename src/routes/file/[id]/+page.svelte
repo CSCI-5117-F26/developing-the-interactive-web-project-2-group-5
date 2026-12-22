@@ -33,9 +33,13 @@
 
 	<!-- TODO: image is editable here? -->
 	<div class="container" style="max-width:900px;">
-		<h1 class="title">{file.filename}</h1>
+		<h1 class="title">
+            <EditableFolderText folderId={file._id.$oid} type="filename" text={file.filename} />
+        </h1>
 		{#if file.description}
-			<p class="subtitle">{file.description}</p>
+			<p class="subtitle">
+                <EditableFolderText folderId={file._id.$oid} type="description" text={file.description}/>
+            </p>
 		{/if}
 
 		<!-- just gonna use the image/video/audio elems instead of shoving all of them in an iframe -->
