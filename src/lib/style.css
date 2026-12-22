@@ -137,6 +137,7 @@ h1,
 
 .ProseMirror,
 .ProseMirror-focused {
+    padding-top: 1em;
     border: none;
     outline: none;
 }

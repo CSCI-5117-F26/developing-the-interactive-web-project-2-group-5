@@ -64,7 +64,7 @@ desktop nav bar-->
 		}
 
 		.content {
-			width: 18%;
+			width: 20%;
 			display: flex;
 			flex-direction: column;
 			max-height: 100dvh;
@@ -84,6 +84,8 @@ desktop nav bar-->
 		}
 		
 	}
+
+	
 	@media screen and (max-width: 768px) {
 		aside {
 			padding: 0em !important;

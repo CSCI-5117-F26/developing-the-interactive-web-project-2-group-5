@@ -60,7 +60,7 @@ used this as reference: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/
 
 <div class="carousel columns is-mobile m-0">
 	{#each subfolders as folder}
-	<div class="carousel-item column is-half-mobile is-one-quarter-tablet mr-3 p-0">
+	<div class="carousel-item column is-full-mobile is-one-quarter-tablet mr-3 p-0">
 		{#if filename == "relationships" && filetype == "folder"}
 		<RelationshipCard item={folder}></RelationshipCard>
 		{:else}
