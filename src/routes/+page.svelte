@@ -1,9 +1,7 @@
 <script>
-	import ContentGrid from '#lib/components/ContentGrid.svelte';
-	import heroImg from '#lib/assets/HeroExtended.webp';
-	import heroImg2 from '#lib/assets/AnupHero.webp';
 
-	let { data } = $props();
+	import heroImg from '#lib/assets/HeroExtended.webp';
+
 </script>
 
 <nav class="navbar is-flex p-6" aria-label="main navigation">

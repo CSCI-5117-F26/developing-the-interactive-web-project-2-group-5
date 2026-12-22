@@ -1,7 +1,6 @@
 <script>
 	import { authClient } from '#lib/auth.client.js';
 	import { goto } from '$app/navigation';
-	import LoginImg from '#lib/assets/SignupSplash.webp'
 	import Input from '#lib/components/Input.svelte';
 	import AccountWarning from '#lib/components/AccountWarning.svelte';
 
@@ -63,6 +62,10 @@
 {#if invalid}
 	<AccountWarning><button class="delete" onclick={clearMsg}></button>{errorMsg}</AccountWarning>
 {/if}
+
+<a class="is-flex is-align-items-center pb-6" aria-label="back-to-splash" href="/">
+	<i class="fa-solid fa-chevron-left"></i> Back
+</a>
 
 <h1 class="is-size-3 has-text-centered has-text-weight-bold" style="display:block">
 	Greetings, traveler!

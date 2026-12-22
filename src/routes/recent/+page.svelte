@@ -62,20 +62,20 @@
 	}
 </script>
 
-<div class="section">
+<div class="section pt-2 py-6 px-6">
 	<h1 class="title">Recent</h1>
 	<ContentGrid contents={recent} />
 	<div class="page-buttons is-flex is-justify-content-center">
 		{#if prevEnabled}
-			<div><button class="button" onclick={getPrevious}>Previous</button></div>
+			<div><button class="button" onclick={getPrevious}><i class="fa-solid fa-chevron-left"></i>Previous</button></div>
 		{:else}
-			<div><button class="button" onclick={getPrevious} disabled>Previous</button></div>
+			<div><button class="button" onclick={getPrevious} disabled><i class="fa-solid fa-chevron-left"></i>Previous</button></div>
 		{/if}
 
 		{#if nextEnabled}
-			<div><button class="button" onclick={getNext}>Next</button></div>
+			<div><button class="button" onclick={getNext}>Next<i class="fa-solid fa-chevron-right"></i></button></div>
 		{:else}
-			<div><button class="button" onclick={getNext} disabled>Next</button></div>
+			<div><button class="button" onclick={getNext} disabled>Next<i class="fa-solid fa-chevron-right"></i></button></div>
 		{/if}
 	</div>
 </div>

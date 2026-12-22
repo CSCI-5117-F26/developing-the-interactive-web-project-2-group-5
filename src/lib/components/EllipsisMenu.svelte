@@ -41,9 +41,5 @@ Generic ... menu with any set of options, which can either take in input with an
 </div>
 
 <style>
-    .button {
-        border: none;
-        box-shadow: none;
-    }
-    
+
 </style>

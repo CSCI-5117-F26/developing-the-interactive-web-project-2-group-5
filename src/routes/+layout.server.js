@@ -25,6 +25,7 @@ export async function load({ request, url, params }) {
 			source_path_items = await getReadablePathItems(userId, folder.filepath);
 		}
 
+
 		return { folder_locations: folder_locations, source_path_items, worlds };
 	}
 

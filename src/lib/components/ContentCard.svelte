@@ -1,15 +1,13 @@
 <script>
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
+	import DeleteButton from '#lib/components/DeleteButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
 	import pdfIcon from '#lib/assets/pdf_icon.png';
 	import { categoryIcons } from '#lib/categoryIcons.js';
+	import { typeColor } from '#lib/typeColors.js';
 
-	import { refreshAll } from '$app/navigation';
-	import { error } from '@sveltejs/kit';
-	import DeleteButton from './DeleteButton.svelte';
-
-	let { item } = $props();
+	let { item, options} = $props();
 	let type = $derived(item.filetype ?? '');
 
 	let href = $derived(item.storage_key ? `/file/${item._id.$oid}` : `/folder/${item._id.$oid}`);
@@ -20,25 +18,25 @@
 		item.filetype === 'folder' ? (categoryIcons[item.filename] ?? 'fa-folder') : null
 	);
 
-	let typeColor = {
-		character: { fill: 'var(--blue-light)', outline: 'var(--blue-outline)' },
-		item: { fill: 'var(--green-light)', outline: 'var(--green-outline)' },
-		location: { fill: 'var(--yellow-light)', outline: 'var(--yellow-outline)' },
-	};
 
-	let fileTypeColor = $derived(typeColor[item.filetype.split('/')[1]] ?? {fill: 'var(--purple-light)', outline: 'var(--purple-outline)'});
-	
+	let fileTypeColor = $derived(
+		typeColor[item.filetype.split('/')[1]] ?? {
+			fill: 'var(--purple-light)',
+			outline: 'var(--purple-outline)'
+		}
+	);
+
 	let deleteModalActive = $state('');
 
-	let options = $derived([
-		{
-			label: item.starred === true ? 'Remove from starred' : 'Add to starred',
-			action: () => {
-				toggleStarred();
-			}
-		},
-		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
-	])
+	// let options = $derived([
+	// 	{
+	// 		label: item.starred === true ? 'Remove from starred' : 'Add to starred',
+	// 		action: () => {
+	// 			toggleStarred();
+	// 		}
+	// 	},
+	// 	{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+	// ])
 
 	async function toggleStarred(){
         const response = await fetch(`/api/update_folder`, {
@@ -54,6 +52,7 @@
             await refreshAll(); 
         }
     }
+
 
 	// imgs show themselves, folders/worlds show their preview imgs
 	let imageKey = $derived(
@@ -96,7 +95,12 @@
 							style="object-fit: cover; width: 100%; height: 100%;"
 						></video>
 					{:else if type === 'application/pdf'}
-						<img src={pdfIcon} alt="PDF" style="object-fit: contain;" />
+						<div
+							class="is-flex is-align-items-center is-justify-content-center has-background-light"
+							style="position: absolute; inset: 0; border-radius: var(--bulma-card-radius) var(--bulma-card-radius) 0 0;"
+						>
+							<i class="fa-solid fa-file-pdf fa-4x has-text-grey"></i>
+						</div>
 					{:else if categoryIcon}
 						<!-- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset -->
 						<!-- https://bulma.io/documentation/components/card/ -->
@@ -115,7 +119,10 @@
 							style="object-fit: cover"
 						/>
 					{:else}
-						<img src={placeholderImg} alt="no preview lol" style="object-fit: cover;" />
+						<div
+							class="is-flex is-align-items-center is-justify-content-center has-background-light"
+							style="position: absolute; inset: 0; border-radius: var(--bulma-card-radius) var(--bulma-card-radius) 0 0;"
+						></div>
 					{/if}
 				</figure>
 			</div>
@@ -140,7 +147,10 @@
 
 			<a {href}>
 				{#if item.filetype.split('/')[1]}
-					<div class="filetype-note" style="background-color: {fileTypeColor.fill}; border: 0.01em solid {fileTypeColor.outline}">
+					<div
+						class="filetype-note"
+						style="background-color: {fileTypeColor.fill}; border: 0.01em solid {fileTypeColor.outline}"
+					>
 						<p class="truncate subtitle is-6 m-0" style="color: {fileTypeColor.outline}">
 							{item.filetype.split('/')[1]}
 						</p>
@@ -155,17 +165,5 @@
 <style>
 	.image > img {
 		border-radius: 0;
-	}
-
-	.filetype-note {
-		padding: 0.1em 0.5em;
-		width: fit-content;
-		border-radius: 1em;
-		/* background-color: var(--yellow-light); */
-/* 
-		border: 0.01em solid var(--yellow-outline); */
-	}
-	.filetype-note > p {
-		/* color: var(--yellow-outline); */
 	}
 </style>

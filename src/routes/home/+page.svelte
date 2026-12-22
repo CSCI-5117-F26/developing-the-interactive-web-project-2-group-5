@@ -17,7 +17,7 @@
 <!-- I am not including navbar, desktop directory, search bar, and create new item btn; 
  I assume these are in layout.svelte and will exist across all pages -->
 
-<div class="section px-6">
+<div class="section pt-2 py-6 px-6">
 	<Section></Section>
 	<h1 class="title">Your Worlds</h1>
 	{#each worlds as world (world._id['$oid'])}

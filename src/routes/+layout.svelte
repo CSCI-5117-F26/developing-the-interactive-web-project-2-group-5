@@ -1,6 +1,7 @@
 <script>
 	// @ts-nocheck
 	import '#lib/style.css';
+	import favicon from '#lib/assets/real_chungus.png'
 	import NavBar from '#lib/components/NavBar.svelte';
 	import AddButton from '#lib/components/AddButton.svelte';
 	import placeholderImg from '#lib/assets/placeholder.png';
@@ -13,6 +14,10 @@
 
 	import FileUpload from '#lib/components/FileUpload.svelte';
 	import { authClient } from '#lib/auth.client.js';
+	import { signInEmail, signUpEmail } from 'better-auth/api';
+	import { goto } from '$app/navigation';
+	import { error, invalid } from '@sveltejs/kit';
+
 	const session = $derived(authClient.useSession());
 
 	/** @type {{children: import('svelte').Snippet}} */
@@ -23,6 +28,24 @@
 	let showMoveFolderModal = $derived(page.url.searchParams.get('modal') === 'move-folder');
 	let showCamera = $derived(page.url.searchParams.get('modal') === 'camera');
 	let worlds = $derived(data.worlds);
+
+	let open = $state(false);
+	function toggleMenu() {
+		open = !open;
+	}
+
+	async function logout() {
+		const res = await authClient.signOut({
+			fetchOptions: {
+				onSuccess: () => {
+					goto('/account/login');
+				},
+				onError: () => {
+					console.log('ERROR: Failed to log out.');
+				}
+			}
+		});
+	}
 </script>
 
 <svelte:head>
@@ -31,7 +54,9 @@
 		rel="stylesheet"
 		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
 	/>
+	<link rel="icon" href={favicon} />
 </svelte:head>
+
 {#if showCreateFolderModal}
 	{#await data.folder_locations then folders}
 		<CreateFolderModal {folders}></CreateFolderModal>
@@ -64,9 +89,31 @@
 			{#if $session.data}
 				<div class="search-head is-flex is-justify-context-center is-align-items-center">
 					<Search></Search>
-					<a class="mr-3 is-hidden-mobile" href="/settings">
-						<img class="image is-32x32" style="object-fit: cover;" src={placeholderImg} alt="pfp" />
-					</a>
+					<div class="dropdown is-right mr-3" style="z-index: 105" class:is-active={open}>
+						<div class="dropdown-menu" role="menu">
+							<div class="dropdown-content">
+								<button
+									class="dropdown-item has-text-danger has-text-weight-medium"
+									type="button"
+									onclick={logout}
+								>
+									<i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>Logout
+								</button>
+							</div>
+						</div>
+						<div class="dropdown-trigger">
+							<button
+								aria-label="dropdown"
+								class=" account-img is-hidden-mobile"
+								onclick={toggleMenu}
+							>
+								<i
+									class="fa-solid fa-circle-user"
+									style="width: 100%; height: 100%; color: var(--background-color3);"
+								></i>
+							</button>
+						</div>
+					</div>
 				</div>
 			{/if}
 
@@ -96,12 +143,6 @@
 		min-height: 0;
 	}
 
-	.content-container {
-		padding: 0;
-		margin: 0;
-		height: 100vh;
-	}
-
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
@@ -115,9 +156,11 @@
 		background-color: var(--background-color2);
 	}
 
-	img {
+	.account-img {
 		border-radius: 50%;
-		background-color: var(--primary-color);
+		width: 32px;
+		height: 32px;
+		background-color: var(--background-color);
 	}
 
 	.search-head {
