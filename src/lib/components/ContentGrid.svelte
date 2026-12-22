@@ -13,10 +13,10 @@ The equal spaced grid of content populating unfiled content, recents, and starre
 <div class="fixed-grid has-2-cols-mobile has-4-cols-tablet">
 	<div class="grid">
 		{#each contents as item (item._id.$oid)}
-			<!-- Don't display category folders and relationship card in homepage -->
+			<!-- Don't display category folders, relationship card, and richtext in homepage -->
 			{#if item.filetype === 'relationship' && !isHomePg}
 				<RelationshipCard {item}></RelationshipCard>
-			{:else if (item.filetype !== 'folder' && item.filetype !== 'relationship') || !isHomePg}
+			{:else if (item.filetype !== 'folder' && item.filetype !== 'relationship' && item.filetype !== 'text/richtext' ) || !isHomePg}
 				<ContentCard {item} />
 			{/if}
 		{:else}

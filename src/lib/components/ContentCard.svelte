@@ -112,7 +112,8 @@
 						</a>
 					</div>
 				</div>
-				<div><EllipsisMenu {options} isDropup="is-up"></EllipsisMenu></div>
+				<div class="is-hidden-mobile"><EllipsisMenu {options} isDropup="is-up"></EllipsisMenu></div>
+				<DeleteButton folder={item} bind:active={deleteModalActive} showTrigger={false} redirect={false}></DeleteButton>
 			</div>
 
 			<a {href}>
