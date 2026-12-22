@@ -120,7 +120,7 @@
 	</div>
 	<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 
-<div class="container" style:width="25%">
+<div class="container has-text-centered" style:width="25%">
 	<figure class="image is-square">
 		<img
 			src={folder.preview_img ? `${R2_PUBLIC_URL}/${folder.preview_img}` : placeholderImg}
