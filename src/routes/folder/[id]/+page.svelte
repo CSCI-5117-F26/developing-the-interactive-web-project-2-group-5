@@ -31,12 +31,10 @@
 	// use bind on the components to check for their existence as a trigger to goto
 	let milliseconds = $state(300);
 	$effect(() => {
-		if (page.url.hash){
-			window.scrollTo(0, 0);
-			setTimeout(() => {
-				goto(page.url.href);
-			}, milliseconds);
-		}
+		window.scrollTo(0, 0);
+		setTimeout(() => {
+			goto(page.url.href);
+		}, milliseconds);
 	});
 
 	function onDelete(item) {

@@ -20,7 +20,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isFolder = $derived(content.filetype.startsWith('folder'));
 	let isRichText = $derived(content.filetype === 'text/richtext');
 	let isCategoryFolder = $derived(content.filetype === 'folder');
+	let isRelationship = $derived(content.filetype === 'relationship');
+	let displayTitle = $derived(getTitle());
 	let href = $derived((isCategoryFolder && parentId) ? `/folder/${parentId}#category-${content._id.$oid}`
+			: isRelationship ? `/folder/${content.other_subject_id}`
 			: content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
 	);
 	let categoryIcon = $derived(
@@ -58,6 +61,17 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
             await refreshAll(); 
         }
     }
+
+	function getTitle(){
+		let title = content.filename;
+		if (isRelationship){
+			title = content.subject_name + ' & ' + content.other_subject_name;
+		}
+		else if (content.filename === 'customs'){
+			title = 'folders';
+		}
+		return title;
+	}
 
 	// https://svelte.dev/docs/svelte/$derived needed to review this for a hot sec hehe
 	let thumbSrc = $derived.by(() => {
@@ -160,19 +174,19 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 									href="/folder/{parentId}#category-{content._id.$oid}"
 									class="truncate title is-5"
 								>
-									{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+									{displayTitle}
 								</a>
 							{:else}
 								<a {href}>
 									<span class="truncate title is-5">
-										{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+										{displayTitle}
 									</span>
 								</a>
 							{/if}
 						{:else}
 							<a {href}>
 								<div class="truncate title is-5">
-									{#if content.filename == 'customs'}folders{:else}{content.filename}{/if}
+									{displayTitle}
 								</div>
 							</a>
 						{/if}
@@ -259,11 +273,11 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 						href="/folder/{parentId}#category-{content._id.$oid}"
 						class="has-text-weight-bold ml-1"
 					>
-						{content.filename}
+						{displayTitle}
 					</a>
 				{:else}
 					<a href="/folder/{content._id.$oid}" class="has-text-weight-bold has-text-black">
-						{content.filename}
+						{displayTitle}
 					</a>
 				{/if}
 			</div>
@@ -273,8 +287,12 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					<span class="icon"></span>
 				</button>
 
+				{#if isRelationship}
+					<span class="icon">
+						<i class="fa-regular fa-note-sticky"></i>
+					</span>
 				<!-- img icon -->
-				{#if thumbSrc}
+				{:else if thumbSrc}
 					<figure class="image is-32x32 mr-1">
 						<img src={thumbSrc} alt="" style="object-fit: cover; height: 100%;" />
 					</figure>
@@ -284,19 +302,21 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 					</span>
 				{/if}
 
-				{#if isRichText && parentId}
+				{#if isRelationship}
+					<a {href} class="ml-1">{displayTitle}</a>
+				{:else if isRichText && parentId}
 					<!-- go to parent folder, place where it is located (do we want this logic for anything else?) -->
 					<a
 						data-sveltekit-preload-data
 						href="/folder/{parentId}#content-{content._id.$oid}"
 						class="ml-1"
 					>
-						{content.filename}
+						{displayTitle}
 					</a>
 				{:else if content.storage_key}
-					<a {href} class="has-text-link ml-1">{content.filename}</a>
+					<a {href} class="has-text-link ml-1">{displayTitle}</a>
 				{:else}
-					<span class="ml-1">{content.filename}</span>
+					<span class="ml-1">{displayTitle}</span>
 				{/if}
 			</div>
 		{/if}
