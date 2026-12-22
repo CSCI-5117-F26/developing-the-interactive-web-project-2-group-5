@@ -107,36 +107,21 @@
 
 <!-- <BackButton></BackButton> -->
 <div class="section pt-0 pb-6 px-6">
-	<div class="column is-full px-0 pb-4">
+<!-- <div class="column is-full px-0 pb-4">
 		<div class="level is-mobile">
 			<div class="level-left"></div>
 			<div class="level-right">
 				<div class="level-item">
-					<EllipsisMenu
-						options={[
-							{
-								label: folder.starred === true ? 'Remove from starred' : 'Add to starred',
-								action: () => {
-									toggleStarred();
-								}
-							},
-							{
-								label: 'Move',
-								href: '?modal=move-folder',
-								disabled: ['folder', 'folder/world'].includes(folder.filetype)
-							},
-							{ label: 'Reorder', action:  () => (reorderModalActive = 'is-active') },
-							{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
-						]}
-					/>
+
 				</div>
 			</div>
 		</div>
-	</div>
+	</div> -->
 	<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
 	<Reorder items={subfolders} bind:active={reorderModalActive}></Reorder>
 
-	<div class="img-container p-4 m-0">
+	<div class="img-container p-4 m-0 columns">
+	<div class="column is-one-third">
 		<div class="pb-4 is-flex is-justify-content-center">
 			<figure class="image is-square">
 				{#if folder.preview_img}
@@ -166,12 +151,12 @@
 		<!-- https://bulma.io/documentation/form/select/ -->
 
 		<div class="pb-5 is-flex is-justify-content-center">
-			<label class="button mt-2" style="color: var(--text-color2)">
+			<label class="button mt-2 is-small" style="color: var(--text-color2)">
 				Change image
 				<input type="file" accept="image/*" onchange={changePreview} hidden />
 			</label>
 			{#if folder.preview_img}
-				<div class="select mt-2">
+				<div class="select mt-2  is-small">
 					<select
 						style="border-radius:0.325em; border: 0.01em solid var(--secondary-color); color: var(--text-color2)"
 						value={folder.preview_position ?? 'center'}
@@ -185,36 +170,64 @@
 				</div>
 			{/if}
 		</div>
-
-		<div class="is-flex is-justify-content-center py-2 my-1">
-			{#if folder.filetype.split('/')[1]}
-				<div
-					class="filetype-note"
-					style="background-color: {fileTypeColor.fill}; border: 0.01em solid {fileTypeColor.outline};"
-				>
-					<p class="truncate subtitle is-6 m-0" style="color: {fileTypeColor.outline}">
-						{folder.filetype.split('/')[1]}
-					</p>
-				</div>
-			{/if}
 		</div>
+		<!-- end col -->
 
-		{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
-		<div id="foldername" class="container has-text-centered pb-2">
-			<h1 class="title">
-				<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
-				></EditableFolderText>
-			</h1>
+		<div class="columns column auto">
+		<div class="column is-four-fifths">
+
+			{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
+			<div id="foldername" class="container">
+				<h1 class="title">
+					<EditableFolderText folderId={folder._id.$oid} type="filename" text={folder.filename}
+					></EditableFolderText>
+				</h1>
+			</div>
+
+			<div class="is-flex py-2 my-1">
+				{#if folder.filetype.split('/')[1]}
+					<div
+						class="filetype-note"
+						style="background-color: {fileTypeColor.fill}; border: 0.01em solid {fileTypeColor.outline};"
+					>
+						<p class="truncate subtitle is-6 m-0" style="color: {fileTypeColor.outline}">
+							{folder.filetype.split('/')[1]}
+						</p>
+					</div>
+				{/if}
+			</div>
+			<div id="description" class="container">
+				<p>
+					<EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}
+					></EditableFolderText>
+				</p>
+			</div>
 		</div>
-
-		<div id="description" class="container has-text-centered">
-			<p>
-				<EditableFolderText folderId={folder._id.$oid} type="description" text={folder.description}
-				></EditableFolderText>
-			</p>
+	<!-- end col inner inner -->
+		<div class="column auto">
+			<EllipsisMenu
+				options={[
+					{
+						label: folder.starred === true ? 'Remove from starred' : 'Add to starred',
+						action: () => {
+							toggleStarred();
+						}
+					},
+					{
+						label: 'Move',
+						href: '?modal=move-folder',
+						disabled: ['folder', 'folder/world'].includes(folder.filetype)
+					},
+					{ label: 'Reorder', action:  () => (reorderModalActive = 'is-active') },
+					{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+				]}
+			/>
 		</div>
 	</div>
-
+	
+	</div>
+<!-- end BIG header col -->
+<!-- <div> -->
 	{#each subfolders as subfolder}
 		<!-- allow navigation to each elemnt on page with unique id -->
 		{#if subfolder.filetype == 'text/richtext'}
@@ -252,7 +265,7 @@
 
 <style>
 	figure {
-		width: 30%;
+		width: 80%;
 	}
 
 	#description,
@@ -260,7 +273,7 @@
 		text-wrap: wrap;
 		overflow-wrap: anywhere;
 		white-space: wrap;
-		width: 40%;
+		width: 100%;
 	}
 
 	.img-container {
