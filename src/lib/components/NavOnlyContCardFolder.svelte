@@ -17,6 +17,10 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 	let isCategoryFolder = $derived(content.filetype === 'folder');
 	let isRelationship = $derived(content.filetype === 'relationship');
 	let displayTitle = $derived(getTitle());
+	let href = $derived((isCategoryFolder && parentId) ? `/folder/${parentId}#category-${content._id.$oid}`
+			: isRelationship ? `/folder/${content.other_subject_id}`
+			: content.storage_key ? `/file/${content._id.$oid}` : `/folder/${content._id.$oid}`
+	);
 	let categoryIcon = $derived(
 		content.filetype === 'folder' ? (categoryIcons[content.filename] ?? 'fa-folder') : null
 	);
@@ -134,12 +138,7 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 		{/if}
 
 		{#if isRelationship}
-			<a
-				href="/folder/{content.other_subject_id}"
-				class="folder-title is-size-7"
-			>
-				{displayTitle}
-			</a>
+			<a {href} class="folder-title is-size-7"> {displayTitle}</a>
 		{:else if isRichText && parentId}
 			<a
 				data-sveltekit-preload-data
@@ -148,6 +147,8 @@ This is the card folder thing that's used for "worlds" in homepage, and "stories
 			>
 				{displayTitle}
 			</a>
+		{:else if content.storage_key}
+			<a {href} class="folder-title is-size-7"> {displayTitle} </a>
 		{:else}
 			<span class="folder-title is-size-7">{displayTitle}</span>
 		{/if}
