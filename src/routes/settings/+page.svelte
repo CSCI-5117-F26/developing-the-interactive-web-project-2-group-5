@@ -19,6 +19,7 @@
 </script>
 
 <div class="section">
+	<h1 class="title">Account</h1>
 	<div class="field">
 		<button class="is-fullwidth button is-primary" onclick={logout}>Logout</button>
 	</div>

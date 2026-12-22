@@ -136,12 +136,6 @@
 		min-height: 0;
 	}
 
-	.content-container {
-		padding: 0;
-		margin: 0;
-		height: 100vh;
-	}
-
 	:global(html, body) {
 		margin: 0;
 		padding: 0;

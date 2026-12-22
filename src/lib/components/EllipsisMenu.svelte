@@ -8,12 +8,14 @@ Generic ... menu with any set of options, which can either take in input with an
 
     function toggleMenu() {
         open = !open;
+        // let popover = document.getElementById("popover");
+        // popover?.showPopover();
     }
 </script>
 
 <div class="dropdown is-right" class:is-active={open}>
     <div class="dropdown-menu {isCard}" role="menu">
-        <div class="dropdown-content">
+        <div id="popover" popover class="dropdown-content">
             {#each options as option}
             {#if option.disabled}
             <button class="dropdown-item has-text-grey-light" type="button" disabled>
@@ -48,7 +50,20 @@ Generic ... menu with any set of options, which can either take in input with an
 
     /* Jank solution for now */
     .is-card {
-        position: relative;
+        position: fixed;
     }
+
+    /* .popover {
+        position: absolute;
+        position-anchor: --owner;
+        left: anchor(right);
+        top: anchor(bottom);
+    }
+
+    .dropdown-trigger {
+        z-index: 100;
+        position: relative;
+        anchor-name: --owner;
+    } */
 
 </style>

@@ -36,7 +36,7 @@ desktop nav bar-->
 			</a>
 			<hr class="is-hidden-mobile" />
 		</div>
-		<div class="worlds ml-2 p-2">
+		<div class="worlds px-5">
 			<p class="menu-label" style="pointer-events: none">Worlds</p>
 
 			<ul class="menu-list m-0 p-0 is-flex-direction-row">
@@ -58,7 +58,7 @@ desktop nav bar-->
 		background-color: var(--background-color);
 	}
 
-	@media screen and (min-width: 768px) {
+	@media screen and (min-width: 769px) {
 		aside {
 			min-width: 0;
 		}
