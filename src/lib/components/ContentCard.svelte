@@ -7,7 +7,7 @@
 	import { categoryIcons } from '#lib/categoryIcons.js';
 	import { typeColor } from '#lib/typeColors.js';
 
-	let { item, options} = $props();
+	let { item } = $props();
 	let type = $derived(item.filetype ?? '');
 
 	let href = $derived(item.storage_key ? `/file/${item._id.$oid}` : `/folder/${item._id.$oid}`);
@@ -18,6 +18,15 @@
 		item.filetype === 'folder' ? (categoryIcons[item.filename] ?? 'fa-folder') : null
 	);
 
+	let options = $derived([
+		{
+			label: item.starred === true ? 'Remove from starred' : 'Add to starred',
+			action: () => {
+				toggleStarred();
+			}
+		},
+		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+	])
 
 	let fileTypeColor = $derived(
 		typeColor[item.filetype.split('/')[1]] ?? {
