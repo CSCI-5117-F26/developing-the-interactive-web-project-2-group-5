@@ -25,6 +25,34 @@
 		}
 	);
 
+	let deleteModalActive = $state('');
+
+	let options = $derived([
+		{
+			label: item.starred === true ? 'Remove from starred' : 'Add to starred',
+			action: () => {
+				toggleStarred();
+			}
+		},
+		{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
+	])
+
+	async function toggleStarred(){
+        const response = await fetch(`/api/update_folder`, {
+                method: "PATCH",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({id: item._id.$oid, data: {starred: !item.starred}})
+            })
+
+        if (!response.ok){
+            error(500, "Failed to star/unstar item")
+        }
+        else{
+            await refreshAll(); 
+        }
+    }
+
+
 	// imgs show themselves, folders/worlds show their preview imgs
 	let imageKey = $derived(
 		item.filetype?.startsWith('image/') ? item.storage_key : item.preview_img
