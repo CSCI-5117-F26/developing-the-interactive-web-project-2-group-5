@@ -507,6 +507,28 @@ export async function moveFolder(userId, folderId, oldPath, parentId) {
 		error(500, 'Database move folder failed');
 	}
 }
+
+export async function moveOrder(userId, newOrder) {
+	const writeAll = newOrder.map((thisOrd) => ({
+		updateOne: {
+			filter: {
+				_id: new ObjectId(thisOrd.id),
+				user_id: userId
+			},
+			update: {
+				$set: { order: thisOrd.order }
+			}
+		}
+	}));
+
+	const result = await db.collection('objects').bulkWrite(writeAll);
+	// console.log('mongodb upord' + result);
+	if (result) {
+		return EJSON.serialize(result);
+	} else {
+		error(500, 'Database update failure');
+	}
+}
 // --------------------- CREATE ---------------------
 
 export async function createFolder(userId, filename, folderType, parentId, description, fileId = null, contentType = null, storageKey = null) {

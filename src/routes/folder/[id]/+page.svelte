@@ -15,14 +15,23 @@
 	import { R2_PUBLIC_URL } from '$app/env/public';
 	import CreateTextContentModal from '#lib/components/create/CreateTextContentModal.svelte';
 	import DeleteButton from '#lib/components/DeleteButton.svelte';
+	import Reorder from '#lib/components/Reorder.svelte';
 	import UpdateAccessedTime from '#lib/components/UpdateAccessedTime.svelte';
 	import EllipsisMenu from '#lib/components/EllipsisMenu.svelte';
 
 	let { data } = $props();
 
 	const folder = $derived(data.folder);
-	let subfolders = $derived(data.subfolders);
+	let subfolders = $derived(
+		data.subfolders
+			.sort((a, b) => a.order - b.order)
+			.map((folder) => ({
+				...folder,
+				id: folder._id.$oid
+			}))
+	);
 	let deleteModalActive = $state('');
+	let reorderModalActive = $state('');
 
 	let showCreateTextModal = $derived(page.url.searchParams.get('modal') === 'create-textContent');
 
@@ -111,6 +120,7 @@
 								href: '?modal=move-folder',
 								disabled: ['folder', 'folder/world'].includes(folder.filetype)
 							},
+							{ label: 'Reorder', action:  () => (reorderModalActive = 'is-active') },
 							{ label: 'Delete', action: () => (deleteModalActive = 'is-active') }
 						]}
 					/>
@@ -119,6 +129,7 @@
 		</div>
 	</div>
 	<DeleteButton {folder} bind:active={deleteModalActive} showTrigger={false}></DeleteButton>
+	<Reorder items={subfolders} bind:active={reorderModalActive}></Reorder>
 
 <div class="container" style:width="25%">
 	<figure class="image is-square">
