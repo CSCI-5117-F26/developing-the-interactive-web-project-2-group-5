@@ -142,6 +142,14 @@
 				<option value="bottom">Show bottom</option>
 			</select>
 		</div>
+	{:else}
+		<div class="select is-small mt-2">
+			<select value={folder.preview_position ?? 'center'}>
+				<option value="top">Show top</option>
+				<option value="center">Show center</option>
+				<option value="bottom">Show bottom</option>
+			</select>
+		</div>
 	{/if}
 	{#if previewError}<p class="help is-danger">{previewError}</p>{/if}
 </div>
