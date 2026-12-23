@@ -91,6 +91,10 @@ along with a very brief caption:**
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1AycfMk-3Tlq1CgurvA6Weo5JA7lLHzER" />
 ### World View (mobile)
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1PwjArp_f4T22wokkIJF-WcvTalgmVaE8" />
+### Recents
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1WJyELlOsOHAWuxAbpmervIFH6QOmq0dJ" />
+### Starred
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1u6Nuv2qQno6ixYxY86VHXQ2SxbC4RUMY" />
 ### Folder View
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1eX2l7DaKFC6ceq6JEmzmclTm5rVT058Y" />
 ### File View
