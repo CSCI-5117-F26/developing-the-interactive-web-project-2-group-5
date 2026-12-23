@@ -94,7 +94,21 @@ along with a very brief caption:**
 ### Folder View
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1eX2l7DaKFC6ceq6JEmzmclTm5rVT058Y" />
 ### File View
-> <img alt="image" src="https://drive.usercontent.google.com/download?id=1eX2l7DaKFC6ceq6JEmzmclTm5rVT058Y" />
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=16__4ulBRorKb5eLNhFK6bAQXKlqeoei4" />
+### Richtext Editor
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1GPDD95lAWfOIPCergYswBuP3XVABzouk" />
+### Create Folder
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1Acjb2BqA1Syw8oehOh8fVOp9kpXIXHnH" />
+### Create File
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1zFRW32TekhU9mQRZ8whv2RtcDNp--8Vf" />
+### Camera Integration
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1tV7Gp0hVWvWsrMwsU_rJSfUkV1j6X8zH" />
+### Move Folder
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1--KdnGb9RdI7fiFIkG6kbMqx6DQQoMhp" />
+### Reorder
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1_sgsDTQrpVJmKyufE678YHDMSSXZVYZQ" />
+### Search
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1An7bYvXyiq7bEGkZkI40dbh7_BosQV6T" />
 
 
 ## External Dependencies
