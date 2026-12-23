@@ -80,7 +80,17 @@ along with a very brief caption:**
 ![](https://media.giphy.com/media/o0vwzuFwCGAFO/giphy.gif)
 
 ### Landing
-> <img width="959" height="482" alt="image" src="https://drive.usercontent.google.com/download?id=1jVj1huQQOQXA7TErdQDTO-yIKyF7e0Wp" />
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1jVj1huQQOQXA7TErdQDTO-yIKyF7e0Wp" />
+### Signup
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=18qLb3AcVLQN-CWMZqGLYfQCvnIrtatrO" />
+### Login
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1v71UwpJ9R92pFx17Lss9y0PTOiZcY_2Z" />
+### Home
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1ws1Xj7I4q3VeRVK4mEKbf4isRQK4HaGS" />
+### World View (desktop)
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1D_cpsf3Ih3H_8TydQQH4Bv6m8_bJgQml" />
+### World View (mobile)
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1p_M-xdQJ35qbEFmQo8mLngd5qfF0_9-k" />
 
 
 ## External Dependencies
