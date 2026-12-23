@@ -80,38 +80,67 @@ along with a very brief caption:**
 ![](https://media.giphy.com/media/o0vwzuFwCGAFO/giphy.gif)
 
 ### Landing
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1jVj1huQQOQXA7TErdQDTO-yIKyF7e0Wp" />
 ### Signup
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=18qLb3AcVLQN-CWMZqGLYfQCvnIrtatrO" />
 ### Login
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1v71UwpJ9R92pFx17Lss9y0PTOiZcY_2Z" />
 ### Home
+> Displays "worlds" and contents not filed within a world.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1ws1Xj7I4q3VeRVK4mEKbf4isRQK4HaGS" />
 ### World View (desktop)
+> Contains folder preview(image + description) and all contents within that folder(may include character folders, item folders, location folders, custom folders, media, text contents, etc.)
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1AycfMk-3Tlq1CgurvA6Weo5JA7lLHzER" />
 ### World View (mobile)
+> Contains folder preview(image + description) and all contents within that folder(may include character folders, item folders, location folders, custom folders, media, text contents, relationships, etc.)
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1PwjArp_f4T22wokkIJF-WcvTalgmVaE8" />
 ### Recents
+> Displays recently edited items and recently uploaded content.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1WJyELlOsOHAWuxAbpmervIFH6QOmq0dJ" />
 ### Starred
+> Displays items the user marked as starred.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1u6Nuv2qQno6ixYxY86VHXQ2SxbC4RUMY" />
 ### Folder View
+> Same as world view(wiki-like structure).
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1eX2l7DaKFC6ceq6JEmzmclTm5rVT058Y" />
 ### File View
+> Shows full preview of a file.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=16__4ulBRorKb5eLNhFK6bAQXKlqeoei4" />
 ### Richtext Editor
+> Create and save "text contents" with text editor.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1GPDD95lAWfOIPCergYswBuP3XVABzouk" />
-### Create Folder
-> <img alt="image" src="https://drive.usercontent.google.com/download?id=1Acjb2BqA1Syw8oehOh8fVOp9kpXIXHnH" />
+### Create Entry
+>Create a folder or relationship.
+>
+><img alt="image" src="https://drive.usercontent.google.com/download?id=1Acjb2BqA1Syw8oehOh8fVOp9kpXIXHnH" />
 ### Create File
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1zFRW32TekhU9mQRZ8whv2RtcDNp--8Vf" />
 ### Camera Integration
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1tV7Gp0hVWvWsrMwsU_rJSfUkV1j6X8zH" />
 ### Move Folder
+> Move a folder into a new locations(a different folder or unfiled).
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1--KdnGb9RdI7fiFIkG6kbMqx6DQQoMhp" />
 ### Reorder
+> Drag and reorder sections within in a folder.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1_sgsDTQrpVJmKyufE678YHDMSSXZVYZQ" />
 ### Search
+> Displays a dropdown of all matching search results.
+>
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1An7bYvXyiq7bEGkZkI40dbh7_BosQV6T" />
 
 
