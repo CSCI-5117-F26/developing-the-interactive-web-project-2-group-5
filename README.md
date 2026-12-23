@@ -88,9 +88,13 @@ along with a very brief caption:**
 ### Home
 > <img alt="image" src="https://drive.usercontent.google.com/download?id=1ws1Xj7I4q3VeRVK4mEKbf4isRQK4HaGS" />
 ### World View (desktop)
-> <img alt="image" src="https://drive.usercontent.google.com/download?id=1D_cpsf3Ih3H_8TydQQH4Bv6m8_bJgQml" />
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1AycfMk-3Tlq1CgurvA6Weo5JA7lLHzER" />
 ### World View (mobile)
-> <img alt="image" src="https://drive.usercontent.google.com/download?id=1p_M-xdQJ35qbEFmQo8mLngd5qfF0_9-k" />
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1PwjArp_f4T22wokkIJF-WcvTalgmVaE8" />
+### Folder View
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1eX2l7DaKFC6ceq6JEmzmclTm5rVT058Y" />
+### File View
+> <img alt="image" src="https://drive.usercontent.google.com/download?id=1eX2l7DaKFC6ceq6JEmzmclTm5rVT058Y" />
 
 
 ## External Dependencies
