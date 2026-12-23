@@ -80,7 +80,7 @@ along with a very brief caption:**
 ![](https://media.giphy.com/media/o0vwzuFwCGAFO/giphy.gif)
 
 ### Landing
-> <img width="959" height="482" alt="image" src="https://drive.usercontent.com/download?id=1jVj1huQQOQXA7TErdQDTO-yIKyF7e0Wp" />
+> <img width="959" height="482" alt="image" src="https://drive.usercontent.google.com/download?id=1jVj1huQQOQXA7TErdQDTO-yIKyF7e0Wp" />
 
 
 ## External Dependencies
